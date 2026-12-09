@@ -56,7 +56,7 @@ test.describe('admin · onboarding', () => {
     const original = await snapshotField('onb_fields', 'contact_name', 'label_de');
     try {
       await page.goto('/admin/catalog/onb_fields');
-      await expect(page.locator('h1')).toContainText('Onboarding form');
+      await expect(page.locator('h1')).toContainText('Fields');
       await page.click('[data-testid=entity-row-contact_name]');
       await page.fill('[data-testid=entity-field-contact_name-label_de]', 'Ihr vollständiger Name');
       await page.click('[data-testid=entity-save-contact_name]');

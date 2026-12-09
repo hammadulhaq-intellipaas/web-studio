@@ -201,7 +201,7 @@ export function EntityEditor({
         {entity.canCreate && (
           <button
             onClick={() => setCreating(!creating)}
-            className="ml-auto rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
+            className="ml-auto flex-none whitespace-nowrap rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
           >
             {creating ? 'Cancel' : '+ New'}
           </button>

@@ -26,36 +26,49 @@ export default async function CatalogEntityPage({
   if (!TABS.includes(entityKey)) notFound();
 
   const supabase = await createSupabaseServerClient();
-  const activeGroup = groupOf(entityKey);
+  const label = (tab: string) => (tab === 'settings' ? 'Settings' : ENTITIES[tab].label);
 
+  // A sidebar instead of rows of buttons: ~20 sections read better as a list down the left,
+  // grouped, with the open one highlighted. Below lg it sits above the editor.
   return (
-    <div>
-      <ExchangeRateDisplay />
-      <h1 className="mb-6 text-2xl font-extrabold tracking-tight">{activeGroup}</h1>
-      <div className="mb-6 flex flex-col gap-2">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[200px_minmax(0,1fr)]">
+      <aside className="lg:sticky lg:top-24 lg:self-start" data-testid="catalog-nav">
         {GROUPS.map((group) => (
-          <div key={group} className="flex flex-wrap items-center gap-1">
-            <span className="mr-2 w-28 text-xs font-bold uppercase tracking-wide text-slate-400">{group}</span>
-            {TABS.filter((tab) => groupOf(tab) === group).map((tab) => (
-              <Link
-                key={tab}
-                href={`/admin/catalog/${tab}`}
-                className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${
-                  tab === entityKey ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                {tab === 'settings' ? 'Settings' : ENTITIES[tab].label}
-              </Link>
-            ))}
-          </div>
+          <nav key={group} aria-label={group} className="mb-6">
+            <p className="mb-2 px-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">{group}</p>
+            <ul className="flex flex-wrap gap-0.5 lg:block">
+              {TABS.filter((tab) => groupOf(tab) === group).map((tab) => {
+                const active = tab === entityKey;
+                return (
+                  <li key={tab}>
+                    <Link
+                      href={`/admin/catalog/${tab}`}
+                      aria-current={active ? 'page' : undefined}
+                      className={`block rounded-md px-3 py-1.5 text-sm transition ${
+                        active ? 'bg-slate-100 font-semibold text-slate-900' : 'font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                      }`}
+                    >
+                      {label(tab)}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         ))}
-      </div>
+      </aside>
 
-      {entityKey === 'settings' ? (
-        <SettingsPanel />
-      ) : (
-        <EntityPanel entityKey={entityKey} supabase={supabase} />
-      )}
+      <div className="min-w-0">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">{groupOf(entityKey)}</p>
+        <h1 className="mb-5 mt-1 text-2xl font-extrabold tracking-tight">{label(entityKey)}</h1>
+        {/* Prices only live in the catalog half; the onboarding-form sections have none. */}
+        {groupOf(entityKey) === 'Catalog' && <ExchangeRateDisplay />}
+        {entityKey === 'settings' ? (
+          <SettingsPanel />
+        ) : (
+          <EntityPanel entityKey={entityKey} supabase={supabase} />
+        )}
+      </div>
     </div>
   );
 }
