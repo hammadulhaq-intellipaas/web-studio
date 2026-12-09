@@ -879,13 +879,6 @@
     "start": {
       "title": "Which industry are you in?",
       "sub": "We preselect answers that fit. You can change all of them."
-    },
-    "footer": {
-      "tagline": "Websites for small businesses. Part of IntelliPaaS Inc.",
-      "studio": "Web Studio",
-      "legal": "Legal",
-      "company": "IntelliPaaS",
-      "contact": "Contact"
     }
   }
 }

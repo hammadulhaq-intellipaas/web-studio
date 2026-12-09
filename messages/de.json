@@ -879,13 +879,6 @@
     "start": {
       "title": "In welcher Branche sind Sie tätig?",
       "sub": "Wir wählen passende Antworten für Sie vor. Sie können alles ändern."
-    },
-    "footer": {
-      "tagline": "Websites für kleine Unternehmen. Ein Angebot der IntelliPaaS Inc.",
-      "studio": "Web Studio",
-      "legal": "Rechtliches",
-      "company": "IntelliPaaS",
-      "contact": "Kontakt"
     }
   }
 }

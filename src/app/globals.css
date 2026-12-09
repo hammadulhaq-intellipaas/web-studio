@@ -572,9 +572,6 @@ body:has([data-landing]) {
   .ld-split {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .ld-footer {
-    grid-template-columns: 1fr 1fr !important;
-  }
 }
 @media (max-width: 640px) {
   .ld-nav-cta {

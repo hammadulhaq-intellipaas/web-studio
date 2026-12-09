@@ -49,7 +49,7 @@ export function Landing({ catalog, showcase, showAdminLink }: { catalog: Catalog
         <Company catalog={catalog} />
         <Start catalog={catalog} onPick={start} />
       </main>
-      <Footer catalog={catalog} showAdminLink={showAdminLink} />
+      <LegalLine showAdminLink={showAdminLink} />
     </div>
   );
 }
@@ -547,55 +547,24 @@ function Start({ catalog, onPick }: { catalog: Catalog; onPick: (personaId?: str
   );
 }
 
-/* ------------------------------------------------------------------ footer */
+/* ------------------------------------------------------------------ legal line */
 
-function Footer({ catalog, showAdminLink }: { catalog: Catalog; showAdminLink: boolean }) {
-  const t = useTranslations('landing.footer');
-  const tn = useTranslations('landing.nav');
+// No footer by choice (10 Dec): only the legally required links stay, so the
+// Impressum and privacy policy are one click from the homepage.
+function LegalLine({ showAdminLink }: { showAdminLink: boolean }) {
   const tc = useTranslations('common');
-  const head = { ...eyebrow, fontSize: 11.5, marginBottom: 14 };
-  const link = { display: 'block', color: D.body, fontSize: 14.5, textDecoration: 'none', padding: '4px 0' } as const;
+  const link = { color: D.muted, textDecoration: 'none' } as const;
 
   return (
-    <footer style={{ borderTop: `1px solid ${D.edge}`, background: '#0E0B18' }}>
-      <div className="ld-footer" style={{ ...container, display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr', gap: 32, padding: '56px 24px 40px' }}>
-        <div>
-          <Image
-            src="/intellipaas-logo.png"
-            alt=""
-            width={40}
-            height={40}
-            style={{ width: 40, height: 40, objectFit: 'cover', objectPosition: 'center 38%', borderRadius: 6 }}
-          />
-          <p style={{ fontSize: 14.5, lineHeight: 1.6, color: D.body, margin: '14px 0 0', maxWidth: 300 }}>{t('tagline')}</p>
-        </div>
-        <div>
-          <p style={head}>{t('studio')}</p>
-          <a href="#projekte" onClick={(e) => jumpTo(e, 'projekte')} className="ld-link" style={link}>{tn('work')}</a>
-          <a href="#preise" onClick={(e) => jumpTo(e, 'preise')} className="ld-link" style={link}>{tn('prices')}</a>
-          <a href="#ablauf" onClick={(e) => jumpTo(e, 'ablauf')} className="ld-link" style={link}>{tn('process')}</a>
-        </div>
-        <div>
-          <p style={head}>{t('legal')}</p>
-          <Link href="/impressum" className="ld-link" style={link}>{tc('impressum')}</Link>
-          <Link href="/datenschutz" className="ld-link" style={link}>{tc('datenschutz')}</Link>
-        </div>
-        <div>
-          <p style={head}>{t('company')}</p>
-          <a href="https://intellipaas.io" target="_blank" rel="noopener noreferrer" className="ld-link" style={link}>intellipaas.io <Arrow size={11} /></a>
-          {catalog.supportEmail && (
-            <a href={`mailto:${catalog.supportEmail}`} className="ld-link" style={link}>{catalog.supportEmail}</a>
-          )}
-        </div>
-      </div>
-      <div style={{ ...container, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, padding: '20px 24px 32px', borderTop: `1px solid ${D.edge}`, fontSize: 13, color: D.muted }}>
-        <span>{tc('footerCopyright', { year: new Date().getFullYear() })}</span>
-        {showAdminLink && (
-          <NextLink href="/admin" className="ld-link" style={{ color: D.muted, textDecoration: 'none' }} data-testid="footer-admin-link">
-            {tc('adminLink')}
-          </NextLink>
-        )}
-      </div>
-    </footer>
+    <div style={{ ...container, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 20, padding: '20px 24px 28px', fontSize: 13 }}>
+      <Link href="/impressum" className="ld-link" style={link}>{tc('impressum')}</Link>
+      <Link href="/datenschutz" className="ld-link" style={link}>{tc('datenschutz')}</Link>
+      {showAdminLink && (
+        <NextLink href="/admin" className="ld-link" style={link} data-testid="footer-admin-link">
+          {tc('adminLink')}
+        </NextLink>
+      )}
+    </div>
   );
 }
+
