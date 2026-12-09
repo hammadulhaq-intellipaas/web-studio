@@ -298,8 +298,16 @@ export default async function OnboardingDetailPage({ params }: { params: Promise
           {aiLog.length === 0 ? (
             <p className="text-sm text-slate-500">No model calls yet.</p>
           ) : (
-            <div className="space-y-2">
-              {aiLog.map((row) => (
+            // ~25 calls per client: folded by default so the page ends at the brief.
+            <details data-testid="onb-admin-ailog-list">
+              <summary className="cursor-pointer text-sm font-semibold text-slate-600 hover:text-slate-900">
+                Show {aiLog.length} model call{aiLog.length === 1 ? '' : 's'}
+                {aiLog.some((r) => !r.ok) && (
+                  <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">{aiLog.filter((r) => !r.ok).length} failed</span>
+                )}
+              </summary>
+              <div className="mt-3 space-y-2">
+                {aiLog.map((row) => (
                 <details key={row.id} className="rounded-lg border border-slate-200">
                   <summary className="cursor-pointer px-3 py-2 text-sm">
                     <span className={`mr-2 rounded-full px-2 py-0.5 text-xs font-bold ${row.ok ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>{row.ok ? 'ok' : 'failed'}</span>
@@ -313,8 +321,9 @@ export default async function OnboardingDetailPage({ params }: { params: Promise
                     <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-2 text-xs">{JSON.stringify(row.response, null, 2)}</pre>
                   </div>
                 </details>
-              ))}
-            </div>
+                ))}
+              </div>
+            </details>
           )}
         </Section>
       </div>

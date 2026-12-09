@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { archiveLeads } from '@/app/admin/leads/actions';
@@ -8,6 +8,7 @@ import { eur, relativeTime, STATUS_COLORS } from '@/lib/admin/format';
 import type { LeadsTableRow } from '@/lib/quotes/list-rows';
 import { StatusSelect } from '@/components/admin/StatusSelect';
 import { LocalTime } from '@/components/admin/LocalTime';
+import { ClickableRow, MENU_ITEM, MenuItem, RowMenu } from '@/components/admin/RowMenu';
 
 /**
  * Click anywhere on a row to open the lead; the checkbox, the status and the "⋯" menu
@@ -54,16 +55,6 @@ export function LeadsTable({ rows, ready }: { rows: LeadsTableRow[]; ready: bool
     } catch {
       /* clipboard blocked */
     }
-  };
-
-  // A click on a control inside the row does its own thing; anywhere else opens the lead.
-  // Ctrl/Cmd-click opens it in a new tab, like a link.
-  const openRow = (ev: React.MouseEvent, id: string) => {
-    if ((ev.target as HTMLElement).closest('a, button, input, select, label, [data-row-menu]')) return;
-    if (window.getSelection()?.toString()) return; // selecting text to copy it
-    const href = `/admin/leads/${id}`;
-    if (ev.metaKey || ev.ctrlKey) window.open(href, '_blank');
-    else router.push(href);
   };
 
   return (
@@ -117,11 +108,11 @@ export function LeadsTable({ rows, ready }: { rows: LeadsTableRow[]; ready: bool
               </tr>
             ) : (
               rows.map((r) => (
-                <tr
+                <ClickableRow
                   key={r.id}
+                  href={`/admin/leads/${r.id}`}
                   data-testid={`lead-row-${r.id}`}
-                  onClick={(ev) => openRow(ev, r.id)}
-                  className={`cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50 ${selected.has(r.id) ? 'bg-blue-50/60' : ''}`}
+                  className={`border-b border-slate-100 last:border-0 hover:bg-slate-50 ${selected.has(r.id) ? 'bg-blue-50/60' : ''}`}
                 >
                   <td className="px-3 py-3 align-top">
                     {ready && (
@@ -178,7 +169,7 @@ export function LeadsTable({ rows, ready }: { rows: LeadsTableRow[]; ready: bool
                     )}
                   </td>
                   <td className="px-3 py-3 text-right align-top">
-                    <RowMenu id={r.id}>
+                    <RowMenu testId={`lead-menu-${r.id}`}>
                       {r.customerLink && (
                         <MenuItem onClick={() => void copy(r)} testId={`lead-copy-${r.id}`}>
                           {copied === r.id ? 'Copied ✓' : 'Copy customer link'}
@@ -206,107 +197,12 @@ export function LeadsTable({ rows, ready }: { rows: LeadsTableRow[]; ready: bool
                       )}
                     </RowMenu>
                   </td>
-                </tr>
+                </ClickableRow>
               ))
             )}
           </tbody>
         </table>
       </div>
-    </div>
-  );
-}
-
-const MENU_BASE = 'block w-full whitespace-nowrap rounded-md px-3 py-2 text-left text-sm font-medium';
-const MENU_ITEM = `${MENU_BASE} text-slate-700 hover:bg-slate-100 hover:text-slate-900`;
-
-function MenuItem({
-  children,
-  onClick,
-  testId,
-  disabled,
-  danger,
-}: {
-  children: React.ReactNode;
-  onClick: () => void;
-  testId: string;
-  disabled?: boolean;
-  danger?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      data-testid={testId}
-      className={`${danger ? `${MENU_BASE} text-red-700 hover:bg-red-50` : MENU_ITEM} disabled:opacity-50`}
-    >
-      {children}
-    </button>
-  );
-}
-
-/**
- * The "⋯" button at the end of a row. The menu is fixed to the window (not the table), so
- * the table's sideways scroll never clips it; it closes on an outside click, scroll or Esc.
- */
-function RowMenu({ id, children }: { id: string; children: React.ReactNode }) {
-  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!pos) return;
-    const close = (ev: Event) => {
-      if (ev.type === 'mousedown' && (menu.current?.contains(ev.target as Node) || button.current?.contains(ev.target as Node))) return;
-      if (ev instanceof KeyboardEvent && ev.key !== 'Escape') return;
-      setPos(null);
-    };
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', close);
-    window.addEventListener('scroll', close, true);
-    window.addEventListener('resize', close);
-    return () => {
-      document.removeEventListener('mousedown', close);
-      document.removeEventListener('keydown', close);
-      window.removeEventListener('scroll', close, true);
-      window.removeEventListener('resize', close);
-    };
-  }, [pos]);
-
-  const toggle = () => {
-    if (pos) return setPos(null);
-    const r = button.current!.getBoundingClientRect();
-    setPos({ top: r.bottom + 4, right: window.innerWidth - r.right });
-  };
-
-  return (
-    <div data-row-menu className="inline-block">
-      <button
-        ref={button}
-        type="button"
-        onClick={toggle}
-        aria-haspopup="menu"
-        aria-expanded={!!pos}
-        aria-label="More actions"
-        data-testid={`lead-menu-${id}`}
-        className={`rounded-md px-2 py-1 text-lg leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-900 ${pos ? 'bg-slate-100 text-slate-900' : ''}`}
-      >
-        ⋯
-      </button>
-      {pos && (
-        <div
-          ref={menu}
-          role="menu"
-          onClick={(ev) => {
-            // Picking an item closes the menu (copy shows its "Copied" tick first).
-            if ((ev.target as HTMLElement).closest('a')) setPos(null);
-          }}
-          className="fixed z-50 min-w-48 rounded-lg border border-slate-200 bg-white p-1 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
-          style={{ top: pos.top, right: pos.right }}
-        >
-          {children}
-        </div>
-      )}
     </div>
   );
 }
