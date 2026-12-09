@@ -157,7 +157,7 @@ export function ReferenceCards({ field, locale, invalid, value, onChange, room, 
             style={{
               fontSize: 12.5,
               fontWeight: 600,
-              color: '#4A5872',
+              color: '#514A6B',
               marginTop: 8,
             }}
           >
@@ -174,7 +174,7 @@ export function ReferenceCards({ field, locale, invalid, value, onChange, room, 
                 fontWeight: 700,
                 letterSpacing: 0.4,
                 textTransform: 'uppercase',
-                color: '#7A879B',
+                color: '#6B6588',
                 marginBottom: 10,
               }}
             >
@@ -257,7 +257,7 @@ export function ReferenceCards({ field, locale, invalid, value, onChange, room, 
                           style={{
                             display: 'block',
                             fontSize: 12.5,
-                            color: '#7A879B',
+                            color: '#6B6588',
                             lineHeight: 1.45,
                             marginTop: 2,
                           }}

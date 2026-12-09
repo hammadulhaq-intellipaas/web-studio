@@ -129,8 +129,8 @@ export function PageSelect({
                 fontSize: 13.5,
                 fontWeight: 600,
                 color: INK,
-                background: '#EEF3FF',
-                border: `1px solid #D3DFFB`,
+                background: '#F4EFFE',
+                border: `1px solid #E2D6FA`,
                 borderRadius: 8,
                 padding: '5px 6px 5px 10px',
                 maxWidth: '100%',
@@ -202,7 +202,7 @@ export function PageSelect({
             return (
               <li key={`${row.custom ? '+' : ''}${row.name}`} role="presentation">
                 {heading && (
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#7A879B', padding: '8px 10px 4px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#6B6588', padding: '8px 10px 4px' }}>
                     {heading}
                   </div>
                 )}
@@ -219,7 +219,7 @@ export function PageSelect({
                     fontSize: 14,
                     padding: '8px 10px',
                     borderRadius: 8,
-                    background: i === active ? '#EEF3FF' : 'transparent',
+                    background: i === active ? '#F4EFFE' : 'transparent',
                     color: row.custom ? BLUE : INK,
                     fontWeight: row.custom ? 700 : 500,
                   }}

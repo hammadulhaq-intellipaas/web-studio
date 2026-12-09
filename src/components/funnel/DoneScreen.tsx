@@ -33,8 +33,8 @@ function QuoteLink() {
     <div
       data-testid="quote-link-box"
       style={{
-        background: '#EEF4FF',
-        border: '1px solid #D5E2FF',
+        background: '#F4EFFE',
+        border: '1px solid #E5DAFB',
         borderRadius: 16,
         padding: '16px 18px',
         textAlign: 'left',
@@ -118,12 +118,11 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
           width: 76,
           height: 76,
           borderRadius: '50%',
-          background: 'linear-gradient(120deg,#1E4FD6,#22B8D8)',
+          background: '#16112B',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           margin: '0 auto 22px',
-          boxShadow: '0 14px 32px -10px rgba(30,79,214,.5)',
         }}
       >
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
@@ -166,7 +165,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
                 width: 28,
                 height: 28,
                 borderRadius: '50%',
-                background: '#EDF3FF',
+                background: '#F4EFFE',
                 color: BLUE,
                 fontSize: 13,
                 fontWeight: 800,
@@ -193,7 +192,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
           textAlign: 'left',
         }}
       >
-        <div style={{ ...capsStyle, color: '#5B6B85', marginBottom: 10 }}>{t('onceLabel')}</div>
+        <div style={{ ...capsStyle, color: '#5E5878', marginBottom: 10 }}>{t('onceLabel')}</div>
         {receipt.oneOff.map((line, i) => (
           <div key={i} style={{ ...lineStyle, ...(line.bold ? { fontWeight: 700 } : {}) }}>
             <span>{line.name}</span>
@@ -210,7 +209,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
           <span>{tc('sumOnce')}</span>
           <span>{fmt(totals.oneTimeEffective, locale, catalog)}</span>
         </div>
-        <div style={{ ...capsStyle, color: '#1E4FD6', margin: '16px 0 10px' }}>
+        <div style={{ ...capsStyle, color: '#6D28D9', margin: '16px 0 10px' }}>
           {t('monthlyLabel')}
         </div>
         {receipt.monthly.map((line, i) => (
@@ -251,7 +250,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
             className="hov-lift1"
             style={{
               textDecoration: 'none',
-              background: 'linear-gradient(100deg,#1E4FD6,#22B8D8)',
+              background: '#16112B',
               color: '#ffffff',
               borderRadius: 11,
               fontSize: 13.5,
@@ -325,5 +324,5 @@ const totalRowStyle: React.CSSProperties = {
   fontWeight: 800,
   paddingTop: 8,
   marginTop: 4,
-  borderTop: '1px solid #EEF1F7',
+  borderTop: '1px solid #EFEDF6',
 };

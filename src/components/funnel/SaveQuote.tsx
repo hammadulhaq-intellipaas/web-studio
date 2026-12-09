@@ -176,7 +176,6 @@ export function SaveQuotePanel({
           padding: 16,
           fontSize: 15.5,
           fontWeight: 700,
-          boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)',
           opacity: state === 'sending' ? 0.7 : 1,
         }}
       >

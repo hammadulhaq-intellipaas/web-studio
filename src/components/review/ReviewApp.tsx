@@ -142,8 +142,8 @@ const touchMedia = media(TOUCH_QUERY);
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 flex items-center gap-2.5 text-[15px] font-semibold text-[#0F2440]">
-        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#0F2440] text-xs font-bold text-white">{n}</span>
+      <h2 className="mb-2 flex items-center gap-2.5 text-[15px] font-semibold text-[#16112B]">
+        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#16112B] text-xs font-bold text-white">{n}</span>
         {title}
       </h2>
       <div className="pl-[34px]">{children}</div>
@@ -198,12 +198,12 @@ function MarkIcon({ size = 18 }: { size?: number }) {
 function MarkPicture() {
   return (
     <svg width="72" height="48" viewBox="0 0 72 48" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="70" height="46" rx="5" fill="#F5F7FB" stroke="#E4E9F2" />
-      <rect x="9" y="9" width="30" height="5" rx="2" fill="#C9D2E1" /><rect x="9" y="19" width="44" height="3" rx="1.5" fill="#E4E9F2" />
-      <rect x="9" y="25" width="38" height="3" rx="1.5" fill="#E4E9F2" /><rect x="9" y="31" width="40" height="3" rx="1.5" fill="#E4E9F2" />
+      <rect x="1" y="1" width="70" height="46" rx="5" fill="#F7F6FC" stroke="#E4E0F0" />
+      <rect x="9" y="9" width="30" height="5" rx="2" fill="#D1CBE0" /><rect x="9" y="19" width="44" height="3" rx="1.5" fill="#E4E0F0" />
+      <rect x="9" y="25" width="38" height="3" rx="1.5" fill="#E4E0F0" /><rect x="9" y="31" width="40" height="3" rx="1.5" fill="#E4E0F0" />
       <rect x="6" y="16" width="50" height="22" rx="3" stroke={RED} strokeWidth="2" fill="rgba(229,72,77,.08)" />
       <circle cx="6" cy="16" r="5.5" fill={RED} stroke="#fff" strokeWidth="1.5" />
-      <path d="M56 38l7 7" stroke="#0F2440" strokeWidth="2" strokeLinecap="round" />
+      <path d="M56 38l7 7" stroke="#16112B" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -413,25 +413,25 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
   const btn = 'rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-40';
   const nameField = (id: string) => (
     <input id={id} value={name} maxLength={80} onChange={(e) => rememberName(e.target.value)} placeholder={t.name}
-      className={`w-full rounded-lg border bg-white px-3 py-2 text-sm ${nameError ? 'border-red-500' : 'border-[#D5DCE8]'}`} />
+      className={`w-full rounded-lg border bg-white px-3 py-2 text-sm ${nameError ? 'border-red-500' : 'border-[#DCD7EA]'}`} />
   );
 
   if (!data.versions.length) {
-    return <div className="grid min-h-dvh place-items-center p-6 text-center text-[#4A5872]">{t.soon}</div>;
+    return <div className="grid min-h-dvh place-items-center p-6 text-center text-[#514A6B]">{t.soon}</div>;
   }
 
   let step = 0;
   return (
     // Tailwind gives buttons the arrow cursor: here every button shows the hand, so it reads as clickable.
-    <div className="flex min-h-dvh flex-col bg-[#F5F7FB] text-[#0F2440] [&_button:not(:disabled)]:cursor-pointer">
-      <header className="flex items-center gap-3 border-b border-[#E4E9F2] bg-white px-4 py-2.5 sm:px-6">
+    <div className="flex min-h-dvh flex-col bg-[#F7F6FC] text-[#16112B] [&_button:not(:disabled)]:cursor-pointer">
+      <header className="flex items-center gap-3 border-b border-[#E4E0F0] bg-white px-4 py-2.5 sm:px-6">
         <Image src="/intellipaas-logo.png" alt="IntelliPaaS Web Studio" width={36} height={36} className="h-9 w-9 shrink-0" style={{ objectFit: 'cover', objectPosition: 'center 38%' }} />
         <div className="mr-auto min-w-0">
           <div className="text-[15px] font-bold leading-tight">{t.title}</div>
-          <div className="truncate text-xs text-[#7A879B]">{data.company} · Web Studio</div>
+          <div className="truncate text-xs text-[#6B6588]">{data.company} · Web Studio</div>
         </div>
         <button type="button" onClick={() => setGuide(true)} aria-label={t.howItWorks} title={t.howItWorks}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#D5DCE8] bg-white p-1.5 text-sm font-semibold text-[#1E5EFF] shadow-sm transition-colors hover:border-[#1E5EFF] hover:bg-[#EEF3FF] sm:py-1.5 sm:pl-2.5 sm:pr-3.5">
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#DCD7EA] bg-white p-1.5 text-sm font-semibold text-[#6D28D9] shadow-sm transition-colors hover:border-[#6D28D9] hover:bg-[#F4EFFE] sm:py-1.5 sm:pl-2.5 sm:pr-3.5">
           <HelpIcon /><span className="hidden sm:inline">{t.howItWorks}</span>
         </button>
         <LanguagePills value={lang} onChange={setLang} />
@@ -439,33 +439,33 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
 
       <div className="flex min-h-0 flex-1 flex-col lg:h-[calc(100dvh-61px)] lg:flex-row">
         <main className="flex min-w-0 flex-col lg:min-h-0 lg:flex-1">
-          <div className="flex flex-wrap items-center gap-2 border-b border-[#E4E9F2] bg-white px-4 py-2.5 sm:px-6">
-            <nav className="flex gap-1 rounded-xl bg-[#EEF2F8] p-1" aria-label={t.proposal}>
+          <div className="flex flex-wrap items-center gap-2 border-b border-[#E4E0F0] bg-white px-4 py-2.5 sm:px-6">
+            <nav className="flex gap-1 rounded-xl bg-[#EFEDF6] p-1" aria-label={t.proposal}>
               {proposals.map((p) => (
                 <button key={p} type="button" onClick={() => switchTo({ tab: p })} aria-pressed={tab === p}
-                  className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${tab === p ? 'bg-white text-[#0F2440] shadow-sm' : 'text-[#4A5872] hover:text-[#0F2440]'}`}>
+                  className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${tab === p ? 'bg-white text-[#16112B] shadow-sm' : 'text-[#514A6B] hover:text-[#16112B]'}`}>
                   {t.proposal} {num(p)}
-                  {data.chosen === p && <span className="ml-1.5 rounded-full bg-[#E8F0FF] px-2 py-0.5 text-[11px] font-semibold text-[#1E5EFF]">{t.yourChoice}</span>}
+                  {data.chosen === p && <span className="ml-1.5 rounded-full bg-[#EFE8FD] px-2 py-0.5 text-[11px] font-semibold text-[#6D28D9]">{t.yourChoice}</span>}
                 </button>
               ))}
             </nav>
             {versions.length > 1 && (
               <select aria-label={t.iteration} value={version?.id} onChange={(e) => switchTo({ version: e.target.value })}
-                className="rounded-lg border border-[#D5DCE8] bg-white px-2.5 py-1.5 text-sm font-medium">
+                className="rounded-lg border border-[#DCD7EA] bg-white px-2.5 py-1.5 text-sm font-medium">
                 {versions.map((v, i) => <option key={v.id} value={v.id}>{t.iteration} {v.iteration}{i === 0 ? ` (${t.latest})` : ''}</option>)}
               </select>
             )}
-            <div className="ml-auto flex gap-1 rounded-xl bg-[#EEF2F8] p-1">
+            <div className="ml-auto flex gap-1 rounded-xl bg-[#EFEDF6] p-1">
               {devices.map((d) => (
                 <button key={d} type="button" aria-pressed={device === d} onClick={() => switchTo({ device: d })}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold ${device === d ? 'bg-white text-[#0F2440] shadow-sm' : 'text-[#4A5872]'}`}>
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold ${device === d ? 'bg-white text-[#16112B] shadow-sm' : 'text-[#514A6B]'}`}>
                   {d === 'laptop' ? <LaptopIcon /> : d === 'tablet' ? <TabletIcon /> : <PhoneIcon />}{t[d]}
                 </button>
               ))}
             </div>
           </div>
 
-          <div ref={stage} className={`relative h-[72dvh] min-w-0 shrink-0 overflow-hidden bg-[#E9EDF4] lg:h-auto lg:min-h-0 lg:flex-1 ${device === 'phone' ? 'flex justify-center pt-3' : ''}`}>
+          <div ref={stage} className={`relative h-[72dvh] min-w-0 shrink-0 overflow-hidden bg-[#ECE9F3] lg:h-auto lg:min-h-0 lg:flex-1 ${device === 'phone' ? 'flex justify-center pt-3' : ''}`}>
             {version && (
               <div style={{ width: frameW * scale, height: framed ? box.h : box.h - 12 }} className={framed ? 'mx-auto' : ''}>
                 <iframe
@@ -481,16 +481,16 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
               </div>
             )}
             {version && loadedKey !== frameKey && (
-              <div className="absolute inset-0 grid place-items-center bg-[#E9EDF4]">
-                <div className="flex items-center gap-3 rounded-xl bg-white px-5 py-3 text-sm font-medium text-[#4A5872] shadow-sm">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#C9D2E1] border-t-[#1E5EFF]" />
+              <div className="absolute inset-0 grid place-items-center bg-[#ECE9F3]">
+                <div className="flex items-center gap-3 rounded-xl bg-white px-5 py-3 text-sm font-medium text-[#514A6B] shadow-sm">
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#D1CBE0] border-t-[#6D28D9]" />
                   {t.loading}
                 </div>
               </div>
             )}
             {marking && <div className="pointer-events-none absolute inset-0 border-[3px]" style={{ borderColor: RED }} />}
             {marking && !pending && (
-              <div className="absolute bottom-4 left-1/2 flex w-max max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-3 rounded-xl bg-[#0F2440] py-2 pl-4 pr-2 text-sm font-medium text-white shadow-lg">
+              <div className="absolute bottom-4 left-1/2 flex w-max max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-3 rounded-xl bg-[#16112B] py-2 pl-4 pr-2 text-sm font-medium text-white shadow-lg">
                 <MarkIcon />
                 <span>{touch ? t.bannerTouch : t.banner}</span>
                 <button type="button" onClick={toggleMarking} className="rounded-lg bg-white/15 px-3 py-1.5 font-semibold hover:bg-white/25">{t.done}</button>
@@ -502,7 +502,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                 onClick={() => setShowNotes(!showNotes)}
                 aria-pressed={!showNotes}
                 data-testid="review-notes-toggle"
-                className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-[#D5DCE8] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#0F2440] shadow-sm hover:border-[#1E5EFF]"
+                className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-[#DCD7EA] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#16112B] shadow-sm hover:border-[#6D28D9]"
               >
                 <CommentIcon />
                 {showNotes ? t.notesHide : t.notesShow}
@@ -521,34 +521,34 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                 </div>
                 {!name.trim() && <div className="mb-2">{nameField('wsr-name-composer')}</div>}
                 <textarea ref={composer} value={draft} maxLength={2000} rows={3} onChange={(e) => setDraft(e.target.value)} placeholder={t.commentPh}
-                  className="w-full rounded-lg border border-[#D5DCE8] px-3 py-2 text-sm" />
+                  className="w-full rounded-lg border border-[#DCD7EA] px-3 py-2 text-sm" />
                 <div className="mt-2 flex justify-end gap-2">
-                  <button type="button" onClick={() => { setPending(null); setDraft(''); }} className="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#4A5872] hover:bg-[#F5F7FB]">{t.cancel}</button>
-                  <button type="button" disabled={busy || !draft.trim() || !name.trim()} onClick={savePin} className="rounded-lg bg-[#1E5EFF] px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40">{t.save}</button>
+                  <button type="button" onClick={() => { setPending(null); setDraft(''); }} className="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#514A6B] hover:bg-[#F7F6FC]">{t.cancel}</button>
+                  <button type="button" disabled={busy || !draft.trim() || !name.trim()} onClick={savePin} className="rounded-lg bg-[#6D28D9] px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40">{t.save}</button>
                 </div>
               </div>
             )}
           </div>
         </main>
 
-        <aside className="w-full shrink-0 overflow-y-auto border-t border-[#E4E9F2] bg-white lg:w-[400px] lg:border-l lg:border-t-0">
+        <aside className="w-full shrink-0 overflow-y-auto border-t border-[#E4E0F0] bg-white lg:w-[400px] lg:border-l lg:border-t-0">
           <div className="space-y-7 p-5 sm:p-6">
             {approved && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{fill(t.approvedNote, { name: data.approved?.by ?? '' })}</p>}
             {!approved && data.chosen && data.chosen !== tab && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{fill(t.otherNote, { n: num(data.chosen) })}</p>}
-            {!approved && !(data.chosen && data.chosen !== tab) && <p className="text-sm leading-relaxed text-[#4A5872]">{t.intro}</p>}
+            {!approved && !(data.chosen && data.chosen !== tab) && <p className="text-sm leading-relaxed text-[#514A6B]">{t.intro}</p>}
 
             {!approved && (
               <Step n={++step} title={t.name}>
                 {nameField('wsr-name')}
-                <p className={`mt-1 text-xs ${nameError ? 'text-red-600' : 'text-[#7A879B]'}`}>{nameError ? t.nameMissing : t.nameHint}</p>
+                <p className={`mt-1 text-xs ${nameError ? 'text-red-600' : 'text-[#6B6588]'}`}>{nameError ? t.nameMissing : t.nameHint}</p>
               </Step>
             )}
 
             {!approved && (
               <Step n={++step} title={t.markTitle}>
-                <p className="mb-3 text-sm text-[#4A5872]">{touch ? t.markHintTouch : t.markHint}</p>
+                <p className="mb-3 text-sm text-[#514A6B]">{touch ? t.markHintTouch : t.markHint}</p>
                 <button type="button" onClick={toggleMarking} aria-pressed={commenting}
-                  className={`flex w-full items-center justify-center gap-2 ${btn} ${commenting ? 'border-2 bg-white' : 'bg-[#1E5EFF] text-white hover:bg-[#1a52e0]'}`}
+                  className={`flex w-full items-center justify-center gap-2 ${btn} ${commenting ? 'border-2 bg-white' : 'bg-[#6D28D9] text-white hover:bg-[#5b21b6]'}`}
                   style={commenting ? { borderColor: RED, color: RED } : undefined}>
                   <MarkIcon />{commenting ? t.markStop : t.mark}
                 </button>
@@ -557,30 +557,30 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
 
             {!approved && (
               <Step n={++step} title={t.generalTitle}>
-                <p className="mb-2 text-sm text-[#4A5872]">{t.generalHint}</p>
+                <p className="mb-2 text-sm text-[#514A6B]">{t.generalHint}</p>
                 <textarea id="wsr-general" value={general} maxLength={2000} rows={3} onChange={(e) => setGeneral(e.target.value)} placeholder={t.generalPh}
-                  className="w-full rounded-lg border border-[#D5DCE8] px-3 py-2 text-sm" />
+                  className="w-full rounded-lg border border-[#DCD7EA] px-3 py-2 text-sm" />
                 <div className="mt-2 flex justify-end">
-                  <button type="button" disabled={busy || !general.trim()} onClick={saveGeneral} className={`${btn} bg-[#0F2440] py-1.5 text-white`}>{t.save}</button>
+                  <button type="button" disabled={busy || !general.trim()} onClick={saveGeneral} className={`${btn} bg-[#16112B] py-1.5 text-white`}>{t.save}</button>
                 </div>
               </Step>
             )}
 
             <Step n={++step} title={approved ? t.comments : t.sendTitle}>
-              {!approved && <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#7A879B]">{t.comments} ({comments.length})</h3>}
+              {!approved && <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#6B6588]">{t.comments} ({comments.length})</h3>}
               {comments.length === 0 ? (
-                <p className="text-sm text-[#7A879B]">{t.none}</p>
+                <p className="text-sm text-[#6B6588]">{t.none}</p>
               ) : (
-                <ul className="divide-y divide-[#EEF2F8] rounded-xl border border-[#E4E9F2]">
+                <ul className="divide-y divide-[#EFEDF6] rounded-xl border border-[#E4E0F0]">
                   {comments.map((c) => (
                     <li key={c.id}>
-                      <button type="button" onClick={() => focusComment(c)} className={`block w-full px-3 py-2.5 text-left ${active === c.id ? 'bg-[#EEF3FF]' : 'hover:bg-[#F5F7FB]'}`}>
-                        <div className="flex items-center gap-2 text-xs text-[#7A879B]">
-                          <span className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold text-white ${c.kind === 'pin' ? 'bg-[#1E5EFF]' : 'bg-[#9AA7BC]'}`}>{c.kind === 'pin' ? pinNumber.get(c.id) : '·'}</span>
-                          <span className="font-semibold text-[#0F2440]">{c.author}</span>
+                      <button type="button" onClick={() => focusComment(c)} className={`block w-full px-3 py-2.5 text-left ${active === c.id ? 'bg-[#F4EFFE]' : 'hover:bg-[#F7F6FC]'}`}>
+                        <div className="flex items-center gap-2 text-xs text-[#6B6588]">
+                          <span className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold text-white ${c.kind === 'pin' ? 'bg-[#6D28D9]' : 'bg-[#9A94B3]'}`}>{c.kind === 'pin' ? pinNumber.get(c.id) : '·'}</span>
+                          <span className="font-semibold text-[#16112B]">{c.author}</span>
                           <span className="truncate">{c.kind === 'pin' ? c.pageTitle || '' : t.generalLabel}{c.device === 'phone' ? ` · ${t.onPhone}` : c.device === 'tablet' ? ` · ${t.onTablet}` : ''}</span>
                         </div>
-                        <p className="mt-1 whitespace-pre-wrap text-sm text-[#0F2440]">{c.body}</p>
+                        <p className="mt-1 whitespace-pre-wrap text-sm text-[#16112B]">{c.body}</p>
                         <div className="mt-1 flex flex-wrap gap-1.5">
                           {c.carryOver && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">{t.carry}</span>}
                           {c.status === 'addressed' && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">{t.addressed}</span>}
@@ -592,28 +592,28 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
               )}
               {!approved && (
                 <div className="mt-3">
-                  <button type="button" disabled={busy || !unsent} onClick={send} className={`w-full ${btn} bg-[#1E5EFF] text-white hover:bg-[#1a52e0]`}>
+                  <button type="button" disabled={busy || !unsent} onClick={send} className={`w-full ${btn} bg-[#6D28D9] text-white hover:bg-[#5b21b6]`}>
                     {t.send}{unsent ? ` (${unsent})` : ''}
                   </button>
-                  <p className="mt-1.5 text-center text-xs text-[#7A879B]">{t.sendHint}</p>
+                  <p className="mt-1.5 text-center text-xs text-[#6B6588]">{t.sendHint}</p>
                 </div>
               )}
             </Step>
 
             {(canChoose || canApprove) && (
               <Step n={++step} title={canChoose ? t.decideTitle : t.approveTitle}>
-                <p className="mb-3 text-sm text-[#4A5872]">{canChoose ? t.chooseHint : t.approveHint}</p>
+                <p className="mb-3 text-sm text-[#514A6B]">{canChoose ? t.chooseHint : t.approveHint}</p>
                 <button type="button" onClick={() => setModal(canChoose ? 'choose' : 'approve')}
-                  className={`w-full ${btn} text-white ${canChoose ? 'bg-[#0F2440] hover:bg-[#1b3558]' : 'bg-emerald-700 hover:bg-emerald-800'}`}>
+                  className={`w-full ${btn} text-white ${canChoose ? 'bg-[#16112B] hover:bg-[#261d45]' : 'bg-emerald-700 hover:bg-emerald-800'}`}>
                   {canChoose ? fill(t.choose, { n: num(tab) }) : t.approve}
                 </button>
               </Step>
             )}
 
             {summary && (
-              <details className="rounded-xl border border-[#E4E9F2] p-3 text-sm">
+              <details className="rounded-xl border border-[#E4E0F0] p-3 text-sm">
                 <summary className="cursor-pointer font-semibold">{t.changes}</summary>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-[#4A5872]">
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-[#514A6B]">
                   {summary.split('\n').map((l) => l.replace(/^\s*(?:[-*]|\d+[.)])\s*/, '').trim()).filter(Boolean).map((l, i) => <li key={i}>{l}</li>)}
                 </ul>
               </details>
@@ -626,11 +626,11 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
         <div className="fixed inset-0 z-40 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" onClick={() => setModal(null)}>
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="text-lg font-semibold">{modal === 'choose' ? fill(t.chooseModal, { n: num(tab) }) : t.approveModal}</h2>
-            <p className="mt-2 text-sm text-[#4A5872]">{modal === 'choose' ? fill(t.chooseText, { n: num(tab), m: num(other) }) : t.approveText}</p>
+            <p className="mt-2 text-sm text-[#514A6B]">{modal === 'choose' ? fill(t.chooseText, { n: num(tab), m: num(other) }) : t.approveText}</p>
             {!name.trim() && <div className="mt-4">{nameField('wsr-name-modal')}</div>}
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setModal(null)} className="rounded-lg px-4 py-2 text-sm font-semibold text-[#4A5872] hover:bg-[#F5F7FB]">{t.cancel}</button>
-              <button type="button" disabled={busy || !name.trim()} onClick={confirm} className="rounded-lg bg-[#0F2440] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+              <button type="button" onClick={() => setModal(null)} className="rounded-lg px-4 py-2 text-sm font-semibold text-[#514A6B] hover:bg-[#F7F6FC]">{t.cancel}</button>
+              <button type="button" disabled={busy || !name.trim()} onClick={confirm} className="rounded-lg bg-[#16112B] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
                 {modal === 'choose' ? fill(t.chooseYes, { n: num(tab) }) : t.approveYes}
               </button>
             </div>
@@ -642,7 +642,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
         <div className="fixed inset-0 z-40 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="wsr-guide-title">
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl sm:p-7">
             <h2 id="wsr-guide-title" className="text-xl font-bold">{t.guideTitle}</h2>
-            <p className="mt-1 text-sm text-[#7A879B]">{data.company}</p>
+            <p className="mt-1 text-sm text-[#6B6588]">{data.company}</p>
             <ol className="mt-5 space-y-4">
               {[
                 [t.guide1Title, t.guide1],
@@ -650,20 +650,20 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                 [t.guide3Title, t.guide3],
               ].map(([title, text], i) => (
                 <li key={title} className="flex gap-3">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#0F2440] text-sm font-bold text-white">{i + 1}</span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#16112B] text-sm font-bold text-white">{i + 1}</span>
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold">{title}</div>
-                    <p className="mt-0.5 text-sm leading-relaxed text-[#4A5872]">{text}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-[#514A6B]">{text}</p>
                   </div>
                   {i === 1 && <div className="hidden shrink-0 sm:block"><MarkPicture /></div>}
                 </li>
               ))}
             </ol>
-            <button type="button" onClick={closeGuide} className="mt-6 w-full rounded-lg bg-[#1E5EFF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1a52e0]">{t.guideGo}</button>
+            <button type="button" onClick={closeGuide} className="mt-6 w-full rounded-lg bg-[#6D28D9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5b21b6]">{t.guideGo}</button>
           </div>
         </div>
       )}
-      {toast && <div role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-[#0F2440] px-4 py-2.5 text-sm font-medium text-white shadow-lg">{toast}</div>}
+      {toast && <div role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-[#16112B] px-4 py-2.5 text-sm font-medium text-white shadow-lg">{toast}</div>}
     </div>
   );
 }

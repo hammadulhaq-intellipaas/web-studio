@@ -123,7 +123,7 @@ function TickBox({ on }: { on: boolean }) {
         width: 15,
         height: 15,
         borderRadius: 4,
-        border: `1.5px solid ${on ? BLUE : '#CBD5E4'}`,
+        border: `1.5px solid ${on ? BLUE : '#D3CEE3'}`,
         background: on ? BLUE : '#ffffff',
         display: 'flex',
         alignItems: 'center',
@@ -190,7 +190,7 @@ function SubAddonPicker({ addon }: { addon: Addon }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 7,
-                background: on ? '#F4F8FF' : '#ffffff',
+                background: on ? '#F8F5FF' : '#ffffff',
                 border: `1.5px solid ${on ? BLUE : BORDER}`,
                 borderRadius: 9,
                 padding: '6px 10px',
@@ -335,7 +335,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
         background: included
           ? '#F7FAF8'
           : selected
-            ? '#F4F8FF'
+            ? '#F8F5FF'
             : highlight
               ? '#FDFAF0'
               : '#ffffff',
@@ -354,7 +354,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
           alignSelf: 'stretch',
           width: 4,
           borderRadius: 3,
-          background: recurring ? BLUE : '#5B6B85',
+          background: recurring ? BLUE : '#5E5878',
         }}
       />
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -411,7 +411,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
             flexWrap: 'wrap',
             fontSize: 12.5,
             fontWeight: 700,
-            color: included ? GREEN : recurring ? '#1E4FD6' : '#5B6B85',
+            color: included ? GREEN : recurring ? '#6D28D9' : '#5E5878',
             marginTop: 3,
           }}
         >
@@ -488,7 +488,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
                 background: '#ffffff',
                 border: `1px solid ${BORDER}`,
                 borderRadius: 10,
-                boxShadow: '0 8px 24px rgba(15,36,64,.16)',
+                boxShadow: '0 8px 24px rgba(22, 17, 43,.16)',
                 padding: '10px 12px',
                 fontSize: 12,
                 lineHeight: 1.5,
@@ -511,7 +511,7 @@ const qtyBtnStyle: React.CSSProperties = {
   width: 27,
   height: 27,
   borderRadius: 8,
-  border: '1.5px solid #CBD5E4',
+  border: '1.5px solid #D3CEE3',
   background: '#ffffff',
   color: INK,
   fontSize: 16,
@@ -639,7 +639,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
           {/* Recommendation banner */}
           <div
             style={{
-              background: 'linear-gradient(115deg,#0F2440,#1E4FD6 90%)',
+              background: '#16112B',
               borderRadius: 20,
               padding: '26px 28px',
               color: '#ffffff',
@@ -651,7 +651,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                 fontWeight: 700,
                 letterSpacing: 1.6,
                 textTransform: 'uppercase',
-                color: '#8FD8EA',
+                color: '#B8C3FF',
                 marginBottom: 8,
               }}
             >
@@ -664,7 +664,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
               >
                 {recBundle.name}
               </span>
-              <span style={{ fontSize: 20, fontWeight: 700, color: '#8FD8EA' }}>
+              <span style={{ fontSize: 20, fontWeight: 700, color: '#B8C3FF' }}>
                 {fmt(Number(recBundle.price), locale, catalog)}
               </span>
               <span
@@ -686,7 +686,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                 margin: '10px 0 0',
                 fontSize: 14.5,
                 lineHeight: 1.5,
-                color: '#C7D6F2',
+                color: '#D8CBF4',
                 maxWidth: 560,
               }}
             >
@@ -730,7 +730,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                       fontFamily: 'inherit',
                       cursor: 'pointer',
                       textAlign: 'left',
-                      background: isSelected ? (isPlat ? INK : '#EDF3FF') : '#ffffff',
+                      background: isSelected ? (isPlat ? INK : '#F4EFFE') : '#ffffff',
                       border: `2px solid ${isSelected ? BLUE : BORDER}`,
                       borderRadius: 16,
                       padding: 16,
@@ -752,7 +752,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                       style={{
                         fontSize: 13.5,
                         fontWeight: 700,
-                        color: isSelected && isPlat ? '#8FD8EA' : '#1E4FD6',
+                        color: isSelected && isPlat ? '#B8C3FF' : '#6D28D9',
                         marginTop: 3,
                       }}
                     >
@@ -761,7 +761,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                     <div
                       style={{
                         fontSize: 12,
-                        color: isSelected && isPlat ? '#C7D6F2' : MUTED,
+                        color: isSelected && isPlat ? '#D8CBF4' : MUTED,
                         marginTop: 5,
                       }}
                     >
@@ -840,7 +840,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
             </div>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
               <span style={legendStyle}>
-                <span style={{ ...legendDot, background: '#5B6B85' }} />
+                <span style={{ ...legendDot, background: '#5E5878' }} />
                 {t('legendOnce')}
               </span>
               <span style={legendStyle}>
@@ -970,7 +970,7 @@ function CareSection({ catalog }: { catalog: Catalog }) {
               className="hov-blue-border"
               style={{
                 ...planCardStyle,
-                background: isSelected ? '#EDF3FF' : '#ffffff',
+                background: isSelected ? '#F4EFFE' : '#ffffff',
                 borderColor: isSelected ? BLUE : BORDER,
               }}
             >
@@ -1028,7 +1028,7 @@ function CareSection({ catalog }: { catalog: Catalog }) {
               className="hov-blue-border"
               style={{
                 ...planCardStyle,
-                background: isSelected ? '#EDF3FF' : '#ffffff',
+                background: isSelected ? '#F4EFFE' : '#ffffff',
                 borderColor: isSelected ? BLUE : BORDER,
               }}
             >
@@ -1075,7 +1075,7 @@ function CareSection({ catalog }: { catalog: Catalog }) {
                 ...planCardStyle,
                 display: 'flex',
                 flexDirection: 'column',
-                background: isSelected ? '#EDF3FF' : '#ffffff',
+                background: isSelected ? '#F4EFFE' : '#ffffff',
                 borderColor: isSelected ? BLUE : BORDER,
               }}
             >
@@ -1161,7 +1161,7 @@ function CareSection({ catalog }: { catalog: Catalog }) {
           display: 'flex',
           alignItems: 'center',
           gap: 12,
-          background: bakSel ? '#F4F8FF' : '#ffffff',
+          background: bakSel ? '#F8F5FF' : '#ffffff',
           border: `1.5px solid ${bakSel ? BLUE : BORDER}`,
           borderRadius: 13,
           padding: '13px 14px',
@@ -1216,7 +1216,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
     <div style={{ marginBottom: 14 }}>
           <div
             style={{
-              background: 'linear-gradient(120deg,#101A3C,#1E4FD6 55%,#22B8D8 130%)',
+              background: '#16112B',
               borderRadius: 20,
               padding: '26px 28px',
               color: '#ffffff',
@@ -1232,7 +1232,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
                 width: 220,
                 height: 220,
                 borderRadius: '50%',
-                background: 'radial-gradient(circle,rgba(34,184,216,.35),transparent 70%)',
+                background: 'radial-gradient(circle,rgba(14, 124, 144,.35),transparent 70%)',
               }}
             />
             <div style={{ position: 'relative' }}>
@@ -1251,7 +1251,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
                 >
                   {t('aiTitle')}
                 </span>
-                <span style={{ fontSize: 16, fontWeight: 700, color: '#8FD8EA' }}>
+                <span style={{ fontSize: 16, fontWeight: 700, color: '#B8C3FF' }}>
                   {t('aiPriceLabel', {
                     setup: fmt(catalog.aiBundle.setup_now, locale, catalog),
                     mon: mon(disc(catalog.aiBundle.monthly), locale, catalog),
@@ -1267,7 +1267,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
                 style={{
                   margin: 0,
                   fontSize: 14,
-                  color: '#C7D6F2',
+                  color: '#D8CBF4',
                   lineHeight: 1.55,
                   maxWidth: 560,
                 }}
@@ -1293,10 +1293,10 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
                       gap: 10,
                       fontSize: 14,
                       lineHeight: 1.5,
-                      color: '#E6F0FF',
+                      color: '#EFE8FD',
                     }}
                   >
-                    <span style={{ color: '#8FD8EA', fontWeight: 800 }}>✦</span>
+                    <span aria-hidden="true" style={{ color: '#B8C3FF', fontWeight: 600 }}>–</span>
                     {locale === 'de' ? b.de : b.en}
                   </li>
                 ))}

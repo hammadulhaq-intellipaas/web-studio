@@ -15,7 +15,7 @@ test.describe('public funnel — shareable session link', () => {
 
     // Clicking "start" alone leaves no row behind — a bounce from the persona screen is
     // not a session. The persona pick mints the id.
-    await page.getByRole('button', { name: 'Jetzt starten' }).click();
+    await page.getByTestId('landing-start').click();
     await expect(page.getByTestId(`persona-${GASTRO.persona}`)).toBeVisible();
     await expect(page).not.toHaveURL(/[?&]c=/);
 
@@ -25,13 +25,13 @@ test.describe('public funnel — shareable session link', () => {
 
   test('each new run gets its own session id', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Jetzt starten' }).click();
+    await page.getByTestId('landing-start').click();
     await page.getByTestId(`persona-${GASTRO.persona}`).click();
     await expect(page).toHaveURL(/[?&]c=/);
     const first = new URL(page.url()).searchParams.get('c');
 
     await page.goto('/');
-    await page.getByRole('button', { name: 'Jetzt starten' }).click();
+    await page.getByTestId('landing-start').click();
     await page.getByTestId(`persona-${GASTRO.persona}`).click();
     await expect(page).toHaveURL(/[?&]c=/);
     const second = new URL(page.url()).searchParams.get('c');

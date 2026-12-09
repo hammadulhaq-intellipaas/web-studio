@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { mono, sans } from '../fonts';
 import '../globals.css';
-
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
 
 export const metadata: Metadata = {
   title: 'Design review · Web Studio',
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
 export default function ReviewLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de">
-      <body className={`${inter.className} bg-zinc-100 text-zinc-900 antialiased`}>{children}</body>
+      <body className={`${sans.className} ${sans.variable} ${mono.variable} bg-zinc-100 text-zinc-900 antialiased`}>{children}</body>
     </html>
   );
 }

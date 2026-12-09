@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
-import { IMAGE_TYPES, MAX_IMAGE_BYTES, SHOWCASE_BUCKET, UPLOAD_PATH, type ShowcaseInput, type ShowcaseItem } from './shared';
+import { IMAGE_TYPES, MAX_IMAGE_BYTES, SHOWCASE_BUCKET, SHOWCASE_SITE_OPTIONAL_MIGRATION, UPLOAD_PATH, type ShowcaseInput, type ShowcaseItem } from './shared';
 
 const db = () => createSupabaseAdminClient();
 
@@ -23,6 +23,28 @@ export async function showcaseSchemaState(): Promise<'missing' | 'outdated' | 'r
 export async function loadShowcase(): Promise<ShowcaseItem[]> {
   const { data, error } = await db().from('showcase_items').select(COLUMNS).order('sort').order('created_at');
   if (error) throw new Error(`Loading the showcase failed: ${error.message}`);
+  return (data ?? []) as ShowcaseItem[];
+}
+
+/**
+ * What the homepage shows: published entries only, in the team's order. Never throws: if the
+ * table is missing or the read fails, the homepage simply shows no client section.
+ *
+ * SHOWCASE_FIXTURE=1 reads .tmp/showcase-fixture.json instead (gitignored, images in
+ * public/_fixture/), to preview and test the homepage without touching the real table.
+ */
+export async function loadPublishedShowcase(): Promise<ShowcaseItem[]> {
+  if (process.env.SHOWCASE_FIXTURE === '1') {
+    try {
+      const { readFile } = await import('node:fs/promises');
+      const raw = await readFile(`${process.cwd()}/.tmp/showcase-fixture.json`, 'utf8');
+      return (JSON.parse(raw) as ShowcaseItem[]).filter((i) => i.published);
+    } catch {
+      return [];
+    }
+  }
+  const { data, error } = await db().from('showcase_items').select(COLUMNS).eq('published', true).order('sort').order('created_at');
+  if (error) return [];
   return (data ?? []) as ShowcaseItem[];
 }
 
@@ -128,6 +150,7 @@ export async function discardUploads(paths: string[]): Promise<void> {
 /** The database's own publish check, in words. */
 function friendly(message: string): string {
   return message.includes('showcase_items_publish_ready')
-    ? "To publish, the entry needs a website, screenshot, name, title, review and the owner's agreement."
+    ? `To publish, the entry needs a name, title, review and the owner's agreement, and a screenshot if it has a website. ` +
+        `A review without a website can only be published once supabase/migrations/${SHOWCASE_SITE_OPTIONAL_MIGRATION} has been run in the Supabase SQL editor.`
     : message;
 }

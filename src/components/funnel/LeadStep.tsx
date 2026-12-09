@@ -258,7 +258,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
           marginBottom: 22,
         }}
       >
-        <div style={{ ...capsStyle, color: '#5B6B85', marginBottom: 10 }}>{t('onceHeader')}</div>
+        <div style={{ ...capsStyle, color: '#5E5878', marginBottom: 10 }}>{t('onceHeader')}</div>
         {receipt.oneOff.map((line, i) => (
           <div key={i} style={{ ...lineStyle, ...(line.bold ? { fontWeight: 700 } : {}) }}>
             <span>{line.name}</span>
@@ -275,7 +275,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
           <span>{tc('sumOnce')}</span>
           <span>{fmt(totals.oneTimeEffective, locale, catalog)}</span>
         </div>
-        <div style={{ ...capsStyle, color: '#1E4FD6', margin: '18px 0 10px' }}>
+        <div style={{ ...capsStyle, color: '#6D28D9', margin: '18px 0 10px' }}>
           {t('monthlyHeader')}
         </div>
         {receipt.monthly.map((line, i) => (
@@ -429,7 +429,6 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
               padding: 16,
               fontSize: 15.5,
               fontWeight: 700,
-              boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)',
               opacity: submitting ? 0.7 : 1,
             }}
           >
@@ -471,7 +470,6 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
                 padding: '14px 30px',
                 fontSize: 15,
                 fontWeight: 700,
-                boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)',
               }}
             >
               {t('calendlyContinue')}
@@ -529,7 +527,7 @@ const totalRowStyle: React.CSSProperties = {
   justifyContent: 'space-between',
   paddingTop: 8,
   marginTop: 4,
-  borderTop: '1px solid #EEF1F7',
+  borderTop: '1px solid #EFEDF6',
   fontSize: 14,
   fontWeight: 800,
 };

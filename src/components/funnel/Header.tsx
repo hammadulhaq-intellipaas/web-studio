@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { useFunnel, type FunnelStep } from '@/stores/funnel';
 import { LanguagePills } from '../LanguagePills';
-import { BLUE, BORDER, INK, MUTED } from './ui';
+import { BORDER, INK, MUTED } from './ui';
 
 const STEP_NUMS: Partial<Record<FunnelStep, number>> = {
   persona: 1,
@@ -20,13 +20,14 @@ const TOTAL_STEPS = 4;
  * DE / EN switch. Shared with the onboarding form, which passes `onChange` so the chosen
  * locale is also written onto its record.
  */
-export function LanguageToggle({ onChange }: { onChange?: (locale: 'de' | 'en') => void } = {}) {
+export function LanguageToggle({ onChange, dark = false }: { onChange?: (locale: 'de' | 'en') => void; dark?: boolean } = {}) {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
 
   return (
     <LanguagePills
+      dark={dark}
       value={locale === 'en' ? 'en' : 'de'}
       onChange={(target) => {
         onChange?.(target);
@@ -91,23 +92,9 @@ export function Header() {
             style={{ height: 44, width: 44, objectFit: 'cover', objectPosition: 'center 38%' }}
           />
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
-            <span className="site-brand" style={{ fontWeight: 800, fontSize: 17, letterSpacing: -0.2, color: INK, whiteSpace: 'nowrap' }}>
-              IntelliPaaS<span style={{ color: BLUE }}>.io</span>
-            </span>
-            <span
-              className="site-badge"
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: 1.4,
-                textTransform: 'uppercase',
-                color: MUTED,
-                border: `1px solid ${BORDER}`,
-                borderRadius: 999,
-                padding: '3px 9px',
-              }}
-            >
-              {t('webStudio')}
+            {/* The same wordmark as the dark landing page: no badge, the studio name in grey. */}
+            <span className="site-brand" style={{ fontWeight: 650, fontSize: 16.5, letterSpacing: '-0.01em', color: INK, whiteSpace: 'nowrap' }}>
+              IntelliPaaS <span className="site-badge" style={{ color: MUTED, fontWeight: 500 }}>{t('webStudio')}</span>
             </span>
           </span>
         </button>
@@ -143,7 +130,7 @@ export function Header() {
                   style={{
                     height: '100%',
                     borderRadius: 999,
-                    background: 'linear-gradient(90deg,#1E4FD6,#22B8D8)',
+                    background: '#6D28D9',
                     width: `${(stepNum / TOTAL_STEPS) * 100}%`,
                     transition: 'width .45s cubic-bezier(.4,0,.2,1)',
                   }}

@@ -27,7 +27,7 @@ export default async function DatenschutzPage({
   return (
     <OnboardingFrame header={<OnboardingHeader homeHref="/" />}>
       <div style={{ maxWidth: 720, margin: '0 auto', padding: '56px 0 72px' }}>
-        <Link href="/" style={{ color: '#7A879B', fontSize: 13.5, fontWeight: 600, textDecoration: 'none' }}>
+        <Link href="/" style={{ color: '#6B6588', fontSize: 13.5, fontWeight: 600, textDecoration: 'none' }}>
           {tc('back')}
         </Link>
         <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: -0.8, margin: '22px 0 16px' }}>
@@ -38,7 +38,7 @@ export default async function DatenschutzPage({
             <ReactMarkdown>{page.content_markdown}</ReactMarkdown>
           </div>
         ) : (
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: '#4A5872', whiteSpace: 'pre-line' }}>
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: '#514A6B', whiteSpace: 'pre-line' }}>
             {t('datenschutzBody')}
           </p>
         )}

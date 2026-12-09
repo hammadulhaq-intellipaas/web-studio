@@ -17,7 +17,7 @@ test.describe('admin — catalog', () => {
 
       // Fresh public context → recomputed one-time: 3100+350+190+290+490+150 = 4570
       await page.goto('/');
-      await page.getByRole('button', { name: 'Jetzt starten' }).click();
+      await page.getByTestId('landing-start').click();
       await page.getByTestId('persona-gastro').click();
       await page.getByTestId('to-config').click();
       await expect(page.getByTestId('sum-once')).toHaveText('€4.570');

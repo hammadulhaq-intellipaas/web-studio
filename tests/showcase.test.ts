@@ -57,6 +57,16 @@ describe('showcase: publishing', () => {
     expect(missingForPublish({ ...complete, photo_path: PHOTO })).toEqual([]);
   });
 
+  it('a review without a website can be published, without a screenshot', () => {
+    expect(missingForPublish({ ...complete, site_url: '', screenshot_path: null, business_name: '' })).toEqual([]);
+    const parsed = parseShowcaseInput({ ...complete, site_url: '', screenshot_path: null, published: true });
+    expect(parsed.ok).toBe(true);
+  });
+
+  it('a website still needs its screenshot', () => {
+    expect(missingForPublish({ ...complete, screenshot_path: null })).toEqual(['screenshot']);
+  });
+
   it('names what is missing, the agreement included', () => {
     expect(missingForPublish({ ...complete, consent_at: null, screenshot_path: null })).toEqual(['screenshot', "the owner's agreement"]);
   });
@@ -83,7 +93,7 @@ describe('showcase: publishing', () => {
   });
 
   it('trims and caps the text', () => {
-    const parsed = parseShowcaseInput({ ...complete, quote: `  ${'a'.repeat(400)}  ` });
-    expect(parsed.ok && parsed.value.quote.length).toBe(240);
+    const parsed = parseShowcaseInput({ ...complete, quote: `  ${'a'.repeat(700)}  ` });
+    expect(parsed.ok && parsed.value.quote.length).toBe(600);
   });
 });

@@ -77,7 +77,6 @@ export function IntroScreen({ catalog }: { catalog: Catalog }) {
           padding: '17px 44px',
           fontSize: 17,
           fontWeight: 700,
-          boxShadow: '0 10px 26px -8px rgba(30,79,214,.55)',
         }}
       >
         {t('cta')}

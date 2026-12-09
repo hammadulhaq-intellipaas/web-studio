@@ -20,7 +20,7 @@ async function settledTotal(page: import('@playwright/test').Page): Promise<numb
 
 async function openConfigurator(page: import('@playwright/test').Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Jetzt starten' }).click();
+  await page.getByTestId('landing-start').click();
   await page.getByTestId('persona-gastro').click();
   await page.getByTestId('to-config').click();
 }
@@ -110,7 +110,7 @@ test.describe('admin — CMS rules, CRUD & legal', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Jetzt starten' }).click();
+    await page.getByTestId('landing-start').click();
     // Gastro pre-selects `foto`; answering "we have everything" must suppress it.
     await page.getByTestId('persona-gastro').click();
     await page.getByTestId('question-assets').getByRole('button', { name: 'Ja' }).click();

@@ -131,7 +131,7 @@ export function ConfirmScreen({
               <div style={{ fontSize: 13, color: MUTED, margin: '14px 0 8px' }}>{t('termsLead')}</div>
               <div style={{ display: 'grid', gap: 8 }}>
                 {parts.map((part, i) => (
-                  <details key={i} data-testid={`onb-terms-part-${i}`} style={{ border: `1px solid ${BORDER}`, borderRadius: 12, padding: '11px 14px', background: '#FAFBFE' }}>
+                  <details key={i} data-testid={`onb-terms-part-${i}`} style={{ border: `1px solid ${BORDER}`, borderRadius: 12, padding: '11px 14px', background: '#FBFAFE' }}>
                     <summary style={{ cursor: 'pointer', fontSize: 14.5, fontWeight: 700, color: INK }}>{part.title}</summary>
                     <div className="onb-markdown" style={{ fontSize: 14, lineHeight: 1.6, color: BODY, marginTop: 8 }}>
                       <ReactMarkdown>{part.body}</ReactMarkdown>
@@ -191,7 +191,7 @@ export function ConfirmScreen({
           </div>
           <div>
             <label style={labelStyle}>{t('dateLabel')}</label>
-            <div style={{ ...inputStyle(false), background: '#F5F7FB', color: BODY }}>{today}</div>
+            <div style={{ ...inputStyle(false), background: '#F7F6FC', color: BODY }}>{today}</div>
           </div>
         </div>
         {error && (
@@ -217,8 +217,8 @@ export function ConfirmScreen({
               className={ready ? 'hov-lift1' : undefined}
               style={
                 ready
-                  ? { ...gradButton, borderRadius: 12, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)', opacity: busy ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
-                  : { fontFamily: 'inherit', cursor: 'not-allowed', background: '#EEF1F7', border: `1.5px solid ${BORDER}`, color: MUTED, borderRadius: 12, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
+                  ? { ...gradButton, borderRadius: 12, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, opacity: busy ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
+                  : { fontFamily: 'inherit', cursor: 'not-allowed', background: '#EFEDF6', border: `1.5px solid ${BORDER}`, color: MUTED, borderRadius: 12, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
               }
             >
               {busy && <Spinner onDark />}

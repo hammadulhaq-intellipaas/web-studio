@@ -148,11 +148,11 @@ export function UploadInput({
           className="hov-blue-border"
           data-testid={`upload-${field.id}`}
           style={{
-            border: '1.5px dashed #B9C6DB',
+            border: '1.5px dashed #C4BDD8',
             borderRadius: 12,
             padding: '18px 14px',
             textAlign: 'center',
-            background: '#FAFBFE',
+            background: '#FBFAFE',
             transition: 'border-color .15s',
             opacity: busy ? 0.6 : 1,
           }}
@@ -165,7 +165,7 @@ export function UploadInput({
               fontSize: 13,
               fontWeight: 700,
               color: BLUE,
-              background: '#EDF3FF',
+              background: '#F4EFFE',
               borderRadius: 9,
               padding: '8px 16px',
             }}
@@ -212,8 +212,8 @@ export function UploadInput({
                 gap: 8,
                 fontSize: 11.5,
                 fontWeight: 600,
-                background: '#EDF3FF',
-                color: '#1E4FD6',
+                background: '#F4EFFE',
+                color: '#6D28D9',
                 borderRadius: 999,
                 padding: '5px 8px 5px 11px',
               }}
@@ -229,7 +229,7 @@ export function UploadInput({
                     cursor: 'pointer',
                     border: 'none',
                     background: '#ffffff',
-                    color: '#1E4FD6',
+                    color: '#6D28D9',
                     borderRadius: '50%',
                     width: 18,
                     height: 18,

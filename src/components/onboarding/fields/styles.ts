@@ -50,7 +50,7 @@ export const labelStyle: CSSProperties = {
 
 export const helpStyle: CSSProperties = {
   fontSize: 12.5,
-  color: '#7A879B',
+  color: '#6B6588',
   lineHeight: 1.5,
   margin: '-2px 0 8px',
 };

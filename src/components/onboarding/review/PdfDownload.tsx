@@ -60,7 +60,7 @@ export function PdfDownload({
   } as const;
   const style =
     variant === 'primary'
-      ? { ...base, ...gradButton, borderRadius: 12, padding: '14px 30px', fontSize: 15, fontWeight: 700, boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)', opacity: busy ? 0.85 : 1 }
+      ? { ...base, ...gradButton, borderRadius: 12, padding: '14px 30px', fontSize: 15, fontWeight: 700, opacity: busy ? 0.85 : 1 }
       : variant === 'outline'
         ? { ...base, fontSize: 13.5, fontWeight: 700, color: BLUE, border: `1.5px solid ${BORDER}`, background: '#ffffff', borderRadius: 11, padding: '10px 16px' }
         : { ...base, fontSize: 13.5, fontWeight: 700, color: BLUE, border: 'none', background: 'none', padding: 0 };

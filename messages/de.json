@@ -810,5 +810,82 @@
     "copyLink": "Link kopieren",
     "copied": "Kopiert",
     "help": "Wenn Sie beim Ausfüllen nicht weiterkommen, schreiben Sie uns einfach an {support}."
+  },
+  "landing": {
+    "nav": {
+      "work": "Projekte",
+      "prices": "Preise",
+      "process": "Ablauf",
+      "company": "IntelliPaaS",
+      "cta": "Angebot konfigurieren",
+      "menu": "Menü"
+    },
+    "hero": {
+      "titleA": "Websites für Praxen, Agenturen und Selbstständige.",
+      "titleB": "Den Festpreis sehen Sie sofort.",
+      "sub": "Beantworten Sie ein paar Fragen zu Ihrem Vorhaben. Sie sehen sofort, welches Paket passt und was es kostet. Unverbindlich und ohne Anmeldung.",
+      "cta": "Angebot konfigurieren",
+      "secondary": "Projekte ansehen",
+      "recent": "Zuletzt live gegangen:"
+    },
+    "work": {
+      "eyebrow": "Projekte",
+      "title": "Unsere Kunden, in ihren eigenen Worten.",
+      "visit": "{domain} ansehen",
+      "shotAlt": "Startseite von {name}",
+      "originalNote": ""
+    },
+    "prices": {
+      "eyebrow": "Festpreise",
+      "title": "Vier Pakete. Welches passt, zeigt Ihnen der Konfigurator.",
+      "from": "Festpreis",
+      "care": "Betreuung mit Hosting, Updates und Backups ab {price} im Monat.",
+      "vat": "Endpreise, keine USt. (Reverse-Charge, Rechnung der IntelliPaaS Inc., USA). Extras wählen Sie im Konfigurator dazu.",
+      "cta": "Paket und Preis berechnen"
+    },
+    "process": {
+      "eyebrow": "Ablauf",
+      "title": "So kommt Ihre Website zustande.",
+      "steps": [
+        {
+          "title": "Konfigurieren",
+          "body": "Sie beantworten ein paar Fragen und sehen Paket und Preis sofort. Das dauert wenige Minuten."
+        },
+        {
+          "title": "Persönliches Gespräch",
+          "body": "Wir melden uns bei Ihnen, meist noch am selben Tag, und klären offene Punkte."
+        },
+        {
+          "title": "Anzahlung und Briefing",
+          "body": "Nach der Anzahlung von 50 % füllen Sie unser Briefing aus: Inhalte, Bilder, Wünsche, Beispiele, die Ihnen gefallen."
+        },
+        {
+          "title": "Entwürfe",
+          "body": "Sie bekommen Designentwürfe für Ihre Seite, wählen eine Richtung und sagen uns, was noch fehlt."
+        },
+        {
+          "title": "Livegang",
+          "body": "Wir setzen Ihr Feedback um und stellen die Seite live. Auf Wunsch betreuen wir sie danach weiter."
+        }
+      ]
+    },
+    "company": {
+      "eyebrow": "Hinter Web Studio",
+      "title": "Ein Angebot von IntelliPaaS.",
+      "body": "IntelliPaaS baut eine Plattform, die KI-Spezialisten mit den Systemen eines Unternehmens verbindet, vom CRM bis zur Buchhaltung. Web Studio ist der Bereich, der Websites für kleine Unternehmen baut. Soll Ihre Website später mit anderen Systemen zusammenarbeiten, kommt das aus demselben Haus.",
+      "link": "intellipaas.io ansehen",
+      "factsTitle": "Bei jeder Website dabei"
+    },
+    "start": {
+      "title": "In welcher Branche sind Sie tätig?",
+      "sub": "Wir wählen passende Antworten für Sie vor. Sie können alles ändern."
+    },
+    "footer": {
+      "tagline": "Websites für kleine Unternehmen. Ein Angebot der IntelliPaaS Inc.",
+      "studio": "Web Studio",
+      "legal": "Rechtliches",
+      "company": "IntelliPaaS",
+      "contact": "Kontakt"
+    }
   }
 }

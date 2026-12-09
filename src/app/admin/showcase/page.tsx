@@ -13,8 +13,10 @@ export default async function ShowcasePage() {
     <div>
       <h1 className="mb-1 text-2xl font-extrabold tracking-tight">Showcase</h1>
       <p className="mb-6 max-w-3xl text-sm text-slate-600">
-        Websites we have built: paste the link and the screenshot is taken for you, then add the owner&apos;s name, photo, title and
-        review. A card links to the live site. The homepage does not show the showcase yet.
+        Websites we have built and what their owners say. Paste the link and the screenshot is taken for you, then add the owner&apos;s
+        name, photo, title and review. Published entries appear on the homepage in this order: the first entry with a website is shown
+        large, the other websites below it, and reviews without a website next to the process steps. Add a photo for every owner or
+        for none: the homepage never shows initials.
       </p>
       {pending.length === 0 ? (
         <ShowcaseEditor items={await loadShowcase()} />

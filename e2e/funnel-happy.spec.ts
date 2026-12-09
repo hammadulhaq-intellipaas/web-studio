@@ -58,7 +58,7 @@ test.describe('public funnel (de) — happy path', () => {
     await expect(page.getByText(GASTRO.sumOnceDiscountedDe)).toBeVisible();
 
     await page.getByTestId('restart').click();
-    await expect(page.getByRole('button', { name: 'Jetzt starten' })).toBeVisible();
+    await expect(page.getByTestId('landing-start')).toBeVisible();
   });
 
   test('configurator adjustments — bundle / care / AI bundle change totals', async ({ page }) => {
@@ -85,7 +85,7 @@ test.describe('public funnel (de) — happy path', () => {
 
   test('BYOW branch recommends Bring Your Own Website', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Jetzt starten' }).click();
+    await page.getByTestId('landing-start').click();
     await page.getByTestId('persona-handwerk').click();
     await page.getByTestId('opt-hasSite-website').click();
     await page.getByTestId('opt-selfbuilt-ja').click();
@@ -105,7 +105,7 @@ test.describe('public funnel — mobile viewport', () => {
   // 375px — a known, intentional characteristic, so it isn't asserted here.)
   test('landing has no horizontal overflow on mobile', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('button', { name: 'Jetzt starten' })).toBeVisible();
+    await expect(page.getByTestId('landing-start')).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

@@ -70,13 +70,13 @@ html[data-unsaved] [data-funnel-root] {
 
 .funnel input::placeholder,
 .funnel textarea::placeholder {
-  color: #9aa7bc;
+  color: #9a94b3;
 }
 
 .funnel input:focus,
 .funnel textarea:focus {
   outline: 2px solid #1e5eff33;
-  border-color: #1e5eff !important;
+  border-color: #6d28d9 !important;
 }
 
 @media (max-width: 960px) {
@@ -134,7 +134,7 @@ html[data-unsaved] [data-funnel-root] {
   [data-cfg-side],
   [data-sidebar-scroll] {
     scrollbar-width: thin;
-    scrollbar-color: #cbd5e4 transparent;
+    scrollbar-color: #d3cee3 transparent;
   }
   [data-cfg-col]::-webkit-scrollbar,
   [data-cfg-side]::-webkit-scrollbar,
@@ -144,7 +144,7 @@ html[data-unsaved] [data-funnel-root] {
   [data-cfg-col]::-webkit-scrollbar-thumb,
   [data-cfg-side]::-webkit-scrollbar-thumb,
   [data-sidebar-scroll]::-webkit-scrollbar-thumb {
-    background: #cbd5e4;
+    background: #d3cee3;
     border-radius: 999px;
   }
   /* Left column scrolls as a whole; the sidebar scrolls its receipt area only,
@@ -162,10 +162,10 @@ html[data-unsaved] [data-funnel-root] {
 
 /* Hover utilities replacing the prototype's style-hover attributes */
 .hov-blue-border:hover {
-  border-color: #1e5eff !important;
+  border-color: #6d28d9 !important;
 }
 .hov-blue-text:hover {
-  color: #1e5eff !important;
+  color: #6d28d9 !important;
 }
 .hov-fade:hover {
   opacity: 0.8;
@@ -177,16 +177,16 @@ html[data-unsaved] [data-funnel-root] {
   transform: translateY(-1px);
 }
 .hov-card:hover {
-  border-color: #1e5eff !important;
+  border-color: #6d28d9 !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -12px rgba(15, 36, 64, 0.25);
+  box-shadow: 0 10px 24px -12px rgba(22, 17, 43, 0.25);
 }
 .hov-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px -8px rgba(30, 79, 214, 0.6);
+  box-shadow: none;
 }
 .hov-ink-bg:hover {
-  background: #1e4fd6 !important;
+  background: #6d28d9 !important;
 }
 .hov-danger:hover {
   background: #d6493e !important;
@@ -194,29 +194,29 @@ html[data-unsaved] [data-funnel-root] {
 }
 .hov-white-bg:hover {
   background: rgba(255, 255, 255, 0.9) !important;
-  color: #0f2440 !important;
+  color: #16112b !important;
 }
 .hov-ink-text:hover {
-  color: #0f2440 !important;
+  color: #16112b !important;
 }
 .hov-green-dark:hover {
-  color: #0f2440 !important;
+  color: #16112b !important;
 }
 .hov-blue-stepper:hover {
-  border-color: #1e5eff !important;
-  color: #1e5eff !important;
+  border-color: #6d28d9 !important;
+  color: #6d28d9 !important;
 }
 
 /* Rendered legal copy (privacy policy), sourced as markdown from the CMS. */
 .legal-markdown {
   font-size: 15px;
   line-height: 1.65;
-  color: #4a5872;
+  color: #514a6b;
 }
 .legal-markdown h3 {
   font-size: 17px;
   font-weight: 700;
-  color: #0f2440;
+  color: #16112b;
   margin: 28px 0 8px;
 }
 .legal-markdown p {
@@ -230,10 +230,10 @@ html[data-unsaved] [data-funnel-root] {
   margin-bottom: 4px;
 }
 .legal-markdown strong {
-  color: #0f2440;
+  color: #16112b;
 }
 .legal-markdown a {
-  color: #1e5eff;
+  color: #6d28d9;
   font-weight: 600;
 }
 
@@ -256,17 +256,17 @@ html[data-unsaved] [data-funnel-root] {
   list-style: decimal;
 }
 .onb-markdown li::marker {
-  color: #1e5eff;
+  color: #6d28d9;
 }
 .onb-markdown li {
   margin-bottom: 6px;
 }
 .onb-markdown strong {
-  color: #0f2440;
+  color: #16112b;
   font-weight: 700;
 }
 .onb-markdown a {
-  color: #1e5eff;
+  color: #6d28d9;
   font-weight: 600;
 }
 .onb-markdown--list ul {
@@ -288,7 +288,7 @@ html[data-unsaved] [data-funnel-root] {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #1e5eff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-4.9' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+  background: #6d28d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-4.9' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
 }
 
 /* Onboarding form: reveals fade in like the funnel screens. */
@@ -362,9 +362,9 @@ html[data-unsaved] [data-funnel-root] {
 
 /* The question a client was sent to from the review, briefly highlighted on arrival. */
 @keyframes onbFlash {
-  0% { box-shadow: 0 0 0 0 rgba(30, 94, 255, 0); }
-  25% { box-shadow: 0 0 0 6px rgba(30, 94, 255, 0.18); }
-  100% { box-shadow: 0 0 0 0 rgba(30, 94, 255, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
+  25% { box-shadow: 0 0 0 6px rgba(109, 40, 217, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
 }
 .onb-flash {
   border-radius: 12px;
@@ -410,7 +410,7 @@ html[data-unsaved] [data-funnel-root] {
   gap: 5px;
 }
 .onb-prose li::marker {
-  color: #1e5eff;
+  color: #6d28d9;
 }
 
 /* Site header on phones (quote form and onboarding form): always one row, never wider than
@@ -510,5 +510,83 @@ html[data-unsaved] [data-funnel-root] {
 @container (max-width: 380px) {
   .support-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------
+   The dark landing page (src/components/landing). Hover states and the
+   phone layout; the colours themselves live in landing/theme.ts.
+   ------------------------------------------------------------------ */
+html:has([data-landing]),
+body:has([data-landing]) {
+  background: #0B0913 !important;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+[data-landing] ::selection {
+  background: #3A2F6B;
+  color: #ffffff;
+}
+[data-landing] a:focus-visible,
+[data-landing] button:focus-visible {
+  outline: 2px solid #B8C3FF;
+  outline-offset: 3px;
+}
+.ld-primary:hover {
+  background: #D3DAFF !important;
+}
+.ld-secondary:hover {
+  border-color: #6B6294 !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+.ld-link:hover,
+.ld-domain:hover {
+  color: #ECEBF7 !important;
+}
+.ld-domain:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+.ld-arrow-link:hover {
+  color: #E4DAFF !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+.ld-shot {
+  transition: border-color 0.2s;
+}
+.ld-shot:hover {
+  border-color: #5A5180 !important;
+}
+@media (min-width: 961px) {
+  .ld-sticky {
+    position: sticky;
+    top: 110px;
+  }
+}
+@media (max-width: 960px) {
+  .ld-nav-links {
+    display: none !important;
+  }
+  .ld-featured,
+  .ld-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ld-footer {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+@media (max-width: 640px) {
+  .ld-nav-cta {
+    display: none !important;
+  }
+  .ld-work-rest {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ld-price-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ld-price-row > div:last-child {
+    text-align: left !important;
   }
 }

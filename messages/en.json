@@ -810,5 +810,82 @@
     "copyLink": "Copy link",
     "copied": "Copied",
     "help": "If you have any difficulty filling out the form, please contact us at {support}."
+  },
+  "landing": {
+    "nav": {
+      "work": "Work",
+      "prices": "Prices",
+      "process": "Process",
+      "company": "IntelliPaaS",
+      "cta": "Configure a quote",
+      "menu": "Menu"
+    },
+    "hero": {
+      "titleA": "Websites for practices, agencies and independents.",
+      "titleB": "You see the fixed price right away.",
+      "sub": "Answer a few questions about your project. You see right away which package fits and what it costs. No obligation, no sign-up.",
+      "cta": "Configure a quote",
+      "secondary": "See our work",
+      "recent": "Recently launched:"
+    },
+    "work": {
+      "eyebrow": "Work",
+      "title": "Our clients, in their own words.",
+      "visit": "Visit {domain}",
+      "shotAlt": "Homepage of {name}",
+      "originalNote": "Our clients are based in Germany, so their reviews are shown in the original German."
+    },
+    "prices": {
+      "eyebrow": "Fixed prices",
+      "title": "Four packages. The configurator shows which one fits.",
+      "from": "Fixed price",
+      "care": "Care plans with hosting, updates and backups from {price} a month.",
+      "vat": "Final prices, no VAT (reverse charge, invoice from IntelliPaaS Inc., USA). You add extras in the configurator.",
+      "cta": "Work out my package and price"
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "How your website comes together.",
+      "steps": [
+        {
+          "title": "Configure",
+          "body": "You answer a few questions and see the package and price right away. It takes a few minutes."
+        },
+        {
+          "title": "A personal call",
+          "body": "We get in touch, usually the same day, and settle any open points."
+        },
+        {
+          "title": "Deposit and brief",
+          "body": "After the 50% deposit you fill in our brief: content, images, wishes, examples you like."
+        },
+        {
+          "title": "Drafts",
+          "body": "You get design drafts for your site, pick a direction and tell us what is missing."
+        },
+        {
+          "title": "Launch",
+          "body": "We work in your feedback and take the site live. If you like, we look after it from then on."
+        }
+      ]
+    },
+    "company": {
+      "eyebrow": "Behind Web Studio",
+      "title": "Part of IntelliPaaS.",
+      "body": "IntelliPaaS builds a platform that connects AI specialists to a company’s systems, from the CRM to accounting. Web Studio is the part that builds websites for small businesses. If your website should later work with your other systems, that comes from the same team.",
+      "link": "Visit intellipaas.io",
+      "factsTitle": "Included with every website"
+    },
+    "start": {
+      "title": "Which industry are you in?",
+      "sub": "We preselect answers that fit. You can change all of them."
+    },
+    "footer": {
+      "tagline": "Websites for small businesses. Part of IntelliPaaS Inc.",
+      "studio": "Web Studio",
+      "legal": "Legal",
+      "company": "IntelliPaaS",
+      "contact": "Contact"
+    }
   }
 }

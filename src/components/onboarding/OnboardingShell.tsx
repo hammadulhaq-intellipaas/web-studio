@@ -302,9 +302,9 @@ export function OnboardingShell({
         marginBottom: 16,
         fontSize: 13,
         fontWeight: 600,
-        color: notice === 'redacted' ? '#7A4B0F' : '#1E4FD6',
-        background: notice === 'redacted' ? '#FFF7E6' : '#EDF3FF',
-        border: `1px solid ${notice === 'redacted' ? '#F1D18A' : '#CBD9EE'}`,
+        color: notice === 'redacted' ? '#7A4B0F' : '#6D28D9',
+        background: notice === 'redacted' ? '#FFF7E6' : '#F4EFFE',
+        border: `1px solid ${notice === 'redacted' ? '#F1D18A' : '#DCD0F5'}`,
         borderRadius: 10,
         padding: '10px 14px',
       }}

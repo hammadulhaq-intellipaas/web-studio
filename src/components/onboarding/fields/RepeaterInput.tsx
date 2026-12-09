@@ -65,8 +65,8 @@ export function SubInput({
                 padding: '8px 13px',
                 borderRadius: 10,
                 border: `1.5px solid ${on ? BLUE : invalid ? DANGER : BORDER}`,
-                background: on ? '#EEF3FF' : '#ffffff',
-                color: on ? BLUE : '#33405A',
+                background: on ? '#F4EFFE' : '#ffffff',
+                color: on ? BLUE : '#38324F',
               }}
             >
               {on ? '✓ ' : ''}
@@ -155,7 +155,7 @@ export function RepeaterInput({
           <div
             key={row._id}
             data-testid={`row-${field.id}-${index}`}
-            style={{ background: '#F8FAFE', border: `1px solid ${BORDER}`, borderRadius: 12, padding: '12px 14px' }}
+            style={{ background: '#FAF9FD', border: `1px solid ${BORDER}`, borderRadius: 12, padding: '12px 14px' }}
           >
             <div
               style={{

@@ -118,13 +118,13 @@ export function FieldShell({
           id={whyId}
           data-testid={`why-text-${field.id}`}
           style={{
-            background: '#F3F7FF',
-            border: '1px solid #D8E4FB',
+            background: '#F8F5FF',
+            border: '1px solid #E5DAFB',
             borderRadius: 10,
             padding: '9px 12px',
             fontSize: 12.5,
             lineHeight: 1.5,
-            color: '#3C5480',
+            color: '#4A3F78',
             margin: '0 0 8px',
           }}
         >
@@ -144,12 +144,12 @@ export function FieldShell({
         <div
           data-testid={`dk-active-${field.id}`}
           style={{
-            background: '#F5F7FB',
+            background: '#F7F6FC',
             border: `1px dashed ${BORDER}`,
             borderRadius: 10,
             padding: '10px 14px',
             fontSize: 13.5,
-            color: '#4A5872',
+            color: '#514A6B',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
@@ -181,7 +181,7 @@ export function FieldShell({
       )}
 
       {noneLabel && !dontKnow && (
-        <label style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 9, fontSize: 13.5, color: '#4A5872', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 9, fontSize: 13.5, color: '#514A6B', cursor: 'pointer' }}>
           <input
             type="checkbox"
             data-testid={`none-${field.id}`}

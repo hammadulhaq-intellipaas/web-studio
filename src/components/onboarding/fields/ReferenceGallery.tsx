@@ -136,7 +136,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
           borderRadius: 10,
           border: `1.5px solid ${isChosen ? BLUE : BORDER}`,
           background: isChosen ? BLUE : '#ffffff',
-          color: isChosen ? '#ffffff' : blocked ? '#A8B2C3' : INK,
+          color: isChosen ? '#ffffff' : blocked ? '#ADA7C0' : INK,
           whiteSpace: 'nowrap',
         }}
       >
@@ -151,7 +151,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
       aria-modal="true"
       aria-label={t('title')}
       data-testid="reference-gallery"
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: '#F5F7FB', display: 'flex', flexDirection: 'column' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: '#F7F6FC', display: 'flex', flexDirection: 'column' }}
     >
       <div
         style={{
@@ -267,7 +267,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
                         padding: '8px 14px',
                         border: 'none',
                         background: shown ? INK : 'transparent',
-                        color: shown ? '#ffffff' : unavailable ? '#A8B2C3' : INK,
+                        color: shown ? '#ffffff' : unavailable ? '#ADA7C0' : INK,
                       }}
                     >
                       {t(d)}
@@ -283,7 +283,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
                   data-testid="gallery-picture"
                   style={
                     showsPhone
-                      ? { width: 'min(390px, 100%)', border: '10px solid #1B2433', borderRadius: 30, overflow: 'hidden', background: '#ffffff' }
+                      ? { width: 'min(390px, 100%)', border: '10px solid #1C1730', borderRadius: 30, overflow: 'hidden', background: '#ffffff' }
                       : { width: '100%', maxWidth: 1100, border: `1px solid ${BORDER}`, borderRadius: 10, overflow: 'hidden', background: '#ffffff', boxShadow: '0 8px 24px -16px rgba(16,24,40,.35)' }
                   }
                 >
@@ -360,12 +360,12 @@ function Overview({
   }
   return (
     <div style={{ maxWidth: 1180, margin: '0 auto', padding: '18px 16px 40px' }}>
-      <p style={{ fontSize: 14.5, lineHeight: 1.55, color: '#4A5872', margin: '0 0 18px', maxWidth: 760 }}>{intro}</p>
+      <p style={{ fontSize: 14.5, lineHeight: 1.55, color: '#514A6B', margin: '0 0 18px', maxWidth: 760 }}>{intro}</p>
       <div style={{ display: 'grid', gap: 26 }}>
         {groups.map((g) => (
           <section key={g.heading || '_'}>
             {g.heading && (
-              <h3 style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#7A879B', margin: '0 0 10px' }}>{g.heading}</h3>
+              <h3 style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#6B6588', margin: '0 0 10px' }}>{g.heading}</h3>
             )}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 16 }}>
               {g.options.map((o) => {
@@ -402,7 +402,7 @@ function Overview({
                       )}
                       <span style={{ display: 'block', padding: '12px 14px 6px' }}>
                         <span style={{ display: 'block', fontSize: 15, fontWeight: 700, color: INK }}>{label(o, 'label', locale)}</span>
-                        <span style={{ display: 'block', fontSize: 12.5, color: '#7A879B', lineHeight: 1.45, marginTop: 2 }}>{label(o, 'hint', locale)}</span>
+                        <span style={{ display: 'block', fontSize: 12.5, color: '#6B6588', lineHeight: 1.45, marginTop: 2 }}>{label(o, 'hint', locale)}</span>
                       </span>
                     </button>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '6px 14px 14px', marginTop: 'auto' }}>

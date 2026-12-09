@@ -32,7 +32,8 @@ export const GASTRO = {
   sumMonthlyDiscountedDe: '€83,97/Mon.',
 };
 
-export const START_BUTTON = { de: 'Jetzt starten', en: 'Start now' } as const;
+/** The landing page's main "configure a quote" button (the label appears more than once, so tests use this id). */
+export const START_TEST_ID = 'landing-start';
 
 /** A fully-formed lead for UI form fills. */
 export const LEAD = {

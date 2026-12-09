@@ -30,8 +30,8 @@ function reason(item: ReportItem, t: ReturnType<typeof useTranslations>): string
 
 const bubble = {
   position: 'relative',
-  background: '#F3F7FF',
-  border: '1px solid #D8E4FB',
+  background: '#F8F5FF',
+  border: '1px solid #E5DAFB',
   borderRadius: '4px 16px 16px 16px',
   padding: '16px 18px',
   minWidth: 0,

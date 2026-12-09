@@ -126,7 +126,7 @@ export function DateInput({
             border: `1.5px solid ${BORDER}`,
             borderRadius: 12,
             background: '#ffffff',
-            boxShadow: '0 8px 24px rgba(15,36,64,.10)',
+            boxShadow: '0 8px 24px rgba(22, 17, 43,.10)',
             maxWidth: 320,
           }}
         >
@@ -172,7 +172,7 @@ export function DateInput({
                     borderRadius: 8,
                     border: '1px solid transparent',
                     background: selected ? BLUE : 'transparent',
-                    color: selected ? '#ffffff' : off ? '#C3CBD8' : outside ? MUTED : INK,
+                    color: selected ? '#ffffff' : off ? '#CCC7D9' : outside ? MUTED : INK,
                     cursor: off ? 'not-allowed' : 'pointer',
                     opacity: off ? 0.65 : 1,
                   }}

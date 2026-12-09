@@ -1,13 +1,13 @@
 // Reusable funnel navigation helpers, extending the walkToConfigurator pattern
 // from the original funnel spec.
 import { expect, type Page } from '@playwright/test';
-import { START_BUTTON, LEAD } from '../fixtures';
+import { LEAD } from '../fixtures';
 
 type Locale = 'de' | 'en';
 
 export async function startFunnel(page: Page, locale: Locale = 'de') {
   await page.goto(locale === 'en' ? '/en' : '/');
-  await page.getByRole('button', { name: START_BUTTON[locale] }).click();
+  await page.getByTestId('landing-start').click();
 }
 
 /** intro → persona → questions → configurator (accepting the recommended answers). */

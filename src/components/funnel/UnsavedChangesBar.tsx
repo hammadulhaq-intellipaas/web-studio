@@ -54,10 +54,10 @@ export function UnsavedChangesBar() {
         right: 0,
         bottom: 0,
         zIndex: 60,
-        background: '#0F2440',
+        background: '#16112B',
         color: '#ffffff',
         borderTop: '3px solid #F5A524',
-        boxShadow: '0 -12px 32px -8px rgba(15,36,64,.45)',
+        boxShadow: '0 -12px 32px -8px rgba(22, 17, 43,.45)',
       }}
     >
       <div
@@ -76,7 +76,7 @@ export function UnsavedChangesBar() {
           <span className="unsaved-dot" aria-hidden />
           <div>
             <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: -0.2 }}>{t('unsavedTitle')}</div>
-            <div style={{ fontSize: 12.5, color: state === 'error' ? '#FFB4A8' : '#C7D4EA', marginTop: 2 }} role={state === 'error' ? 'alert' : undefined}>
+            <div style={{ fontSize: 12.5, color: state === 'error' ? '#FFB4A8' : '#D6CCEE', marginTop: 2 }} role={state === 'error' ? 'alert' : undefined}>
               {state === 'error' ? t('saveError') : t('unsavedHint')}
             </div>
           </div>
@@ -111,7 +111,7 @@ export function UnsavedChangesBar() {
               fontFamily: 'inherit',
               cursor: 'pointer',
               border: 'none',
-              background: 'linear-gradient(100deg,#F5A524,#FFC75F)',
+              background: '#F5A524',
               color: '#1B1405',
               borderRadius: 12,
               padding: '13px 30px',

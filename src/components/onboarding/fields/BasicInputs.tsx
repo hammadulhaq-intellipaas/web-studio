@@ -78,7 +78,7 @@ export function TextAreaInput({
         style={inputStyle(invalid, { resize: 'vertical', lineHeight: 1.5 })}
       />
       {left < 200 && (
-        <div style={{ fontSize: 11.5, color: left < 0 ? '#D6493E' : '#9AA7BC', textAlign: 'right', marginTop: 3 }}>
+        <div style={{ fontSize: 11.5, color: left < 0 ? '#D6493E' : '#9A94B3', textAlign: 'right', marginTop: 3 }}>
           {t('charsLeft', { n: Math.max(0, left) })}
         </div>
       )}

@@ -47,3 +47,6 @@ playwright-report/
 e2e/.auth/
 .tmp/
 .cleanup-backup/
+
+# local preview fixture for the landing page (SHOWCASE_FIXTURE=1)
+public/_fixture/

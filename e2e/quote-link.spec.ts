@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { fillLeadAndSubmit, passCalendlyPanel, walkToConfigurator } from './helpers/funnel';
 import { db, getLeadByEmail, quotesSchemaReady } from './helpers/db';
-import { GASTRO, START_BUTTON, testEmail } from './fixtures';
+import { GASTRO, testEmail } from './fixtures';
 
 // Suite M — the customer's permanent quote link. After a submit the `?c=` link keeps
 // working as the live quote: it reopens the configuration with the quote banner, edits are
@@ -191,7 +191,7 @@ test.describe('public funnel — permanent quote link', () => {
     // that is how a team member ended up editing another customer's quote.
     const fresh = await other.newPage();
     await fresh.goto('/');
-    await expect(fresh.getByRole('button', { name: START_BUTTON.de })).toBeVisible();
+    await expect(fresh.getByTestId('landing-start')).toBeVisible();
     await expect(fresh.getByTestId('quote-banner')).toHaveCount(0);
     expect(fresh.url()).not.toMatch(/[?&]c=/);
     await other.close();

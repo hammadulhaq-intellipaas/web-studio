@@ -11,7 +11,7 @@ export { INK, BLUE, GRAD, BORDER, MUTED, MUTED2, BODY, GOLD_BG, GREEN, gradButto
 export function CheckIcon({ size = 14 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ flex: 'none' }}>
-      <circle cx="12" cy="12" r="10" fill="#E8F0FF" />
+      <circle cx="12" cy="12" r="10" fill="#EFE8FD" />
       <path
         d="M8 12.5l2.6 2.6L16 9.5"
         stroke={BLUE}
@@ -55,7 +55,7 @@ export function Toggle({ on }: { on: boolean }) {
         width: 40,
         height: 23,
         borderRadius: 999,
-        background: on ? BLUE : '#CBD5E4',
+        background: on ? BLUE : '#D3CEE3',
         position: 'relative',
         transition: 'background .2s',
       }}
@@ -239,7 +239,7 @@ export function InfoTooltip({ text, label }: { text: string | null | undefined; 
                 background: '#ffffff',
                 border: `1px solid ${BORDER}`,
                 borderRadius: 10,
-                boxShadow: '0 8px 24px rgba(15,36,64,.16)',
+                boxShadow: '0 8px 24px rgba(22, 17, 43,.16)',
                 padding: '10px 12px',
                 fontSize: 12,
                 lineHeight: 1.5,

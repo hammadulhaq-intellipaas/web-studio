@@ -70,7 +70,7 @@ export function QuoteBanner({ catalog }: { catalog: Catalog }) {
         fontFamily: 'inherit',
         cursor: disabled ? 'not-allowed' : 'pointer',
         border: disabled ? `1.5px solid ${BORDER}` : primary ? 'none' : `1.5px solid ${BORDER}`,
-        background: disabled ? '#EEF1F7' : primary ? 'linear-gradient(100deg,#1E4FD6,#22B8D8)' : '#ffffff',
+        background: disabled ? '#EFEDF6' : primary ? '#16112B' : '#ffffff',
         color: disabled ? MUTED : primary ? '#ffffff' : INK,
         borderRadius: 10,
         padding: '9px 16px',
@@ -96,8 +96,8 @@ export function QuoteBanner({ catalog }: { catalog: Catalog }) {
       data-testid="quote-banner"
       style={{
         flex: 'none',
-        background: teamBar ? '#0F2440' : locked ? (accepted ? '#F1FAF5' : '#FFF7ED') : '#EEF4FF',
-        borderBottom: `1px solid ${teamBar ? '#1E4FD6' : locked ? (accepted ? '#BFE6D2' : '#FED7AA') : '#D5E2FF'}`,
+        background: teamBar ? '#16112B' : locked ? (accepted ? '#F1FAF5' : '#FFF7ED') : '#F4EFFE',
+        borderBottom: `1px solid ${teamBar ? '#6D28D9' : locked ? (accepted ? '#BFE6D2' : '#FED7AA') : '#E5DAFB'}`,
         color: teamBar ? '#ffffff' : INK,
       }}
     >
@@ -115,16 +115,16 @@ export function QuoteBanner({ catalog }: { catalog: Catalog }) {
         <div style={{ flex: 1, minWidth: 240 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
             {teamBar
-              ? pill(t('teamBadge'), '#0F2440', '#8FD8EA')
+              ? pill(t('teamBadge'), '#16112B', '#B8C3FF')
               : locked
                 ? pill(lockedTitle, accepted ? '#1E6E44' : '#9A3412', accepted ? '#DCF3E6' : '#FFEDD5')
-                : pill(quote.draft ? t('bannerDraft') : t('bannerTitle', { date }), BLUE, '#DCE7FF')}
+                : pill(quote.draft ? t('bannerDraft') : t('bannerTitle', { date }), BLUE, '#EBE2FB')}
             <span style={{ fontSize: 14, fontWeight: 800, letterSpacing: -0.2 }}>
               {teamBar ? t('teamFor', { name }) : totals}
             </span>
-            {teamBar && <span style={{ fontSize: 13, color: '#8FD8EA', fontWeight: 600 }}>{totals}</span>}
+            {teamBar && <span style={{ fontSize: 13, color: '#B8C3FF', fontWeight: 600 }}>{totals}</span>}
           </div>
-          <div style={{ fontSize: 12.5, color: teamBar ? '#C7D4EA' : locked ? (accepted ? '#1E6E44' : '#9A3412') : BODY, marginTop: 4, lineHeight: 1.45 }}>
+          <div style={{ fontSize: 12.5, color: teamBar ? '#D6CCEE' : locked ? (accepted ? '#1E6E44' : '#9A3412') : BODY, marginTop: 4, lineHeight: 1.45 }}>
             {locked
               ? lockedSub
               : saveState === 'saved'
@@ -143,7 +143,7 @@ export function QuoteBanner({ catalog }: { catalog: Catalog }) {
             <a
               href={`/admin/leads/${quote.leadId}`}
               data-testid="quote-back-to-admin"
-              style={{ color: '#8FD8EA', fontSize: 13, fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}
+              style={{ color: '#B8C3FF', fontSize: 13, fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}
             >
               ← {t('backToAdmin')}
             </a>

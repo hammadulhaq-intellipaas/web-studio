@@ -180,7 +180,6 @@ export function UnderstoodStep({
               fontSize: 14.5,
               fontWeight: 700,
               whiteSpace: 'nowrap',
-              boxShadow: '0 10px 22px -8px rgba(30,79,214,.55)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 9,
@@ -269,8 +268,8 @@ export function UnderstoodStep({
           data-testid="onb-verdict"
           style={{
             marginTop: 22,
-            background: '#F3F7FF',
-            border: `1.5px solid ${error && !verdict ? DANGER : '#CBD9EE'}`,
+            background: '#F8F5FF',
+            border: `1.5px solid ${error && !verdict ? DANGER : '#DCD0F5'}`,
             borderRadius: 14,
             padding: '18px 18px 20px',
             outline: 'none',
@@ -308,8 +307,8 @@ export function UnderstoodStep({
                     padding: '13px 14px',
                     borderRadius: 12,
                     border: `2px solid ${on ? BLUE : BORDER}`,
-                    background: on ? '#EDF3FF' : '#ffffff',
-                    boxShadow: on ? '0 6px 16px -10px rgba(30,79,214,.6)' : '0 1px 2px rgba(15,36,64,.06)',
+                    background: on ? '#F4EFFE' : '#ffffff',
+                    boxShadow: on ? '0 6px 16px -10px rgba(109, 40, 217,.6)' : '0 1px 2px rgba(22, 17, 43,.06)',
                     color: INK,
                     fontSize: 14,
                     fontWeight: on ? 700 : 600,
@@ -324,7 +323,7 @@ export function UnderstoodStep({
                       width: 20,
                       height: 20,
                       borderRadius: '50%',
-                      border: `2px solid ${on ? BLUE : '#B9C6DB'}`,
+                      border: `2px solid ${on ? BLUE : '#C4BDD8'}`,
                       background: '#ffffff',
                       display: 'grid',
                       placeItems: 'center',
@@ -375,7 +374,7 @@ export function UnderstoodStep({
           disabled={saving}
           data-testid="onb-to-confirm"
           className="hov-lift1"
-          style={{ ...gradButton, borderRadius: 12, padding: '14px 28px', fontSize: 15, fontWeight: 700, opacity: saving ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', gap: 10, boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)' }}
+          style={{ ...gradButton, borderRadius: 12, padding: '14px 28px', fontSize: 15, fontWeight: 700, opacity: saving ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', gap: 10 }}
         >
           {saving && <Spinner onDark />}
           {t('toConfirm')} <span aria-hidden="true">→</span>

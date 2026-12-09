@@ -165,7 +165,7 @@ export function ShareBox() {
               padding: '9px 10px',
               border: `1px solid ${BORDER}`,
               borderRadius: 9,
-              background: '#F7F9FC',
+              background: '#F9F8FC',
               color: MUTED,
             }}
           />
@@ -227,7 +227,7 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
         background: '#ffffff',
         border: `1px solid ${BORDER}`,
         borderRadius: 18,
-        boxShadow: '0 14px 34px -20px rgba(15,36,64,.3)',
+        boxShadow: '0 14px 34px -20px rgba(22, 17, 43,.3)',
         maxHeight: '100%',
       }}
     >
@@ -261,7 +261,7 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
         }}
       >
         <span style={groupLabelStyle}>
-          <span style={{ width: 9, height: 9, borderRadius: 3, background: '#5B6B85' }} />
+          <span style={{ width: 9, height: 9, borderRadius: 3, background: '#5E5878' }} />
           {t('onceLabel')}
         </span>
         <span style={{ fontSize: 11, color: MUTED2 }}>{t('oncePayment')}</span>
@@ -277,14 +277,14 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
             padding: '4px 0',
           }}
         >
-          <span style={{ minWidth: 0, ...(line.bold ? { fontWeight: 700 } : { color: '#4A5872' }) }}>
+          <span style={{ minWidth: 0, ...(line.bold ? { fontWeight: 700 } : { color: '#514A6B' }) }}>
             {line.name}
           </span>
           <span
             style={{
               whiteSpace: 'nowrap',
               fontVariantNumeric: 'tabular-nums',
-              ...(line.bold ? { fontWeight: 700 } : { color: '#4A5872' }),
+              ...(line.bold ? { fontWeight: 700 } : { color: '#514A6B' }),
             }}
           >
             {line.price}
@@ -526,7 +526,6 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
             padding: 15,
             fontSize: 15.5,
             fontWeight: 700,
-            boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)',
           }}
         >
           {t('ctaLead')}
@@ -574,7 +573,7 @@ const sumRowStyle: React.CSSProperties = {
   justifyContent: 'space-between',
   alignItems: 'baseline',
   padding: '8px 0 2px',
-  borderTop: '1px solid #EEF1F7',
+  borderTop: '1px solid #EFEDF6',
   marginTop: 6,
 };
 

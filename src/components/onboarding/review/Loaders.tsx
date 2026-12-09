@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { BLUE, BODY, GREEN, INK, MUTED } from '@/components/funnel/ui';
 
 /**
  * The review's loading language, in one place. Everything the client waits for (the
  * model reading their answers, the brief being written, a PDF being drawn) shows the
- * same assistant: the gradient avatar, its typing dots, a slim moving bar, and a word
+ * same assistant: the IntelliPaaS mark as its avatar, its typing dots, a slim moving bar, and a word
  * on what is happening. Motion stops for anyone who asked for reduced motion
  * (see `.onb-spin`, `.onb-progress` in globals.css).
  */
@@ -21,14 +22,12 @@ export function Avatar() {
         width: 36,
         height: 36,
         borderRadius: '50%',
-        background: 'linear-gradient(135deg, #1E5EFF 0%, #22C3E6 100%)',
-        display: 'grid',
-        placeItems: 'center',
-        fontSize: 16,
-        boxShadow: '0 4px 12px -4px rgba(30,94,255,.5)',
+        overflow: 'hidden',
+        background: '#ffffff',
+        border: '1px solid #E4E0F0',
       }}
     >
-      ✨
+      <Image src="/intellipaas-logo.png" alt="" width={36} height={36} style={{ width: 36, height: 36, objectFit: 'cover', objectPosition: 'center 38%' }} />
     </div>
   );
 }
@@ -46,7 +45,7 @@ export function Typing({ label }: { label?: string }) {
               width: 6,
               height: 6,
               borderRadius: '50%',
-              background: '#B6C2D6',
+              background: '#C2BBD6',
               display: 'inline-block',
               animation: `onbBlink 1.2s ${i * 0.18}s infinite ease-in-out`,
             }}
@@ -70,7 +69,7 @@ export function Spinner({ size = 16, onDark = false }: { size?: number; onDark?:
         width: size,
         height: size,
         borderRadius: '50%',
-        border: `2px solid ${onDark ? 'rgba(255,255,255,.35)' : '#D8E4FB'}`,
+        border: `2px solid ${onDark ? 'rgba(255,255,255,.35)' : '#E5DAFB'}`,
         borderTopColor: onDark ? '#ffffff' : BLUE,
         verticalAlign: 'middle',
       }}
@@ -122,8 +121,8 @@ export function WorkingCard({
         style={{
           flex: 1,
           minWidth: 0,
-          background: '#F3F7FF',
-          border: '1px solid #D8E4FB',
+          background: '#F8F5FF',
+          border: '1px solid #E5DAFB',
           borderRadius: '4px 16px 16px 16px',
           padding: '16px 18px',
         }}
@@ -138,7 +137,7 @@ export function WorkingCard({
               return (
                 <li key={step} data-state={done ? 'done' : active ? 'active' : 'todo'} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: done ? GREEN : active ? INK : MUTED, fontWeight: active ? 700 : 500 }}>
                   <span style={{ width: 16, display: 'inline-grid', placeItems: 'center', flex: 'none' }}>
-                    {done ? <span aria-hidden="true">✓</span> : active ? <Spinner size={14} /> : <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: '50%', background: '#C3CFE2' }} />}
+                    {done ? <span aria-hidden="true">✓</span> : active ? <Spinner size={14} /> : <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: '50%', background: '#CCC5DF' }} />}
                   </span>
                   {step}
                 </li>
@@ -146,8 +145,8 @@ export function WorkingCard({
             })}
           </ol>
         )}
-        <div aria-hidden="true" style={{ position: 'relative', height: 4, borderRadius: 999, background: '#E1E9F8', overflow: 'hidden', marginTop: 14 }}>
-          <div className="onb-progress" style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', borderRadius: 999, background: 'linear-gradient(90deg, #1E5EFF, #22C3E6)' }} />
+        <div aria-hidden="true" style={{ position: 'relative', height: 4, borderRadius: 999, background: '#ECE6FA', overflow: 'hidden', marginTop: 14 }}>
+          <div className="onb-progress" style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', borderRadius: 999, background: '#6D28D9' }} />
         </div>
         {patience && elapsed >= patienceAfter && <div style={{ fontSize: 12.5, color: BODY, marginTop: 10, lineHeight: 1.45 }}>{patience}</div>}
       </div>

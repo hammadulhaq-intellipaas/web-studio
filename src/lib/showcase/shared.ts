@@ -8,6 +8,11 @@ import { SUPABASE_URL } from '@/lib/supabase/env';
  */
 
 export const SHOWCASE_MIGRATIONS = ['20261101000026_showcase.sql', '20261101000027_showcase_simpler.sql'] as const;
+/**
+ * Lets a review without a website be published (a client who has no site yet). Until it has run,
+ * the database refuses to publish such an entry and the editor says to run this file.
+ */
+export const SHOWCASE_SITE_OPTIONAL_MIGRATION = '20261210000038_showcase_site_optional.sql';
 /** Public bucket: the cards load the images straight from storage. */
 export const SHOWCASE_BUCKET = 'showcase';
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -19,8 +24,8 @@ export const IMAGE_TYPES: Record<string, 'jpg' | 'png' | 'webp'> = {
 /** Where an image lands (uploaded or a screenshot); a saved entry only ever points at a path like this. */
 export const UPLOAD_PATH = /^uploads\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/;
 
-/** A sentence or two: the card is a glance, not a case study. */
-export const QUOTE_MAX = 240;
+/** Room for a real review of a few sentences; the homepage shows it whole, never cut. */
+export const QUOTE_MAX = 600;
 export const LINE_MAX = 120;
 
 export interface ShowcaseItem {
@@ -115,14 +120,16 @@ export function siteNameFrom(title: string, ogSiteName: string): string {
 }
 
 export function publicImageUrl(path: string): string {
+  // A path starting with "/" is a file in public/ (the local preview fixture), not storage.
+  if (path.startsWith('/')) return path;
   return `${SUPABASE_URL}/storage/v1/object/public/${SHOWCASE_BUCKET}/${path}`;
 }
 
 /** What an entry still needs before it can be published; empty when it is ready. */
 export function missingForPublish(item: ShowcaseInput): string[] {
   const missing: string[] = [];
-  if (!normalizeSiteUrl(item.site_url)) missing.push('website link');
-  if (!item.screenshot_path) missing.push('screenshot');
+  // The website is optional (a client without a site still has a review), but a site needs its screenshot.
+  if (normalizeSiteUrl(item.site_url) && !item.screenshot_path) missing.push('screenshot');
   if (!item.owner_name.trim()) missing.push("owner's name");
   if (!item.owner_title.trim()) missing.push('professional title');
   if (!item.quote.trim()) missing.push('review');

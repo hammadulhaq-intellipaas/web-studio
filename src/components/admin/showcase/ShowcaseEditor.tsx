@@ -234,7 +234,7 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
       <div className="space-y-6">
         <section>
           <h3 className={sectionCls}>Website</h3>
-          <Field label="Website link">
+          <Field label="Website link (optional)">
             <input
               value={values.site_url}
               onChange={(e) => set('site_url', e.target.value)}
@@ -276,7 +276,7 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
                 Take the screenshot
               </button>
             ) : (
-              'Paste the link: the screenshot is taken when you leave the field.'
+              'Paste the link: the screenshot is taken when you leave the field. No website? Leave it empty: the review is then shown on its own, next to the process steps.'
             )}
             <input
               ref={fallbackPicker}
@@ -333,7 +333,7 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
         <section>
           <h3 className={sectionCls}>Review</h3>
           <textarea
-            rows={3}
+            rows={5}
             value={values.quote}
             maxLength={QUOTE_MAX}
             onChange={(e) => set('quote', e.target.value)}
@@ -341,7 +341,7 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
             data-testid="showcase-quote"
           />
           <p className="mt-1 flex gap-3 text-xs text-slate-500">
-            <span>The owner&apos;s own words, a sentence or two, without quotation marks. Shown as written on the German and the English page.</span>
+            <span>The owner&apos;s own words, exactly as they sent them, without quotation marks. Shown whole (never shortened) and as written on the German and the English page.</span>
             <span className="ml-auto flex-none text-slate-400">
               {values.quote.length}/{QUOTE_MAX}
             </span>

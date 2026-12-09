@@ -48,15 +48,15 @@ function ReturnBar({ reviewReturn }: { reviewReturn: ReviewReturn }) {
         position: 'sticky',
         zIndex: 20,
         marginBottom: 22,
-        background: '#F3F7FF',
-        border: '1px solid #CBD9EE',
+        background: '#F8F5FF',
+        border: '1px solid #DCD0F5',
         borderRadius: 14,
         padding: '12px 14px 12px 18px',
         display: 'flex',
         alignItems: 'center',
         gap: 14,
         flexWrap: 'wrap',
-        boxShadow: '0 8px 20px -14px rgba(15,36,64,.35)',
+        boxShadow: '0 8px 20px -14px rgba(22, 17, 43,.35)',
       }}
     >
       <div style={{ flex: '1 1 260px', minWidth: 0 }}>
@@ -219,7 +219,6 @@ export function ScreenCard({
             padding: '15px 34px',
             fontSize: 15.5,
             fontWeight: 700,
-            boxShadow: '0 10px 22px -8px rgba(30,79,214,.5)',
           }}
         >
           {reviewReturn ? t('backToReview') : isLast ? t('toReview') : t('next')}
@@ -233,7 +232,7 @@ export function ScreenCard({
               type="button"
               data-testid="onb-savelink-mobile"
               onClick={onSaveLink}
-              style={{ fontFamily: 'inherit', cursor: 'pointer', background: 'none', border: 'none', color: '#1E5EFF', fontSize: 13, fontWeight: 700 }}
+              style={{ fontFamily: 'inherit', cursor: 'pointer', background: 'none', border: 'none', color: '#6D28D9', fontSize: 13, fontWeight: 700 }}
             >
               {t('saveLink')}
             </button>

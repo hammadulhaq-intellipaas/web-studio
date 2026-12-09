@@ -19,9 +19,9 @@ export function Notice({ field, texts, locale }: { field: OnbField; texts: OnbTe
     const help = loc(row, 'help', locale);
     if (!title) return null;
     return (
-      <div data-field={field.id} data-testid={`heading-${field.id}`} style={{ paddingTop: 6, borderTop: '1px solid #E4E9F2' }}>
+      <div data-field={field.id} data-testid={`heading-${field.id}`} style={{ paddingTop: 6, borderTop: '1px solid #E4E0F0' }}>
         <h3 style={{ fontSize: 17, fontWeight: 800, letterSpacing: -0.2, color: INK, margin: '14px 0 4px' }}>{title}</h3>
-        {help && <p style={{ fontSize: 13.5, lineHeight: 1.55, color: '#4A5872', margin: 0 }}>{help}</p>}
+        {help && <p style={{ fontSize: 13.5, lineHeight: 1.55, color: '#514A6B', margin: 0 }}>{help}</p>}
       </div>
     );
   }
@@ -35,13 +35,13 @@ export function Notice({ field, texts, locale }: { field: OnbField; texts: OnbTe
       role="note"
       className="onb-reveal"
       style={{
-        background: warn ? '#FFF7E6' : '#F5F7FB',
-        border: `1px solid ${warn ? '#F1D18A' : '#E4E9F2'}`,
+        background: warn ? '#FFF7E6' : '#F7F6FC',
+        border: `1px solid ${warn ? '#F1D18A' : '#E4E0F0'}`,
         borderRadius: 12,
         padding: '12px 16px',
         fontSize: 13.5,
         lineHeight: 1.55,
-        color: '#4A5872',
+        color: '#514A6B',
       }}
     >
       {text.title && <div style={{ fontWeight: 700, color: INK, marginBottom: 4 }}>{text.title}</div>}

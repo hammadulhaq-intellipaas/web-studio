@@ -73,7 +73,7 @@ export function Stepper({
                   fontWeight: 800,
                   display: 'grid',
                   placeItems: 'center',
-                  boxShadow: isActive ? '0 0 0 4px #E8F0FF' : 'none',
+                  boxShadow: isActive ? '0 0 0 4px #EFE8FD' : 'none',
                   transition: 'all .2s',
                   padding: 0,
                 }}
@@ -91,7 +91,7 @@ export function Stepper({
                   marginTop: 7,
                   fontSize: 11.5,
                   fontWeight: isActive ? 800 : 600,
-                  color: isActive ? INK : done ? '#4A5872' : MUTED,
+                  color: isActive ? INK : done ? '#514A6B' : MUTED,
                   textAlign: 'center',
                   lineHeight: 1.25,
                   maxWidth: 96,

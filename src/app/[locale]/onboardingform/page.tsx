@@ -48,7 +48,7 @@ export default async function OnboardingLandingPage({ params }: { params: Promis
             fontWeight: 800,
             letterSpacing: 1.4,
             textTransform: 'uppercase',
-            color: '#7A879B',
+            color: '#6B6588',
             marginBottom: 14,
           }}
         >
@@ -85,7 +85,7 @@ export default async function OnboardingLandingPage({ params }: { params: Promis
             padding: '17px 44px',
             fontSize: 17,
             fontWeight: 700,
-            boxShadow: '0 10px 26px -8px rgba(30,79,214,.55)',
+            boxShadow: '0 10px 26px -8px rgba(109, 40, 217,.55)',
           }}
         >
           {t('cta')}
@@ -110,7 +110,7 @@ export default async function OnboardingLandingPage({ params }: { params: Promis
                 fontWeight: 800,
                 letterSpacing: 1.4,
                 textTransform: 'uppercase',
-                color: '#7A879B',
+                color: '#6B6588',
                 marginBottom: 12,
               }}
             >

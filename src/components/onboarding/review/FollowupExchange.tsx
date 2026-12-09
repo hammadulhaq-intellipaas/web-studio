@@ -174,7 +174,7 @@ function QuestionCard({
           </span>
         </div>
         {contextLabel && (
-          <div data-testid="onb-followup-context" style={{ background: '#F5F7FB', borderRadius: 12, padding: '10px 13px', marginBottom: 16, fontSize: 13, lineHeight: 1.5, color: BODY }}>
+          <div data-testid="onb-followup-context" style={{ background: '#F7F6FC', borderRadius: 12, padding: '10px 13px', marginBottom: 16, fontSize: 13, lineHeight: 1.5, color: BODY }}>
             <div>
               {t('aboutAnswer')}{' '}
               {targetField ? (
@@ -294,7 +294,7 @@ function History({ review, locale, definition }: { review: NonNullable<Onboardin
           const field = h.target ? definition.fields.find((f) => f.id === h.target!.field) : undefined;
           const shown = h.skipped ? t('skip') : q && h.answer ? replyLabel(q, h.answer, locale, field) : h.answer;
           return (
-            <li key={h.question_id} style={{ fontSize: 12.5, color: MUTED, background: '#F5F7FB', borderRadius: 10, padding: '8px 12px', display: 'flex', gap: 10 }}>
+            <li key={h.question_id} style={{ fontSize: 12.5, color: MUTED, background: '#F7F6FC', borderRadius: 10, padding: '8px 12px', display: 'flex', gap: 10 }}>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stripDashes(cap(h.question, locale))}</span>
               <span style={{ fontWeight: 700, color: h.skipped ? MUTED : INK, flex: 'none', maxWidth: '40%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{shown}</span>
             </li>

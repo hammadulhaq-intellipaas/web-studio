@@ -68,7 +68,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                     width: 24,
                     height: 24,
                     borderRadius: 7,
-                    background: '#EDF3FF',
+                    background: '#F4EFFE',
                     color: BLUE,
                     fontSize: 12,
                     fontWeight: 800,
@@ -151,7 +151,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                             fontWeight: 700,
                             padding: '2px 8px',
                             borderRadius: 999,
-                            background: selected ? 'rgba(255,255,255,.2)' : '#EDF3FF',
+                            background: selected ? 'rgba(255,255,255,.2)' : '#F4EFFE',
                             color: selected ? '#ffffff' : BLUE,
                           }}
                         >
@@ -180,9 +180,9 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                       fontFamily: 'inherit',
                       fontSize: 14,
                       padding: '12px 14px',
-                      border: '1.5px solid #CBD9EE',
+                      border: '1.5px solid #DCD0F5',
                       borderRadius: 11,
-                      background: '#F8FAFE',
+                      background: '#FAF9FD',
                       color: INK,
                     }}
                   />
@@ -199,9 +199,9 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                         fontFamily: 'inherit',
                         fontSize: 14,
                         padding: '12px 14px',
-                        border: '1.5px solid #CBD9EE',
+                        border: '1.5px solid #DCD0F5',
                         borderRadius: 11,
-                        background: '#F8FAFE',
+                        background: '#FAF9FD',
                         color: INK,
                         resize: 'vertical',
                       }}
@@ -232,7 +232,6 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
           padding: '16px 38px',
           fontSize: 16,
           fontWeight: 700,
-          boxShadow: '0 10px 24px -8px rgba(30,79,214,.5)',
         }}
       >
         {t('cta')}

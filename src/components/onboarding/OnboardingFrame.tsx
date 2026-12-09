@@ -1,4 +1,5 @@
 import { Footer } from '@/components/funnel/Footer';
+import { SANS_STACK } from '@/components/funnel/tokens';
 
 /**
  * Page chrome shared by every onboarding screen and the legal pages: the same page
@@ -12,9 +13,9 @@ export function OnboardingFrame({ header, children }: { header: React.ReactNode;
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        background: '#F5F7FB',
-        fontFamily: "var(--font-inter), Inter, 'Helvetica Neue', sans-serif",
-        color: '#0F2440',
+        background: '#F7F6FC',
+        fontFamily: SANS_STACK,
+        color: '#16112B',
       }}
     >
       {header}

@@ -102,11 +102,11 @@ export function UploadZone({
         className="hov-blue-border"
         data-testid={`upload-${serverKind}`}
         style={{
-          border: '1.5px dashed #B9C6DB',
+          border: '1.5px dashed #C4BDD8',
           borderRadius: 12,
           padding: compact ? '13px 12px' : '18px 14px',
           textAlign: 'center',
-          background: '#FAFBFE',
+          background: '#FBFAFE',
           transition: 'border-color .15s',
           opacity: busy ? 0.6 : 1,
         }}
@@ -121,7 +121,7 @@ export function UploadZone({
             fontSize: compact ? 12.5 : 13,
             fontWeight: 700,
             color: BLUE,
-            background: '#EDF3FF',
+            background: '#F4EFFE',
             borderRadius: 9,
             padding: compact ? '7px 14px' : '8px 16px',
           }}
@@ -159,8 +159,8 @@ export function UploadZone({
               gap: 6,
               fontSize: 11.5,
               fontWeight: 600,
-              background: '#EDF3FF',
-              color: '#1E4FD6',
+              background: '#F4EFFE',
+              color: '#6D28D9',
               borderRadius: 999,
               padding: '5px 11px',
             }}

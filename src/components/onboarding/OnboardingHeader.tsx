@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { LanguageToggle } from '@/components/funnel/Header';
-import { BLUE, BORDER, INK, MUTED } from '@/components/funnel/ui';
+import { BORDER, INK, MUTED } from '@/components/funnel/ui';
 
 /**
  * Same chrome as the configurator header (logo, Web Studio badge, DE/EN) with an optional
@@ -64,23 +64,9 @@ export function OnboardingHeader({
             style={{ height: 44, width: 44, objectFit: 'cover', objectPosition: 'center 38%' }}
           />
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
-            <span className="site-brand" style={{ fontWeight: 800, fontSize: 17, letterSpacing: -0.2, color: INK, whiteSpace: 'nowrap' }}>
-              IntelliPaaS<span style={{ color: BLUE }}>.io</span>
-            </span>
-            <span
-              className="site-badge"
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: 1.4,
-                textTransform: 'uppercase',
-                color: MUTED,
-                border: `1px solid ${BORDER}`,
-                borderRadius: 999,
-                padding: '3px 9px',
-              }}
-            >
-              {t('webStudio')}
+            {/* The same wordmark as the site header and the landing page: no badge. */}
+            <span className="site-brand" style={{ fontWeight: 650, fontSize: 16.5, letterSpacing: '-0.01em', color: INK, whiteSpace: 'nowrap' }}>
+              IntelliPaaS <span className="site-badge" style={{ color: MUTED, fontWeight: 500 }}>{t('webStudio')}</span>
             </span>
           </span>
         </Link>
@@ -106,7 +92,7 @@ export function OnboardingHeader({
                   style={{
                     height: '100%',
                     borderRadius: 999,
-                    background: 'linear-gradient(90deg,#1E4FD6,#22B8D8)',
+                    background: '#6D28D9',
                     width: `${Math.max(0, Math.min(100, progress))}%`,
                     transition: 'width .45s cubic-bezier(.4,0,.2,1)',
                   }}

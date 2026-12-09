@@ -66,11 +66,11 @@ export function SaveLinkDialog({
       aria-labelledby="onb-savelink-title"
       data-testid="onb-savelink-dialog"
       onClick={onClose}
-      style={{ position: 'fixed', inset: 0, background: 'rgba(15,36,64,.45)', display: 'grid', placeItems: 'center', padding: 20, zIndex: 100 }}
+      style={{ position: 'fixed', inset: 0, background: 'rgba(22, 17, 43,.45)', display: 'grid', placeItems: 'center', padding: 20, zIndex: 100 }}
     >
       <div
         onClick={(ev) => ev.stopPropagation()}
-        style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: '26px 28px', width: '100%', maxWidth: 460, boxShadow: '0 24px 60px -20px rgba(15,36,64,.45)' }}
+        style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: '26px 28px', width: '100%', maxWidth: 460, boxShadow: '0 24px 60px -20px rgba(22, 17, 43,.45)' }}
       >
         <h3 id="onb-savelink-title" style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.4, margin: '0 0 8px', color: INK }}>
           {t('saveLinkTitle')}

@@ -74,16 +74,16 @@ export function SliderInput({
         .onb-slider::-moz-range-track { height: ${THUMB}px; background: transparent; }
         .onb-slider::-webkit-slider-thumb {
           -webkit-appearance: none; appearance: none; width: ${THUMB}px; height: ${THUMB}px; border-radius: 50%;
-          background: #ffffff; border: 3px solid ${BLUE}; box-shadow: 0 2px 8px rgba(30, 79, 214, .28);
+          background: #ffffff; border: 3px solid ${BLUE}; box-shadow: 0 2px 8px rgba(109, 40, 217, .28);
           cursor: grab; transition: transform .12s;
         }
         .onb-slider::-moz-range-thumb {
           width: ${THUMB - 6}px; height: ${THUMB - 6}px; border-radius: 50%;
-          background: #ffffff; border: 3px solid ${BLUE}; box-shadow: 0 2px 8px rgba(30, 79, 214, .28); cursor: grab;
+          background: #ffffff; border: 3px solid ${BLUE}; box-shadow: 0 2px 8px rgba(109, 40, 217, .28); cursor: grab;
         }
         .onb-slider:active::-webkit-slider-thumb, .onb-slider:focus-visible::-webkit-slider-thumb { transform: scale(1.15); cursor: grabbing; }
-        .onb-slider.unset::-webkit-slider-thumb { border-color: #B9C6DB; box-shadow: none; }
-        .onb-slider.unset::-moz-range-thumb { border-color: #B9C6DB; box-shadow: none; }
+        .onb-slider.unset::-webkit-slider-thumb { border-color: #C4BDD8; box-shadow: none; }
+        .onb-slider.unset::-moz-range-thumb { border-color: #C4BDD8; box-shadow: none; }
       `}</style>
 
       {/* Track, fill, stop marks, bubble and the real range input stacked on one line. */}
@@ -95,7 +95,7 @@ export function SliderInput({
       >
         <div
           aria-hidden
-          style={{ position: 'absolute', left: -THUMB / 2, right: -THUMB / 2, top: THUMB / 2 - 4, height: 8, borderRadius: 999, background: '#E6ECF5' }}
+          style={{ position: 'absolute', left: -THUMB / 2, right: -THUMB / 2, top: THUMB / 2 - 4, height: 8, borderRadius: 999, background: '#E9E6F2' }}
         />
         {value != null && (
           <div
@@ -107,7 +107,7 @@ export function SliderInput({
               top: THUMB / 2 - 4,
               height: 8,
               borderRadius: 999,
-              background: `linear-gradient(90deg, #9DB8F5, ${BLUE})`,
+              background: BLUE,
               transition: active ? 'none' : 'width .15s',
             }}
           />
@@ -124,7 +124,7 @@ export function SliderInput({
               height: 6,
               marginLeft: -3,
               borderRadius: '50%',
-              background: value != null && value >= n ? '#ffffff' : '#C3CFE2',
+              background: value != null && value >= n ? '#ffffff' : '#CCC5DF',
               pointerEvents: 'none',
             }}
           />
@@ -220,8 +220,8 @@ export function SliderInput({
         data-testid={`slider-caption-${field.id}`}
         style={{
           marginTop: 12,
-          background: value == null ? '#F5F7FB' : '#EDF3FF',
-          border: `1px solid ${value == null ? BORDER : '#CBD9EE'}`,
+          background: value == null ? '#F7F6FC' : '#F4EFFE',
+          border: `1px solid ${value == null ? BORDER : '#DCD0F5'}`,
           borderRadius: 10,
           padding: '10px 14px',
           display: 'flex',

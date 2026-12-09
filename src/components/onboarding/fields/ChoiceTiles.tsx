@@ -56,11 +56,11 @@ export function ChoiceTiles({
               padding: '18px 48px 18px 18px',
               borderRadius: 14,
               border: `${on ? 2 : 1.5}px solid ${on ? BLUE : invalid ? DANGER : BORDER}`,
-              background: on ? '#F3F6FF' : '#ffffff',
+              background: on ? '#F8F5FF' : '#ffffff',
             }}
           >
             <span style={{ display: 'block', fontSize: 16, fontWeight: 800, color: INK }}>{label}</span>
-            {hint && <span style={{ display: 'block', fontSize: 13.5, color: '#5A6780', lineHeight: 1.45, marginTop: 4 }}>{hint}</span>}
+            {hint && <span style={{ display: 'block', fontSize: 13.5, color: '#5D5777', lineHeight: 1.45, marginTop: 4 }}>{hint}</span>}
             <span
               aria-hidden
               style={{

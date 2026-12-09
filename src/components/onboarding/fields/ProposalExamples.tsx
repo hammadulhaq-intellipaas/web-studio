@@ -93,12 +93,12 @@ export function ProposalExamples({
       data-field={field.id}
       data-testid="proposal-examples"
       data-invalid={errors.length ? 'true' : undefined}
-      style={{ background: '#F5F7FB', border: `1px solid ${errors.length ? '#F3B8B2' : '#E4E9F2'}`, borderRadius: 12, padding: '14px 16px' }}
+      style={{ background: '#F7F6FC', border: `1px solid ${errors.length ? '#F3B8B2' : '#E4E0F0'}`, borderRadius: 12, padding: '14px 16px' }}
     >
       {choosing && (
         <div data-testid="favourites" style={{ marginBottom: 14 }}>
           <div style={{ fontSize: 14, fontWeight: 800, color: INK }}>{t('favouritesTitle', { count: rule.count })}</div>
-          <div style={{ fontSize: 13, color: '#4A5872', lineHeight: 1.45, margin: '4px 0 10px' }}>
+          <div style={{ fontSize: 13, color: '#514A6B', lineHeight: 1.45, margin: '4px 0 10px' }}>
             {t('favouritesHelp', { n: all.length, count: rule.count })}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -124,7 +124,7 @@ export function ProposalExamples({
                     padding: '7px 12px 7px 8px',
                     borderRadius: 10,
                     border: `1.5px solid ${on ? BLUE : BORDER}`,
-                    background: on ? '#EEF3FF' : '#ffffff',
+                    background: on ? '#F4EFFE' : '#ffffff',
                     color: INK,
                     fontSize: 13.5,
                     fontWeight: 600,
@@ -150,7 +150,7 @@ export function ProposalExamples({
               <span aria-hidden style={{ ...badge(!!example), alignSelf: 'center' }}>
                 {i + 1}
               </span>
-              <span style={{ color: '#4A5872' }}>
+              <span style={{ color: '#514A6B' }}>
                 {t('proposal', { n: i + 1 })}:{' '}
                 <strong style={{ color: example ? INK : MUTED, fontWeight: example ? 700 : 600 }}>{example ? name(example) : t('notChosen')}</strong>
               </span>

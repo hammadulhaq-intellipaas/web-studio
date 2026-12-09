@@ -28,7 +28,7 @@ export function ShowcaseCard({ item, locale }: { item: ShowcaseInput; locale: Lo
 
   const body = (
     <>
-      <div style={{ position: 'relative', aspectRatio: '16 / 10', background: '#EEF2F8', borderBottom: `1px solid ${BORDER}` }}>
+      <div style={{ position: 'relative', aspectRatio: '16 / 10', background: '#EFEDF6', borderBottom: `1px solid ${BORDER}` }}>
         {item.screenshot_path ? (
           <Image
             src={publicImageUrl(item.screenshot_path)}
@@ -58,7 +58,7 @@ export function ShowcaseCard({ item, locale }: { item: ShowcaseInput; locale: Lo
               height: 44,
               borderRadius: '50%',
               overflow: 'hidden',
-              background: '#E8F0FF',
+              background: '#EFE8FD',
               color: BLUE,
               display: 'grid',
               placeItems: 'center',

@@ -71,12 +71,11 @@ export function DoneScreen({
             width: 76,
             height: 76,
             borderRadius: '50%',
-            background: 'linear-gradient(120deg,#1E4FD6,#22B8D8)',
+            background: '#16112B',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 22px',
-            boxShadow: '0 14px 32px -10px rgba(30,79,214,.5)',
           }}
         >
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>

@@ -48,7 +48,7 @@ export function RankingInput({
                 style={{
                   fontSize: 12,
                   fontWeight: 700,
-                  color: over || (invalid && under) ? '#D6493E' : n ? '#1E4FD6' : MUTED,
+                  color: over || (invalid && under) ? '#D6493E' : n ? '#6D28D9' : MUTED,
                   background: '#ffffff',
                   border: `1px solid ${BORDER}`,
                   borderRadius: 999,

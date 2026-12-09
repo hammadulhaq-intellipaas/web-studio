@@ -1,16 +1,10 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { mono, sans } from '../fonts';
 import '../globals.css';
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-inter',
-});
 
 export const metadata: Metadata = {
   title: 'IntelliPaaS Web Studio',
@@ -34,7 +28,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className={`funnel ${inter.variable}`} style={{ background: '#F5F7FB' }}>
+      <body className={`funnel ${sans.variable} ${mono.variable}`} style={{ background: '#F7F6FC' }}>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

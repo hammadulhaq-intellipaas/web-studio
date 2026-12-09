@@ -57,7 +57,7 @@ export function PersonaStep({ catalog }: { catalog: Catalog }) {
                 width: 44,
                 height: 44,
                 borderRadius: 12,
-                background: '#EDF3FF',
+                background: '#F4EFFE',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
