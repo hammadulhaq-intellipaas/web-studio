@@ -7,37 +7,15 @@ export async function ExchangeRateDisplay() {
   const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 
   return (
-    <div
-      style={{
-        background: '#f0f4f8',
-        border: '1px solid #e2e8f0',
-        borderRadius: '8px',
-        padding: '14px 16px',
-        marginBottom: '16px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        gap: '24px',
-      }}
-    >
+    <div className="mb-4 flex items-center justify-between gap-6 rounded-lg border border-slate-200 bg-white px-4 py-3.5">
       <div>
-        <div style={{ fontSize: '13px', color: '#64748b', fontWeight: '500', marginBottom: '4px' }}>
-          Live Dollar Rate
-        </div>
-        <div style={{ fontSize: '20px', fontWeight: '700', color: '#0f172a', letterSpacing: '-0.5px' }}>
-          €1 = ${rate.toFixed(2)}
-        </div>
+        <div className="mb-1 text-[13px] font-medium text-slate-500">Live Dollar Rate</div>
+        <div className="text-xl font-bold tracking-tight text-slate-900">€1 = ${rate.toFixed(2)}</div>
       </div>
-      <div style={{ textAlign: 'right', borderLeft: '1px solid #cbd5e1', paddingLeft: '24px' }}>
-        <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '500', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-          Updated at
-        </div>
-        <div style={{ fontSize: '13px', color: '#0f172a', fontWeight: '600' }}>
-          {dateStr}
-        </div>
-        <div style={{ fontSize: '12px', color: '#64748b', fontWeight: '500', marginTop: '2px' }}>
-          {timeStr}
-        </div>
+      <div className="border-l border-slate-300 pl-6 text-right">
+        <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-slate-400">Updated at</div>
+        <div className="text-[13px] font-semibold text-slate-900">{dateStr}</div>
+        <div className="mt-0.5 text-xs font-medium text-slate-500">{timeStr}</div>
       </div>
     </div>
   );

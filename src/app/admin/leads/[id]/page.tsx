@@ -30,12 +30,32 @@ function Section({ title, children, right, testId }: { title: string; children: 
   );
 }
 
+/**
+ * A pasted link (often an Instagram one with a long tracking tail) as a short clickable
+ * domain + path; the full address is in the tooltip and behind the click.
+ */
+function ShortLink({ href }: { href: string }) {
+  const full = /^https?:\/\//i.test(href) ? href : `https://${href}`;
+  let label = href;
+  try {
+    const u = new URL(full);
+    label = (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '');
+  } catch {
+    /* not a URL: show it as typed */
+  }
+  return (
+    <a href={full} target="_blank" rel="noreferrer" title={href} className="text-blue-700 hover:underline">
+      {label}
+    </a>
+  );
+}
+
 function KV({ label, value }: { label: string; value: React.ReactNode }) {
   if (value == null || value === '') return null;
   return (
     <div className="flex gap-2 py-0.5 text-sm">
-      <span className="w-40 flex-none text-slate-500">{label}</span>
-      <span className="min-w-0 whitespace-pre-wrap font-medium">{value}</span>
+      <span className="w-36 flex-none text-slate-500">{label}</span>
+      <span className="min-w-0 whitespace-pre-wrap font-medium [overflow-wrap:anywhere]">{value}</span>
     </div>
   );
 }
@@ -136,12 +156,12 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
             onboardingCustomerLink={onboardingLink}
           />
           {link && (
-            <div className="mt-2 text-xs text-slate-500" data-testid="lead-customer-link">
+            <div className="mt-3 text-xs text-slate-500 [overflow-wrap:anywhere]" data-testid="lead-customer-link">
               Customer link: <a className="text-blue-700" href={link} target="_blank" rel="noreferrer">{link}</a>
             </div>
           )}
           {onboardingLink && (
-            <div className="mt-1 text-xs text-slate-500" data-testid="lead-onboarding-link">
+            <div className="mt-1 text-xs text-slate-500 [overflow-wrap:anywhere]" data-testid="lead-onboarding-link">
               Brief link: <a className="text-blue-700" href={onboardingLink} target="_blank" rel="noreferrer">{onboardingLink}</a>
             </div>
           )}
@@ -150,7 +170,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 
       {/* ------------------------------------------------------------ body */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-6 lg:col-span-2">
           <Section
             title={lead.status === 'draft' ? 'Draft quote' : 'Submitted quote'}
             testId="lead-quote"
@@ -205,7 +225,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 
           <Section title="Questionnaire" testId="lead-answers">
             <KV label="Persona" value={personaLabel} />
-            <KV label="Existing site" value={lead.source_url} />
+            <KV label="Existing site" value={lead.source_url ? <ShortLink href={lead.source_url} /> : null} />
             {answers.length === 0 ? (
               <p className="text-sm text-slate-500">No questionnaire answers (team-created quote).</p>
             ) : (
@@ -213,7 +233,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                 {answers.map((a) => (
                   <div key={a.id} className="grid grid-cols-1 gap-1 py-1.5 text-sm sm:grid-cols-2">
                     <span className="text-slate-500">{a.question}</span>
-                    <span className="font-medium" data-testid={`answer-${a.id}`}>
+                    <span className="min-w-0 font-medium [overflow-wrap:anywhere]" data-testid={`answer-${a.id}`}>
                       {a.answer}
                     </span>
                   </div>
@@ -230,7 +250,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
             ) : (
               <>
                 {stage2.map((f) => (
-                  <KV key={f.key} label={f.label} value={f.key === 'driveLink' ? <a href={f.value} className="text-blue-700" target="_blank">{f.value}</a> : f.value} />
+                  <KV key={f.key} label={f.label} value={f.key === 'driveLink' ? <ShortLink href={f.value} /> : f.value} />
                 ))}
               </>
             )}
@@ -280,7 +300,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
           </Section>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Section title="Activity & notes" testId="lead-activity-section">
             <ActivityPanel leadId={lead.id} activity={activity} ready={ready} />
           </Section>

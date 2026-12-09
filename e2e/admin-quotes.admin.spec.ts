@@ -64,8 +64,9 @@ test.describe.serial('admin — quotes pipeline', () => {
     const leadId = await createLeadViaApi(request, email);
     await page.goto(`/admin/leads?q=${encodeURIComponent(email)}`);
     await expect(page.getByTestId(`lead-row-${leadId}`)).toBeVisible();
-    // The row's actions are visible, not hidden behind a menu.
+    // The name opens the lead; the other actions sit in the row's "⋯" menu (10 Dec 2026).
     await expect(page.getByTestId(`lead-open-${leadId}`)).toBeVisible();
+    await page.getByTestId(`lead-menu-${leadId}`).click();
     await expect(page.getByTestId(`lead-copy-${leadId}`)).toBeVisible();
     await expect(page.getByTestId(`lead-onboarding-${leadId}`)).toBeVisible();
 
@@ -92,6 +93,7 @@ test.describe.serial('admin — quotes pipeline', () => {
     const leadId = await createLeadViaApi(request, email);
     await page.goto(`/admin/leads?q=${encodeURIComponent(email)}`);
     page.once('dialog', (d) => d.dismiss());
+    await page.getByTestId(`lead-menu-${leadId}`).click();
     await page.getByTestId(`lead-archive-${leadId}`).click();
     await expect(page.getByTestId(`lead-row-${leadId}`)).toBeVisible();
     const { data: lead } = await db.from('leads').select('archived_at').eq('id', leadId).single();
@@ -126,6 +128,14 @@ test.describe.serial('admin — quotes pipeline', () => {
     await expect(page.getByTestId('lead-activity')).toContainText('Owner:');
   });
 
+  test('clicking anywhere on a row opens the lead', async ({ page, request }) => {
+    const email = testEmail('rowclick');
+    const leadId = await createLeadViaApi(request, email);
+    await page.goto(`/admin/leads?q=${encodeURIComponent(email)}`);
+    await page.getByTestId(`lead-row-${leadId}`).locator('td').nth(4).click();
+    await expect(page).toHaveURL(new RegExp(`/admin/leads/${leadId}$`));
+  });
+
   test('the leads list links straight to the onboarding form the lead already has', async ({ page, request }) => {
     const email = testEmail('onbrow');
     const leadId = await createLeadViaApi(request, email);
@@ -133,6 +143,7 @@ test.describe.serial('admin — quotes pipeline', () => {
 
     // The form is created with the lead, so there is nothing to start — only to open.
     const { data: form } = await db.from('onboarding_forms').select('id').eq('lead_id', leadId).single();
+    await page.getByTestId(`lead-menu-${leadId}`).click();
     await expect(page.getByTestId(`lead-onboarding-${leadId}`)).toHaveAttribute('href', `/admin/onboarding/${form!.id}`);
     await expect(page.getByTestId(`lead-onboarding-new-${leadId}`)).toHaveCount(0);
   });

@@ -3,8 +3,9 @@ import { MONO_STACK } from '@/components/funnel/tokens';
 
 /**
  * The dark palette of the landing page, read off the live intellipaas.io (Dec 2026) so the two
- * sites look like one company. Only the landing page is dark; every page after "start" uses the
- * light palette in `src/components/funnel/tokens.ts`.
+ * sites look like one company. The landing page and the admin are dark (the admin through the
+ * `admin-dark` block in globals.css); every customer page after "start" uses the light palette
+ * in `src/components/funnel/tokens.ts`.
  *
  * One deliberate difference: intellipaas.io fills its buttons with a cyan-to-lavender gradient.
  * Here the button is one solid pale periwinkle, so the page carries no gradients at all.

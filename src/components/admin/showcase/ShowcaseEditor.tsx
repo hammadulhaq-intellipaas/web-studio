@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useRef, useState, useTransition } from 'react';
 import { deleteShowcase, discardShowcaseUploads, moveShowcase, saveShowcase, startShowcaseUpload } from '@/app/admin/showcase/actions';
-import { ShowcaseCard } from '@/components/showcase/ShowcaseCard';
+import { ShowcasePreview } from './ShowcasePreview';
 import {
   EMPTY_SHOWCASE_INPUT,
   IMAGE_TYPES,
@@ -134,7 +134,7 @@ function PhotoField({ path, onChange }: { path: string | null; onChange: (path: 
           }}
         />
       </div>
-      <span className="mt-1 block text-xs text-slate-500">A real photo of the owner, square. Without one the card shows their initials.</span>
+      <span className="mt-1 block text-xs text-slate-500">A real photo of the owner, square. Without one the homepage shows no picture (never initials).</span>
       {error && <span className="mt-1 block text-xs font-semibold text-red-600">{error}</span>}
     </div>
   );
@@ -387,7 +387,7 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
               <span className="font-semibold">Published</span>
               <span className="block text-xs text-slate-500">
                 {missing.length > 0 && !values.published ? `To publish, add: ${missing.join(', ')}. ` : ''}
-                The homepage does not show the showcase yet; published entries appear there once it does.
+                Published entries are live on the homepage straight away, in the order of this list.
               </span>
             </span>
           </label>
@@ -417,7 +417,7 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
       <div>
         <div className="sticky top-20">
           <span className={labelCls}>Preview, as on the homepage</span>
-          <ShowcaseCard item={values} locale="de" />
+          <ShowcasePreview item={values} />
         </div>
       </div>
     </div>
