@@ -57,7 +57,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
               style={{
                 background: '#ffffff',
                 border: `1px solid ${BORDER}`,
-                borderRadius: 16,
+                borderRadius: 8,
                 padding: '22px 24px',
               }}
             >
@@ -67,7 +67,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                     flex: 'none',
                     width: 24,
                     height: 24,
-                    borderRadius: 7,
+                    borderRadius: 4,
                     background: '#F4EFFE',
                     color: BLUE,
                     fontSize: 12,
@@ -91,7 +91,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                       textTransform: 'uppercase',
                       color: MUTED,
                       border: `1px solid ${BORDER}`,
-                      borderRadius: 999,
+                      borderRadius: 6,
                       padding: '2px 8px',
                     }}
                   >
@@ -134,7 +134,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                         fontSize: 14,
                         fontWeight: 600,
                         padding: '11px 18px',
-                        borderRadius: 999,
+                        borderRadius: 6,
                         border: `1.5px solid ${selected ? BLUE : BORDER}`,
                         background: selected ? BLUE : '#ffffff',
                         color: selected ? '#ffffff' : INK,
@@ -150,7 +150,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                             fontSize: 11.5,
                             fontWeight: 700,
                             padding: '2px 8px',
-                            borderRadius: 999,
+                            borderRadius: 6,
                             background: selected ? 'rgba(255,255,255,.2)' : '#F4EFFE',
                             color: selected ? '#ffffff' : BLUE,
                           }}
@@ -181,7 +181,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                       fontSize: 14,
                       padding: '12px 14px',
                       border: '1.5px solid #DCD0F5',
-                      borderRadius: 11,
+                      borderRadius: 6,
                       background: '#FAF9FD',
                       color: INK,
                     }}
@@ -200,7 +200,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
                         fontSize: 14,
                         padding: '12px 14px',
                         border: '1.5px solid #DCD0F5',
-                        borderRadius: 11,
+                        borderRadius: 6,
                         background: '#FAF9FD',
                         color: INK,
                         resize: 'vertical',
@@ -228,7 +228,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
         style={{
           ...gradButton,
           marginTop: 34,
-          borderRadius: 13,
+          borderRadius: 6,
           padding: '16px 38px',
           fontSize: 16,
           fontWeight: 700,

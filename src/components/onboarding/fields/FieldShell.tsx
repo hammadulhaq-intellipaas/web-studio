@@ -120,7 +120,7 @@ export function FieldShell({
           style={{
             background: '#F8F5FF',
             border: '1px solid #E5DAFB',
-            borderRadius: 10,
+            borderRadius: 6,
             padding: '9px 12px',
             fontSize: 12.5,
             lineHeight: 1.5,
@@ -146,7 +146,7 @@ export function FieldShell({
           style={{
             background: '#F7F6FC',
             border: `1px dashed ${BORDER}`,
-            borderRadius: 10,
+            borderRadius: 6,
             padding: '10px 14px',
             fontSize: 13.5,
             color: '#514A6B',

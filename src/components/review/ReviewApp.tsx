@@ -410,10 +410,10 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
   const devices: Device[] = data.tablet ? ['laptop', 'tablet', 'phone'] : ['laptop', 'phone'];
   const summary = version ? data.summaries[version.id] : undefined;
   const marking = commenting && !approved;
-  const btn = 'rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-40';
+  const btn = 'rounded-md px-4 py-2.5 text-sm font-semibold disabled:opacity-40';
   const nameField = (id: string) => (
     <input id={id} value={name} maxLength={80} onChange={(e) => rememberName(e.target.value)} placeholder={t.name}
-      className={`w-full rounded-lg border bg-white px-3 py-2 text-sm ${nameError ? 'border-red-500' : 'border-[#DCD7EA]'}`} />
+      className={`w-full rounded-md border bg-white px-3 py-2 text-sm ${nameError ? 'border-red-500' : 'border-[#DCD7EA]'}`} />
   );
 
   if (!data.versions.length) {
@@ -431,7 +431,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
           <div className="truncate text-xs text-[#6B6588]">{data.company} · Web Studio</div>
         </div>
         <button type="button" onClick={() => setGuide(true)} aria-label={t.howItWorks} title={t.howItWorks}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#DCD7EA] bg-white p-1.5 text-sm font-semibold text-[#6D28D9] shadow-sm transition-colors hover:border-[#6D28D9] hover:bg-[#F4EFFE] sm:py-1.5 sm:pl-2.5 sm:pr-3.5">
+          className="flex shrink-0 items-center gap-1.5 rounded-md border border-[#DCD7EA] bg-white p-1.5 text-sm font-semibold text-[#6D28D9] shadow-sm transition-colors hover:border-[#6D28D9] hover:bg-[#F4EFFE] sm:py-1.5 sm:pl-2.5 sm:pr-3.5">
           <HelpIcon /><span className="hidden sm:inline">{t.howItWorks}</span>
         </button>
         <LanguagePills value={lang} onChange={setLang} />
@@ -440,25 +440,25 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
       <div className="flex min-h-0 flex-1 flex-col lg:h-[calc(100dvh-61px)] lg:flex-row">
         <main className="flex min-w-0 flex-col lg:min-h-0 lg:flex-1">
           <div className="flex flex-wrap items-center gap-2 border-b border-[#E4E0F0] bg-white px-4 py-2.5 sm:px-6">
-            <nav className="flex gap-1 rounded-xl bg-[#EFEDF6] p-1" aria-label={t.proposal}>
+            <nav className="flex gap-1 rounded-md bg-[#EFEDF6] p-1" aria-label={t.proposal}>
               {proposals.map((p) => (
                 <button key={p} type="button" onClick={() => switchTo({ tab: p })} aria-pressed={tab === p}
-                  className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${tab === p ? 'bg-white text-[#16112B] shadow-sm' : 'text-[#514A6B] hover:text-[#16112B]'}`}>
+                  className={`rounded-md px-4 py-1.5 text-sm font-semibold ${tab === p ? 'bg-white text-[#16112B] shadow-sm' : 'text-[#514A6B] hover:text-[#16112B]'}`}>
                   {t.proposal} {num(p)}
-                  {data.chosen === p && <span className="ml-1.5 rounded-full bg-[#EFE8FD] px-2 py-0.5 text-[11px] font-semibold text-[#6D28D9]">{t.yourChoice}</span>}
+                  {data.chosen === p && <span className="ml-1.5 rounded-md bg-[#EFE8FD] px-2 py-0.5 text-[11px] font-semibold text-[#6D28D9]">{t.yourChoice}</span>}
                 </button>
               ))}
             </nav>
             {versions.length > 1 && (
               <select aria-label={t.iteration} value={version?.id} onChange={(e) => switchTo({ version: e.target.value })}
-                className="rounded-lg border border-[#DCD7EA] bg-white px-2.5 py-1.5 text-sm font-medium">
+                className="rounded-md border border-[#DCD7EA] bg-white px-2.5 py-1.5 text-sm font-medium">
                 {versions.map((v, i) => <option key={v.id} value={v.id}>{t.iteration} {v.iteration}{i === 0 ? ` (${t.latest})` : ''}</option>)}
               </select>
             )}
-            <div className="ml-auto flex gap-1 rounded-xl bg-[#EFEDF6] p-1">
+            <div className="ml-auto flex gap-1 rounded-md bg-[#EFEDF6] p-1">
               {devices.map((d) => (
                 <button key={d} type="button" aria-pressed={device === d} onClick={() => switchTo({ device: d })}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold ${device === d ? 'bg-white text-[#16112B] shadow-sm' : 'text-[#514A6B]'}`}>
+                  className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold ${device === d ? 'bg-white text-[#16112B] shadow-sm' : 'text-[#514A6B]'}`}>
                   {d === 'laptop' ? <LaptopIcon /> : d === 'tablet' ? <TabletIcon /> : <PhoneIcon />}{t[d]}
                 </button>
               ))}
@@ -482,7 +482,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
             )}
             {version && loadedKey !== frameKey && (
               <div className="absolute inset-0 grid place-items-center bg-[#ECE9F3]">
-                <div className="flex items-center gap-3 rounded-xl bg-white px-5 py-3 text-sm font-medium text-[#514A6B] shadow-sm">
+                <div className="flex items-center gap-3 rounded-md bg-white px-5 py-3 text-sm font-medium text-[#514A6B] shadow-sm">
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#D1CBE0] border-t-[#6D28D9]" />
                   {t.loading}
                 </div>
@@ -490,10 +490,10 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
             )}
             {marking && <div className="pointer-events-none absolute inset-0 border-[3px]" style={{ borderColor: RED }} />}
             {marking && !pending && (
-              <div className="absolute bottom-4 left-1/2 flex w-max max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-3 rounded-xl bg-[#16112B] py-2 pl-4 pr-2 text-sm font-medium text-white shadow-lg">
+              <div className="absolute bottom-4 left-1/2 flex w-max max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-3 rounded-md bg-[#16112B] py-2 pl-4 pr-2 text-sm font-medium text-white shadow-lg">
                 <MarkIcon />
                 <span>{touch ? t.bannerTouch : t.banner}</span>
-                <button type="button" onClick={toggleMarking} className="rounded-lg bg-white/15 px-3 py-1.5 font-semibold hover:bg-white/25">{t.done}</button>
+                <button type="button" onClick={toggleMarking} className="rounded-md bg-white/15 px-3 py-1.5 font-semibold hover:bg-white/25">{t.done}</button>
               </div>
             )}
             {pagePins > 0 && !pending && (
@@ -502,7 +502,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                 onClick={() => setShowNotes(!showNotes)}
                 aria-pressed={!showNotes}
                 data-testid="review-notes-toggle"
-                className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-[#DCD7EA] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#16112B] shadow-sm hover:border-[#6D28D9]"
+                className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-md border border-[#DCD7EA] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#16112B] shadow-sm hover:border-[#6D28D9]"
               >
                 <CommentIcon />
                 {showNotes ? t.notesHide : t.notesShow}
@@ -512,7 +512,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
               // Beside the marked box when the bridge told us where it is; otherwise centred at the top or bottom.
               <div
                 data-testid="review-composer"
-                className={`absolute z-20 rounded-xl border-2 bg-white p-4 shadow-xl ${pending.at ? '' : `left-1/2 w-[min(440px,calc(100%-24px))] -translate-x-1/2 ${pending.place === 'top' ? 'top-4' : 'bottom-4'}`}`}
+                className={`absolute z-20 rounded-md border-2 bg-white p-4 shadow-xl ${pending.at ? '' : `left-1/2 w-[min(440px,calc(100%-24px))] -translate-x-1/2 ${pending.place === 'top' ? 'top-4' : 'bottom-4'}`}`}
                 style={{ borderColor: RED, ...(pending.at ? { left: pending.at.left, top: pending.at.top, width: pending.at.width } : {}) }}
               >
                 <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
@@ -521,10 +521,10 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                 </div>
                 {!name.trim() && <div className="mb-2">{nameField('wsr-name-composer')}</div>}
                 <textarea ref={composer} value={draft} maxLength={2000} rows={3} onChange={(e) => setDraft(e.target.value)} placeholder={t.commentPh}
-                  className="w-full rounded-lg border border-[#DCD7EA] px-3 py-2 text-sm" />
+                  className="w-full rounded-md border border-[#DCD7EA] px-3 py-2 text-sm" />
                 <div className="mt-2 flex justify-end gap-2">
-                  <button type="button" onClick={() => { setPending(null); setDraft(''); }} className="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#514A6B] hover:bg-[#F7F6FC]">{t.cancel}</button>
-                  <button type="button" disabled={busy || !draft.trim() || !name.trim()} onClick={savePin} className="rounded-lg bg-[#6D28D9] px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40">{t.save}</button>
+                  <button type="button" onClick={() => { setPending(null); setDraft(''); }} className="rounded-md px-3 py-1.5 text-sm font-semibold text-[#514A6B] hover:bg-[#F7F6FC]">{t.cancel}</button>
+                  <button type="button" disabled={busy || !draft.trim() || !name.trim()} onClick={savePin} className="rounded-md bg-[#6D28D9] px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40">{t.save}</button>
                 </div>
               </div>
             )}
@@ -533,8 +533,8 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
 
         <aside className="w-full shrink-0 overflow-y-auto border-t border-[#E4E0F0] bg-white lg:w-[400px] lg:border-l lg:border-t-0">
           <div className="space-y-7 p-5 sm:p-6">
-            {approved && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{fill(t.approvedNote, { name: data.approved?.by ?? '' })}</p>}
-            {!approved && data.chosen && data.chosen !== tab && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{fill(t.otherNote, { n: num(data.chosen) })}</p>}
+            {approved && <p className="rounded-md bg-emerald-50 p-3 text-sm text-emerald-900">{fill(t.approvedNote, { name: data.approved?.by ?? '' })}</p>}
+            {!approved && data.chosen && data.chosen !== tab && <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">{fill(t.otherNote, { n: num(data.chosen) })}</p>}
             {!approved && !(data.chosen && data.chosen !== tab) && <p className="text-sm leading-relaxed text-[#514A6B]">{t.intro}</p>}
 
             {!approved && (
@@ -559,7 +559,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
               <Step n={++step} title={t.generalTitle}>
                 <p className="mb-2 text-sm text-[#514A6B]">{t.generalHint}</p>
                 <textarea id="wsr-general" value={general} maxLength={2000} rows={3} onChange={(e) => setGeneral(e.target.value)} placeholder={t.generalPh}
-                  className="w-full rounded-lg border border-[#DCD7EA] px-3 py-2 text-sm" />
+                  className="w-full rounded-md border border-[#DCD7EA] px-3 py-2 text-sm" />
                 <div className="mt-2 flex justify-end">
                   <button type="button" disabled={busy || !general.trim()} onClick={saveGeneral} className={`${btn} bg-[#16112B] py-1.5 text-white`}>{t.save}</button>
                 </div>
@@ -571,7 +571,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
               {comments.length === 0 ? (
                 <p className="text-sm text-[#6B6588]">{t.none}</p>
               ) : (
-                <ul className="divide-y divide-[#EFEDF6] rounded-xl border border-[#E4E0F0]">
+                <ul className="divide-y divide-[#EFEDF6] rounded-md border border-[#E4E0F0]">
                   {comments.map((c) => (
                     <li key={c.id}>
                       <button type="button" onClick={() => focusComment(c)} className={`block w-full px-3 py-2.5 text-left ${active === c.id ? 'bg-[#F4EFFE]' : 'hover:bg-[#F7F6FC]'}`}>
@@ -582,8 +582,8 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                         </div>
                         <p className="mt-1 whitespace-pre-wrap text-sm text-[#16112B]">{c.body}</p>
                         <div className="mt-1 flex flex-wrap gap-1.5">
-                          {c.carryOver && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">{t.carry}</span>}
-                          {c.status === 'addressed' && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">{t.addressed}</span>}
+                          {c.carryOver && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">{t.carry}</span>}
+                          {c.status === 'addressed' && <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">{t.addressed}</span>}
                         </div>
                       </button>
                     </li>
@@ -611,7 +611,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
             )}
 
             {summary && (
-              <details className="rounded-xl border border-[#E4E0F0] p-3 text-sm">
+              <details className="rounded-md border border-[#E4E0F0] p-3 text-sm">
                 <summary className="cursor-pointer font-semibold">{t.changes}</summary>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-[#514A6B]">
                   {summary.split('\n').map((l) => l.replace(/^\s*(?:[-*]|\d+[.)])\s*/, '').trim()).filter(Boolean).map((l, i) => <li key={i}>{l}</li>)}
@@ -624,13 +624,13 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
 
       {modal && (
         <div className="fixed inset-0 z-40 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" onClick={() => setModal(null)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md rounded-md bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="text-lg font-semibold">{modal === 'choose' ? fill(t.chooseModal, { n: num(tab) }) : t.approveModal}</h2>
             <p className="mt-2 text-sm text-[#514A6B]">{modal === 'choose' ? fill(t.chooseText, { n: num(tab), m: num(other) }) : t.approveText}</p>
             {!name.trim() && <div className="mt-4">{nameField('wsr-name-modal')}</div>}
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setModal(null)} className="rounded-lg px-4 py-2 text-sm font-semibold text-[#514A6B] hover:bg-[#F7F6FC]">{t.cancel}</button>
-              <button type="button" disabled={busy || !name.trim()} onClick={confirm} className="rounded-lg bg-[#16112B] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+              <button type="button" onClick={() => setModal(null)} className="rounded-md px-4 py-2 text-sm font-semibold text-[#514A6B] hover:bg-[#F7F6FC]">{t.cancel}</button>
+              <button type="button" disabled={busy || !name.trim()} onClick={confirm} className="rounded-md bg-[#16112B] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
                 {modal === 'choose' ? fill(t.chooseYes, { n: num(tab) }) : t.approveYes}
               </button>
             </div>
@@ -640,7 +640,7 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
 
       {guide && (
         <div className="fixed inset-0 z-40 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="wsr-guide-title">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl sm:p-7">
+          <div className="w-full max-w-lg rounded-md bg-white p-6 shadow-xl sm:p-7">
             <h2 id="wsr-guide-title" className="text-xl font-bold">{t.guideTitle}</h2>
             <p className="mt-1 text-sm text-[#6B6588]">{data.company}</p>
             <ol className="mt-5 space-y-4">
@@ -659,11 +659,11 @@ export function ReviewApp({ initial, api }: { initial: ReviewState; api: string 
                 </li>
               ))}
             </ol>
-            <button type="button" onClick={closeGuide} className="mt-6 w-full rounded-lg bg-[#6D28D9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5b21b6]">{t.guideGo}</button>
+            <button type="button" onClick={closeGuide} className="mt-6 w-full rounded-md bg-[#6D28D9] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#5b21b6]">{t.guideGo}</button>
           </div>
         </div>
       )}
-      {toast && <div role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-[#16112B] px-4 py-2.5 text-sm font-medium text-white shadow-lg">{toast}</div>}
+      {toast && <div role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md bg-[#16112B] px-4 py-2.5 text-sm font-medium text-white shadow-lg">{toast}</div>}
     </div>
   );
 }

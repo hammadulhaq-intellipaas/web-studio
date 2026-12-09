@@ -27,7 +27,7 @@ export function AcceptQuote({ supportEmail }: { supportEmail: string }) {
   return (
     <div
       data-testid="quote-accept-side"
-      style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 16, padding: '20px 22px', marginTop: 18 }}
+      style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '20px 22px', marginTop: 18 }}
     >
       <div style={{ fontSize: 17, fontWeight: 800, color: INK, marginBottom: 6 }}>{t('title')}</div>
       <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.55, margin: '0 0 6px' }}>{t('body')}</p>
@@ -41,7 +41,7 @@ export function AcceptQuote({ supportEmail }: { supportEmail: string }) {
         className="hov-lift1"
         style={{
           ...gradButton,
-          borderRadius: 12,
+          borderRadius: 6,
           padding: '14px 30px',
           fontSize: 15.5,
           fontWeight: 700,

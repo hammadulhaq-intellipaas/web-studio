@@ -149,7 +149,7 @@ export function UploadInput({
           data-testid={`upload-${field.id}`}
           style={{
             border: '1.5px dashed #C4BDD8',
-            borderRadius: 12,
+            borderRadius: 6,
             padding: '18px 14px',
             textAlign: 'center',
             background: '#FBFAFE',
@@ -166,7 +166,7 @@ export function UploadInput({
               fontWeight: 700,
               color: BLUE,
               background: '#F4EFFE',
-              borderRadius: 9,
+              borderRadius: 6,
               padding: '8px 16px',
             }}
           >
@@ -214,7 +214,7 @@ export function UploadInput({
                 fontWeight: 600,
                 background: '#F4EFFE',
                 color: '#6D28D9',
-                borderRadius: 999,
+                borderRadius: 6,
                 padding: '5px 8px 5px 11px',
               }}
             >

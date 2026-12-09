@@ -121,7 +121,7 @@ export function Header() {
                 style={{
                   width: 140,
                   height: 6,
-                  borderRadius: 999,
+                  borderRadius: 6,
                   background: BORDER,
                   overflow: 'hidden',
                 }}
@@ -129,7 +129,7 @@ export function Header() {
                 <div
                   style={{
                     height: '100%',
-                    borderRadius: 999,
+                    borderRadius: 6,
                     background: '#6D28D9',
                     width: `${(stepNum / TOTAL_STEPS) * 100}%`,
                     transition: 'width .45s cubic-bezier(.4,0,.2,1)',

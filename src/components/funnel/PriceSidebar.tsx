@@ -45,7 +45,7 @@ export function PromoBox({ optional }: { optional?: boolean }) {
         style={{
           display: 'flex',
           border: `1.5px solid ${BORDER}`,
-          borderRadius: 11,
+          borderRadius: 6,
           overflow: 'hidden',
         }}
       >
@@ -141,7 +141,7 @@ export function ShareBox() {
           gap: 8,
           background: '#ffffff',
           border: `1.5px solid ${BORDER}`,
-          borderRadius: 11,
+          borderRadius: 6,
           padding: '11px 12px',
           fontSize: 12.5,
           fontWeight: 800,
@@ -164,7 +164,7 @@ export function ShareBox() {
               fontSize: 11,
               padding: '9px 10px',
               border: `1px solid ${BORDER}`,
-              borderRadius: 9,
+              borderRadius: 6,
               background: '#F9F8FC',
               color: MUTED,
             }}
@@ -226,7 +226,7 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
         flexDirection: 'column',
         background: '#ffffff',
         border: `1px solid ${BORDER}`,
-        borderRadius: 18,
+        borderRadius: 8,
         boxShadow: '0 14px 34px -20px rgba(22, 17, 43,.3)',
         maxHeight: '100%',
       }}
@@ -383,7 +383,7 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
 
       {/* Payment cycle */}
       <div
-        style={{ marginTop: 16, border: `1px solid ${BORDER}`, borderRadius: 12, overflow: 'hidden' }}
+        style={{ marginTop: 16, border: `1px solid ${BORDER}`, borderRadius: 6, overflow: 'hidden' }}
       >
         <div style={{ display: 'flex' }}>
           <button
@@ -450,7 +450,7 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
             gap: 10,
             background: '#EAF5EE',
             border: '1px solid #BFE0CC',
-            borderRadius: 11,
+            borderRadius: 6,
             padding: '10px 13px',
           }}
         >
@@ -522,7 +522,7 @@ export function PriceSidebar({ catalog }: { catalog: Catalog }) {
           style={{
             ...gradButton,
             width: '100%',
-            borderRadius: 12,
+            borderRadius: 6,
             padding: 15,
             fontSize: 15.5,
             fontWeight: 700,

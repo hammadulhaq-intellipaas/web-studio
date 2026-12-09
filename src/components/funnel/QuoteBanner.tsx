@@ -49,7 +49,7 @@ export function QuoteBanner({ catalog }: { catalog: Catalog }) {
         textTransform: 'uppercase',
         color,
         background: bg,
-        borderRadius: 999,
+        borderRadius: 6,
         padding: '3px 9px',
         whiteSpace: 'nowrap',
       }}
@@ -72,7 +72,7 @@ export function QuoteBanner({ catalog }: { catalog: Catalog }) {
         border: disabled ? `1.5px solid ${BORDER}` : primary ? 'none' : `1.5px solid ${BORDER}`,
         background: disabled ? '#EFEDF6' : primary ? '#16112B' : '#ffffff',
         color: disabled ? MUTED : primary ? '#ffffff' : INK,
-        borderRadius: 10,
+        borderRadius: 6,
         padding: '9px 16px',
         fontSize: 13,
         fontWeight: 700,

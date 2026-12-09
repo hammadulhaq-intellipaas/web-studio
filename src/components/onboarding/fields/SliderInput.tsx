@@ -95,7 +95,7 @@ export function SliderInput({
       >
         <div
           aria-hidden
-          style={{ position: 'absolute', left: -THUMB / 2, right: -THUMB / 2, top: THUMB / 2 - 4, height: 8, borderRadius: 999, background: '#E9E6F2' }}
+          style={{ position: 'absolute', left: -THUMB / 2, right: -THUMB / 2, top: THUMB / 2 - 4, height: 8, borderRadius: 6, background: '#E9E6F2' }}
         />
         {value != null && (
           <div
@@ -106,7 +106,7 @@ export function SliderInput({
               width: `calc(${pct(value)}% + ${THUMB / 2}px)`,
               top: THUMB / 2 - 4,
               height: 8,
-              borderRadius: 999,
+              borderRadius: 6,
               background: BLUE,
               transition: active ? 'none' : 'width .15s',
             }}
@@ -143,7 +143,7 @@ export function SliderInput({
               fontSize: 12.5,
               fontWeight: 700,
               padding: '5px 10px',
-              borderRadius: 8,
+              borderRadius: 6,
               whiteSpace: 'nowrap',
               pointerEvents: 'none',
               boxShadow: '0 4px 12px rgba(15, 23, 42, .18)',
@@ -222,7 +222,7 @@ export function SliderInput({
           marginTop: 12,
           background: value == null ? '#F7F6FC' : '#F4EFFE',
           border: `1px solid ${value == null ? BORDER : '#DCD0F5'}`,
-          borderRadius: 10,
+          borderRadius: 6,
           padding: '10px 14px',
           display: 'flex',
           flexDirection: 'column',

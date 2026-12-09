@@ -50,7 +50,7 @@ function ReturnBar({ reviewReturn }: { reviewReturn: ReviewReturn }) {
         marginBottom: 22,
         background: '#F8F5FF',
         border: '1px solid #DCD0F5',
-        borderRadius: 14,
+        borderRadius: 8,
         padding: '12px 14px 12px 18px',
         display: 'flex',
         alignItems: 'center',
@@ -68,7 +68,7 @@ function ReturnBar({ reviewReturn }: { reviewReturn: ReviewReturn }) {
         data-testid="onb-back-to-review"
         onClick={reviewReturn.onReturn}
         className="hov-lift1"
-        style={{ ...gradButton, borderRadius: 11, padding: '11px 18px', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}
+        style={{ ...gradButton, borderRadius: 6, padding: '11px 18px', fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}
       >
         ← {t('backToReview')}
       </button>
@@ -153,7 +153,7 @@ export function ScreenCard({
       {intro && <p style={{ fontSize: 15.5, color: BODY, margin: '0 0 24px', lineHeight: 1.55 }}>{intro}</p>}
       {banner}
 
-      <div className="onb-card" style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: '26px 26px 28px' }}>
+      <div className="onb-card" style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '26px 26px 28px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 22 }}>
           {fields.map((field) => (
             <div
@@ -198,7 +198,7 @@ export function ScreenCard({
             cursor: isFirst ? 'default' : 'pointer',
             background: 'none',
             border: `1.5px solid ${BORDER}`,
-            borderRadius: 12,
+            borderRadius: 6,
             color: MUTED,
             fontSize: 14,
             fontWeight: 700,
@@ -215,7 +215,7 @@ export function ScreenCard({
           className="hov-lift1"
           style={{
             ...gradButton,
-            borderRadius: 12,
+            borderRadius: 6,
             padding: '15px 34px',
             fontSize: 15.5,
             fontWeight: 700,

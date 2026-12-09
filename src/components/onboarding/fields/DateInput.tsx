@@ -124,7 +124,7 @@ export function DateInput({
             marginTop: 8,
             padding: 12,
             border: `1.5px solid ${BORDER}`,
-            borderRadius: 12,
+            borderRadius: 6,
             background: '#ffffff',
             boxShadow: '0 8px 24px rgba(22, 17, 43,.10)',
             maxWidth: 320,
@@ -169,7 +169,7 @@ export function DateInput({
                     fontSize: 13,
                     fontWeight: selected ? 800 : 600,
                     padding: '7px 0',
-                    borderRadius: 8,
+                    borderRadius: 6,
                     border: '1px solid transparent',
                     background: selected ? BLUE : 'transparent',
                     color: selected ? '#ffffff' : off ? '#CCC7D9' : outside ? MUTED : INK,
@@ -221,7 +221,7 @@ const navStyle = {
   fontWeight: 700,
   color: INK,
   padding: '2px 10px',
-  borderRadius: 8,
+  borderRadius: 6,
 } as const;
 
 function shiftMonth(cursor: string, by: number): string {

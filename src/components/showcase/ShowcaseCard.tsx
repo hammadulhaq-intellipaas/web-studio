@@ -101,7 +101,7 @@ export function ShowcaseCard({ item, locale }: { item: ShowcaseInput; locale: Lo
     height: '100%',
     background: '#ffffff',
     border: `1px solid ${BORDER}`,
-    borderRadius: 18,
+    borderRadius: 8,
     overflow: 'hidden',
     textDecoration: 'none',
     color: 'inherit',

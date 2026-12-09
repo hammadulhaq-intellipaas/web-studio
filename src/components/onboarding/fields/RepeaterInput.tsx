@@ -63,7 +63,7 @@ export function SubInput({
                 fontSize: 13.5,
                 fontWeight: 600,
                 padding: '8px 13px',
-                borderRadius: 10,
+                borderRadius: 6,
                 border: `1.5px solid ${on ? BLUE : invalid ? DANGER : BORDER}`,
                 background: on ? '#F4EFFE' : '#ffffff',
                 color: on ? BLUE : '#38324F',
@@ -155,7 +155,7 @@ export function RepeaterInput({
           <div
             key={row._id}
             data-testid={`row-${field.id}-${index}`}
-            style={{ background: '#FAF9FD', border: `1px solid ${BORDER}`, borderRadius: 12, padding: '12px 14px' }}
+            style={{ background: '#FAF9FD', border: `1px solid ${BORDER}`, borderRadius: 6, padding: '12px 14px' }}
           >
             <div
               style={{
@@ -211,7 +211,7 @@ export function RepeaterInput({
             alignSelf: 'flex-start',
             background: '#ffffff',
             border: `1.5px dashed ${BORDER}`,
-            borderRadius: 10,
+            borderRadius: 6,
             padding: '9px 14px',
             fontSize: 13,
             fontWeight: 700,

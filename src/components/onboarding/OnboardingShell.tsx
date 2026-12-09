@@ -276,7 +276,7 @@ export function OnboardingShell({
             className="hov-lift1 onb-desktop-only"
             style={{
               ...gradButton,
-              borderRadius: 999,
+              borderRadius: 6,
               padding: '9px 16px',
               fontSize: 12.5,
               fontWeight: 700,
@@ -305,7 +305,7 @@ export function OnboardingShell({
         color: notice === 'redacted' ? '#7A4B0F' : '#6D28D9',
         background: notice === 'redacted' ? '#FFF7E6' : '#F4EFFE',
         border: `1px solid ${notice === 'redacted' ? '#F1D18A' : '#DCD0F5'}`,
-        borderRadius: 10,
+        borderRadius: 6,
         padding: '10px 14px',
       }}
     >

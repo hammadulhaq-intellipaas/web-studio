@@ -32,7 +32,7 @@ const bubble = {
   position: 'relative',
   background: '#F8F5FF',
   border: '1px solid #E5DAFB',
-  borderRadius: '4px 16px 16px 16px',
+  borderRadius: '2px 8px 8px 8px',
   padding: '16px 18px',
   minWidth: 0,
   flex: 1,
@@ -108,7 +108,7 @@ export function ReportCard({
                     style={{
                       background: '#ffffff',
                       border: `1px solid ${BORDER}`,
-                      borderRadius: 12,
+                      borderRadius: 6,
                       padding: '10px 13px',
                       display: 'flex',
                       gap: 12,

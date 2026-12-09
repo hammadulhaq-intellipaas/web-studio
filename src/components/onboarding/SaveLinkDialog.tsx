@@ -70,7 +70,7 @@ export function SaveLinkDialog({
     >
       <div
         onClick={(ev) => ev.stopPropagation()}
-        style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: '26px 28px', width: '100%', maxWidth: 460, boxShadow: '0 24px 60px -20px rgba(22, 17, 43,.45)' }}
+        style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '26px 28px', width: '100%', maxWidth: 460, boxShadow: '0 24px 60px -20px rgba(22, 17, 43,.45)' }}
       >
         <h3 id="onb-savelink-title" style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.4, margin: '0 0 8px', color: INK }}>
           {t('saveLinkTitle')}
@@ -84,7 +84,7 @@ export function SaveLinkDialog({
           </div>
         )}
         {state === 'sent' && (
-          <div data-testid="onb-savelink-sent" style={{ fontSize: 13.5, fontWeight: 700, color: '#1E6E44', background: '#EAF5EE', border: '1px solid #BFE0CC', borderRadius: 10, padding: '10px 13px', marginBottom: 14 }}>
+          <div data-testid="onb-savelink-sent" style={{ fontSize: 13.5, fontWeight: 700, color: '#1E6E44', background: '#EAF5EE', border: '1px solid #BFE0CC', borderRadius: 6, padding: '10px 13px', marginBottom: 14 }}>
             ✓ {t('saveLinkSent')}
           </div>
         )}
@@ -99,7 +99,7 @@ export function SaveLinkDialog({
               type="button"
               data-testid="onb-savelink-send"
               onClick={() => void send()}
-              style={{ ...gradButton, borderRadius: 11, padding: '12px 20px', fontSize: 14, fontWeight: 700 }}
+              style={{ ...gradButton, borderRadius: 6, padding: '12px 20px', fontSize: 14, fontWeight: 700 }}
             >
               {t(state === 'error' ? 'saveLinkRetry' : 'saveLinkSend')}
             </button>
@@ -109,7 +109,7 @@ export function SaveLinkDialog({
             data-testid="onb-savelink-copy"
             onClick={() => void copy()}
             className="hov-blue-border hov-blue-text"
-            style={{ fontFamily: 'inherit', cursor: 'pointer', background: '#ffffff', border: `1.5px solid ${BORDER}`, borderRadius: 11, padding: '11px 18px', fontSize: 14, fontWeight: 700, color: INK }}
+            style={{ fontFamily: 'inherit', cursor: 'pointer', background: '#ffffff', border: `1.5px solid ${BORDER}`, borderRadius: 6, padding: '11px 18px', fontSize: 14, fontWeight: 700, color: INK }}
           >
             {copied ? t('copied') : t('copyLink')}
           </button>

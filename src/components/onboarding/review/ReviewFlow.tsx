@@ -108,7 +108,7 @@ function BriefLoader({ record, setRecord, setBrief }: ReviewFlowProps) {
   return (
     <section data-screen="onb-brief-loading" style={{ paddingBottom: 72 }}>
       {error ? (
-        <div role="alert" style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 16, padding: 24, color: DANGER, fontSize: 14, fontWeight: 600 }}>
+        <div role="alert" style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: 24, color: DANGER, fontSize: 14, fontWeight: 600 }}>
           {t('error')}
         </div>
       ) : (
@@ -236,7 +236,7 @@ function ReadyCheck({ definition, record, files, locale, onJumpToScreen, flush, 
         className="hov-lift1"
         style={{
           ...gradButton,
-          borderRadius: 12,
+          borderRadius: 6,
           padding: '15px 34px',
           fontSize: 15.5,
           fontWeight: 700,

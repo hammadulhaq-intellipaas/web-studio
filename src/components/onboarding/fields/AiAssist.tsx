@@ -63,7 +63,7 @@ export function AiAssist({
             cursor: busy ? 'default' : 'pointer',
             background: 'none',
             border: `1.5px solid ${BORDER}`,
-            borderRadius: 999,
+            borderRadius: 6,
             padding: '7px 14px',
             fontSize: 12.5,
             fontWeight: 700,
@@ -81,7 +81,7 @@ export function AiAssist({
       {suggestion && (
         <div
           data-testid={`assist-result-${fieldKey}`}
-          style={{ background: '#F7F6FC', border: `1px solid ${BORDER}`, borderRadius: 12, padding: '12px 14px' }}
+          style={{ background: '#F7F6FC', border: `1px solid ${BORDER}`, borderRadius: 6, padding: '12px 14px' }}
         >
           <div style={{ fontSize: 12.5, color: MUTED, marginBottom: 8 }}>{t('aiAssistResult')}</div>
           <div style={{ fontSize: 14.5, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{suggestion}</div>
@@ -97,7 +97,7 @@ export function AiAssist({
                 fontFamily: 'inherit',
                 cursor: 'pointer',
                 border: 'none',
-                borderRadius: 10,
+                borderRadius: 6,
                 padding: '8px 14px',
                 fontSize: 12.5,
                 fontWeight: 700,
@@ -116,7 +116,7 @@ export function AiAssist({
                 cursor: 'pointer',
                 background: '#ffffff',
                 border: `1.5px solid ${BORDER}`,
-                borderRadius: 10,
+                borderRadius: 6,
                 padding: '8px 14px',
                 fontSize: 12.5,
                 fontWeight: 700,

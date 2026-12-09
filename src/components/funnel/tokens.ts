@@ -57,6 +57,6 @@ export const sectionLabel: CSSProperties = {
 export const card: CSSProperties = {
   background: '#ffffff',
   border: `1px solid ${BORDER}`,
-  borderRadius: 18,
+  borderRadius: 8,
   padding: '24px 26px',
 };

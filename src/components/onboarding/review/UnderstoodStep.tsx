@@ -18,7 +18,7 @@ import { PdfDownload } from './PdfDownload';
 import { Spinner } from './Loaders';
 import { ReportCard } from './ReportCard';
 
-const card = { background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 16, padding: '22px 24px' } as const;
+const card = { background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '22px 24px' } as const;
 
 const linkButton = {
   fontFamily: 'inherit',
@@ -175,7 +175,7 @@ export function UnderstoodStep({
             className="hov-lift1"
             style={{
               ...gradButton,
-              borderRadius: 11,
+              borderRadius: 6,
               padding: '11px 20px',
               fontSize: 14.5,
               fontWeight: 700,
@@ -270,7 +270,7 @@ export function UnderstoodStep({
             marginTop: 22,
             background: '#F8F5FF',
             border: `1.5px solid ${error && !verdict ? DANGER : '#DCD0F5'}`,
-            borderRadius: 14,
+            borderRadius: 8,
             padding: '18px 18px 20px',
             outline: 'none',
             scrollMarginTop: 90,
@@ -305,7 +305,7 @@ export function UnderstoodStep({
                     alignItems: 'center',
                     gap: 11,
                     padding: '13px 14px',
-                    borderRadius: 12,
+                    borderRadius: 6,
                     border: `2px solid ${on ? BLUE : BORDER}`,
                     background: on ? '#F4EFFE' : '#ffffff',
                     boxShadow: on ? '0 6px 16px -10px rgba(109, 40, 217,.6)' : '0 1px 2px rgba(22, 17, 43,.06)',
@@ -374,7 +374,7 @@ export function UnderstoodStep({
           disabled={saving}
           data-testid="onb-to-confirm"
           className="hov-lift1"
-          style={{ ...gradButton, borderRadius: 12, padding: '14px 28px', fontSize: 15, fontWeight: 700, opacity: saving ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', gap: 10 }}
+          style={{ ...gradButton, borderRadius: 6, padding: '14px 28px', fontSize: 15, fontWeight: 700, opacity: saving ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', gap: 10 }}
         >
           {saving && <Spinner onDark />}
           {t('toConfirm')} <span aria-hidden="true">→</span>

@@ -22,7 +22,7 @@ const badge = (on: boolean): React.CSSProperties => ({
   flex: 'none',
   width: 22,
   height: 22,
-  borderRadius: 999,
+  borderRadius: 6,
   border: `1.5px solid ${on ? BLUE : BORDER}`,
   background: on ? BLUE : '#ffffff',
   color: on ? '#ffffff' : MUTED,
@@ -93,7 +93,7 @@ export function ProposalExamples({
       data-field={field.id}
       data-testid="proposal-examples"
       data-invalid={errors.length ? 'true' : undefined}
-      style={{ background: '#F7F6FC', border: `1px solid ${errors.length ? '#F3B8B2' : '#E4E0F0'}`, borderRadius: 12, padding: '14px 16px' }}
+      style={{ background: '#F7F6FC', border: `1px solid ${errors.length ? '#F3B8B2' : '#E4E0F0'}`, borderRadius: 6, padding: '14px 16px' }}
     >
       {choosing && (
         <div data-testid="favourites" style={{ marginBottom: 14 }}>
@@ -122,7 +122,7 @@ export function ProposalExamples({
                     alignItems: 'center',
                     gap: 8,
                     padding: '7px 12px 7px 8px',
-                    borderRadius: 10,
+                    borderRadius: 6,
                     border: `1.5px solid ${on ? BLUE : BORDER}`,
                     background: on ? '#F4EFFE' : '#ffffff',
                     color: INK,

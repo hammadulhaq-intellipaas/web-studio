@@ -56,7 +56,7 @@ export function FollowupExchange({
     return (
       <section data-screen="onb-review-done" className="onb-reveal" style={{ paddingBottom: 72 }}>
         <h2 style={{ fontSize: 30, fontWeight: 800, letterSpacing: -0.8, margin: '0 0 8px' }}>{title}</h2>
-        <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: '26px 28px', maxWidth: 680 }}>
+        <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '26px 28px', maxWidth: 680 }}>
           <div data-testid="onb-followups-summary" style={{ display: 'flex', alignItems: 'baseline', gap: 10, fontSize: 15, fontWeight: 700, color: skipped && !answered ? INK : '#1E6E44', marginBottom: 10, lineHeight: 1.45 }}>
             <span aria-hidden>✓</span> <span>{summary}</span>
           </div>
@@ -71,7 +71,7 @@ export function FollowupExchange({
             onClick={onContinue}
             disabled={continuing}
             className="hov-lift1"
-            style={{ ...gradButton, marginTop: 18, borderRadius: 12, padding: '14px 30px', fontSize: 15, fontWeight: 700, opacity: continuing ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', gap: 10 }}
+            style={{ ...gradButton, marginTop: 18, borderRadius: 6, padding: '14px 30px', fontSize: 15, fontWeight: 700, opacity: continuing ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', gap: 10 }}
           >
             {continuing && <Spinner onDark />}
             {t('toBrief')}
@@ -166,7 +166,7 @@ function QuestionCard({
       <div
         data-testid="onb-followup"
         data-question-id={question.id}
-        style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: '26px 28px', maxWidth: 680 }}
+        style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '26px 28px', maxWidth: 680 }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
           <span data-testid="onb-followup-progress" style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.6, textTransform: 'uppercase', color: MUTED }}>
@@ -174,7 +174,7 @@ function QuestionCard({
           </span>
         </div>
         {contextLabel && (
-          <div data-testid="onb-followup-context" style={{ background: '#F7F6FC', borderRadius: 12, padding: '10px 13px', marginBottom: 16, fontSize: 13, lineHeight: 1.5, color: BODY }}>
+          <div data-testid="onb-followup-context" style={{ background: '#F7F6FC', borderRadius: 6, padding: '10px 13px', marginBottom: 16, fontSize: 13, lineHeight: 1.5, color: BODY }}>
             <div>
               {t('aboutAnswer')}{' '}
               {targetField ? (
@@ -247,7 +247,7 @@ function QuestionCard({
                 disabled={busy || !text.trim()}
                 onClick={() => void send(text.trim(), 'text')}
                 className="hov-lift1"
-                style={{ ...gradButton, borderRadius: 11, padding: '12px 22px', fontSize: 14.5, fontWeight: 700, opacity: busy || !text.trim() ? 0.6 : 1, display: 'inline-flex', alignItems: 'center', gap: 9 }}
+                style={{ ...gradButton, borderRadius: 6, padding: '12px 22px', fontSize: 14.5, fontWeight: 700, opacity: busy || !text.trim() ? 0.6 : 1, display: 'inline-flex', alignItems: 'center', gap: 9 }}
               >
                 {pending === 'text' && <Spinner size={14} onDark />}
                 {t('send')}
@@ -294,7 +294,7 @@ function History({ review, locale, definition }: { review: NonNullable<Onboardin
           const field = h.target ? definition.fields.find((f) => f.id === h.target!.field) : undefined;
           const shown = h.skipped ? t('skip') : q && h.answer ? replyLabel(q, h.answer, locale, field) : h.answer;
           return (
-            <li key={h.question_id} style={{ fontSize: 12.5, color: MUTED, background: '#F7F6FC', borderRadius: 10, padding: '8px 12px', display: 'flex', gap: 10 }}>
+            <li key={h.question_id} style={{ fontSize: 12.5, color: MUTED, background: '#F7F6FC', borderRadius: 6, padding: '8px 12px', display: 'flex', gap: 10 }}>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stripDashes(cap(h.question, locale))}</span>
               <span style={{ fontWeight: 700, color: h.skipped ? MUTED : INK, flex: 'none', maxWidth: '40%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{shown}</span>
             </li>

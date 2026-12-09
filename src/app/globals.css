@@ -145,7 +145,7 @@ html[data-unsaved] [data-funnel-root] {
   [data-cfg-side]::-webkit-scrollbar-thumb,
   [data-sidebar-scroll]::-webkit-scrollbar-thumb {
     background: #d3cee3;
-    border-radius: 999px;
+    border-radius: 6px;
   }
   /* Left column scrolls as a whole; the sidebar scrolls its receipt area only,
      keeping the CTA pinned at the bottom of the column. */
@@ -367,7 +367,7 @@ html[data-unsaved] [data-funnel-root] {
   100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
 }
 .onb-flash {
-  border-radius: 12px;
+  border-radius: 6px;
   animation: onbFlash 1.8s ease-out;
 }
 

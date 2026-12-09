@@ -48,7 +48,7 @@ export function LanguagePills({
       style={{
         display: 'inline-flex',
         border: `1px solid ${dark ? '#2E2745' : BORDER}`,
-        borderRadius: 999,
+        borderRadius: dark ? 999 : 6,
         overflow: 'hidden',
         flex: 'none',
       }}

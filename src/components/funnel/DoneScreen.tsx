@@ -35,7 +35,7 @@ function QuoteLink() {
       style={{
         background: '#F4EFFE',
         border: '1px solid #E5DAFB',
-        borderRadius: 16,
+        borderRadius: 8,
         padding: '16px 18px',
         textAlign: 'left',
         marginBottom: 22,
@@ -57,7 +57,7 @@ function QuoteLink() {
             fontSize: 12.5,
             padding: '10px 12px',
             border: `1px solid ${BORDER}`,
-            borderRadius: 10,
+            borderRadius: 6,
             background: '#ffffff',
             color: INK,
           }}
@@ -72,7 +72,7 @@ function QuoteLink() {
             cursor: 'pointer',
             background: '#ffffff',
             border: `1.5px solid ${BORDER}`,
-            borderRadius: 10,
+            borderRadius: 6,
             padding: '10px 14px',
             fontSize: 12.5,
             fontWeight: 800,
@@ -156,7 +156,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
             style={{
               background: '#ffffff',
               border: `1px solid ${BORDER}`,
-              borderRadius: 15,
+              borderRadius: 8,
               padding: 18,
             }}
           >
@@ -187,7 +187,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
         style={{
           background: '#ffffff',
           border: `1px solid ${BORDER}`,
-          borderRadius: 18,
+          borderRadius: 8,
           padding: 24,
           textAlign: 'left',
         }}
@@ -252,7 +252,7 @@ export function DoneScreen({ catalog }: { catalog: Catalog }) {
               textDecoration: 'none',
               background: '#16112B',
               color: '#ffffff',
-              borderRadius: 11,
+              borderRadius: 6,
               fontSize: 13.5,
               fontWeight: 700,
               padding: '11px 22px',
@@ -286,7 +286,7 @@ const secondaryButton: React.CSSProperties = {
   cursor: 'pointer',
   background: 'none',
   border: `1.5px solid ${BORDER}`,
-  borderRadius: 11,
+  borderRadius: 6,
   color: BODY,
   fontSize: 13.5,
   fontWeight: 700,

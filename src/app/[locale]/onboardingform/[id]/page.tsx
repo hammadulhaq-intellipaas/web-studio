@@ -35,7 +35,7 @@ export default async function OnboardingFormPage({
           <p style={{ fontSize: 15.5, color: BODY, margin: '0 0 28px' }}>{t('notFoundBody')}</p>
           <a
             href={getPathname({ locale: loc, href: '/onboardingform/new' })}
-            style={{ ...gradButton, display: 'inline-block', textDecoration: 'none', borderRadius: 12, padding: '14px 28px', fontSize: 15, fontWeight: 700 }}
+            style={{ ...gradButton, display: 'inline-block', textDecoration: 'none', borderRadius: 6, padding: '14px 28px', fontSize: 15, fontWeight: 700 }}
           >
             {t('startNew')}
           </a>

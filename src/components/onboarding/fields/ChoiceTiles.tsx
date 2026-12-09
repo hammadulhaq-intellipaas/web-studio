@@ -54,7 +54,7 @@ export function ChoiceTiles({
               textAlign: 'left',
               position: 'relative',
               padding: '18px 48px 18px 18px',
-              borderRadius: 14,
+              borderRadius: 8,
               border: `${on ? 2 : 1.5}px solid ${on ? BLUE : invalid ? DANGER : BORDER}`,
               background: on ? '#F8F5FF' : '#ffffff',
             }}
@@ -69,7 +69,7 @@ export function ChoiceTiles({
                 right: 16,
                 width: 22,
                 height: 22,
-                borderRadius: 6,
+                borderRadius: 4,
                 border: `1.5px solid ${on ? BLUE : BORDER}`,
                 background: on ? BLUE : '#ffffff',
                 color: '#ffffff',

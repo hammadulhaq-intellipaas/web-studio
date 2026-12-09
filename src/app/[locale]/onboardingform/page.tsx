@@ -81,7 +81,7 @@ export default async function OnboardingLandingPage({ params }: { params: Promis
             ...gradButton,
             display: 'inline-block',
             textDecoration: 'none',
-            borderRadius: 14,
+            borderRadius: 8,
             padding: '17px 44px',
             fontSize: 17,
             fontWeight: 700,
@@ -99,7 +99,7 @@ export default async function OnboardingLandingPage({ params }: { params: Promis
               maxWidth: 640,
               background: '#ffffff',
               border: `1px solid ${BORDER}`,
-              borderRadius: 18,
+              borderRadius: 8,
               padding: '24px 28px',
               textAlign: 'left',
             }}

@@ -123,7 +123,7 @@ export function WorkingCard({
           minWidth: 0,
           background: '#F8F5FF',
           border: '1px solid #E5DAFB',
-          borderRadius: '4px 16px 16px 16px',
+          borderRadius: '2px 8px 8px 8px',
           padding: '16px 18px',
         }}
       >
@@ -145,8 +145,8 @@ export function WorkingCard({
             })}
           </ol>
         )}
-        <div aria-hidden="true" style={{ position: 'relative', height: 4, borderRadius: 999, background: '#ECE6FA', overflow: 'hidden', marginTop: 14 }}>
-          <div className="onb-progress" style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', borderRadius: 999, background: '#6D28D9' }} />
+        <div aria-hidden="true" style={{ position: 'relative', height: 4, borderRadius: 6, background: '#ECE6FA', overflow: 'hidden', marginTop: 14 }}>
+          <div className="onb-progress" style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', borderRadius: 6, background: '#6D28D9' }} />
         </div>
         {patience && elapsed >= patienceAfter && <div style={{ fontSize: 12.5, color: BODY, marginTop: 10, lineHeight: 1.45 }}>{patience}</div>}
       </div>

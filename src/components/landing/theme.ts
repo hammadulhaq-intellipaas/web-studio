@@ -56,7 +56,7 @@ const buttonBase: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: 8,
-  borderRadius: 999,
+  borderRadius: 6,
   fontWeight: 600,
   textDecoration: 'none',
   whiteSpace: 'nowrap',

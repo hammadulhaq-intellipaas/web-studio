@@ -85,13 +85,13 @@ export function OnboardingHeader({
               <div
                 aria-hidden
                 className="site-progress"
-                style={{ width: 140, height: 6, borderRadius: 999, background: BORDER, overflow: 'hidden' }}
+                style={{ width: 140, height: 6, borderRadius: 6, background: BORDER, overflow: 'hidden' }}
               >
                 <div
                   data-testid="onb-progress"
                   style={{
                     height: '100%',
-                    borderRadius: 999,
+                    borderRadius: 6,
                     background: '#6D28D9',
                     width: `${Math.max(0, Math.min(100, progress))}%`,
                     transition: 'width .45s cubic-bezier(.4,0,.2,1)',

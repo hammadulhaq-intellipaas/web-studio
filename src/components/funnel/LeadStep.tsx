@@ -43,7 +43,7 @@ function CalendlyPanel({ catalog }: { catalog: Catalog }) {
             gap: 10,
             background: '#EAF5EE',
             border: '1px solid #BFE0CC',
-            borderRadius: 11,
+            borderRadius: 6,
             padding: '10px 13px',
             marginBottom: 12,
             fontSize: 13,
@@ -54,7 +54,7 @@ function CalendlyPanel({ catalog }: { catalog: Catalog }) {
           ✓ {t('calendlyBooked')}
         </div>
       )}
-      <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
+      <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, overflow: 'hidden' }}>
         <InlineWidget
           url={catalog.calendlyEventUrl}
           prefill={{
@@ -253,7 +253,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
         style={{
           background: '#ffffff',
           border: `1px solid ${BORDER}`,
-          borderRadius: 16,
+          borderRadius: 8,
           padding: '20px 22px',
           marginBottom: 22,
         }}
@@ -316,7 +316,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
         <SaveQuotePanel email={store.lead.email || null} state={saveState} onSave={() => void save()} />
       ) : !submitted ? (
         <div
-          style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: 26 }}
+          style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: 26 }}
         >
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             {fields.map((f) => (
@@ -337,7 +337,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
                     fontSize: 14.5,
                     padding: '12px 13px',
                     border: `1.5px solid ${store.leadErr[f.key] ? '#D6493E' : BORDER}`,
-                    borderRadius: 10,
+                    borderRadius: 6,
                     background: '#ffffff',
                     color: INK,
                   }}
@@ -369,7 +369,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
                   fontSize: 14.5,
                   padding: '12px 13px',
                   border: `1.5px solid ${BORDER}`,
-                  borderRadius: 10,
+                  borderRadius: 6,
                   background: '#ffffff',
                   color: INK,
                   resize: 'vertical',
@@ -425,7 +425,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
               ...gradButton,
               width: '100%',
               marginTop: 22,
-              borderRadius: 12,
+              borderRadius: 6,
               padding: 16,
               fontSize: 15.5,
               fontWeight: 700,
@@ -466,7 +466,7 @@ export function LeadStep({ catalog }: { catalog: Catalog }) {
               className="hov-lift1"
               style={{
                 ...gradButton,
-                borderRadius: 12,
+                borderRadius: 6,
                 padding: '14px 30px',
                 fontSize: 15,
                 fontWeight: 700,

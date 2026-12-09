@@ -33,7 +33,7 @@ export function IntroScreen({ catalog }: { catalog: Catalog }) {
             background: '#FFF7ED',
             border: '1px solid #FED7AA',
             color: '#9A3412',
-            borderRadius: 12,
+            borderRadius: 6,
             padding: '10px 16px',
             fontSize: 13.5,
             fontWeight: 600,
@@ -73,7 +73,7 @@ export function IntroScreen({ catalog }: { catalog: Catalog }) {
         className="hov-cta"
         style={{
           ...gradButton,
-          borderRadius: 14,
+          borderRadius: 8,
           padding: '17px 44px',
           fontSize: 17,
           fontWeight: 700,

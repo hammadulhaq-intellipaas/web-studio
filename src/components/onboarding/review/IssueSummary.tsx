@@ -86,7 +86,7 @@ export const IssueSummary = forwardRef<HTMLDivElement, {
       style={{
         background: '#ffffff',
         border: `2px solid ${DANGER}`,
-        borderRadius: 16,
+        borderRadius: 8,
         padding: '20px 22px',
         marginBottom: 22,
         outline: 'none',
@@ -117,7 +117,7 @@ export const IssueSummary = forwardRef<HTMLDivElement, {
                         width: '100%',
                         background: '#FFF6F5',
                         border: '1px solid #F4D2CE',
-                        borderRadius: 10,
+                        borderRadius: 6,
                         padding: '9px 12px',
                         display: 'flex',
                         gap: 12,

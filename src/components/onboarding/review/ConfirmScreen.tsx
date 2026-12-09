@@ -121,7 +121,7 @@ export function ConfirmScreen({
       <IssueSummary ref={issuesRef} issues={issues} definition={definition} answers={record.answers} locale={locale} onOpen={onJumpToScreen} />
 
       {terms && (
-        <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 16, padding: '22px 24px', maxWidth: 780, marginBottom: 16 }}>
+        <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '22px 24px', maxWidth: 780, marginBottom: 16 }}>
           <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 1.4, textTransform: 'uppercase', color: MUTED, marginBottom: 10 }}>{stripDashes(terms.title)}</div>
           <div className="onb-markdown" data-testid="onb-terms" style={{ fontSize: 14.5, lineHeight: 1.6, color: BODY }}>
             <ReactMarkdown>{intro}</ReactMarkdown>
@@ -131,7 +131,7 @@ export function ConfirmScreen({
               <div style={{ fontSize: 13, color: MUTED, margin: '14px 0 8px' }}>{t('termsLead')}</div>
               <div style={{ display: 'grid', gap: 8 }}>
                 {parts.map((part, i) => (
-                  <details key={i} data-testid={`onb-terms-part-${i}`} style={{ border: `1px solid ${BORDER}`, borderRadius: 12, padding: '11px 14px', background: '#FBFAFE' }}>
+                  <details key={i} data-testid={`onb-terms-part-${i}`} style={{ border: `1px solid ${BORDER}`, borderRadius: 6, padding: '11px 14px', background: '#FBFAFE' }}>
                     <summary style={{ cursor: 'pointer', fontSize: 14.5, fontWeight: 700, color: INK }}>{part.title}</summary>
                     <div className="onb-markdown" style={{ fontSize: 14, lineHeight: 1.6, color: BODY, marginTop: 8 }}>
                       <ReactMarkdown>{part.body}</ReactMarkdown>
@@ -144,7 +144,7 @@ export function ConfirmScreen({
         </div>
       )}
 
-      <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 16, padding: '22px 24px', maxWidth: 780 }}>
+      <div style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: '22px 24px', maxWidth: 780 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
           {checks.map((label, i) => {
             const missing = tried && !ticked.has(i);
@@ -157,7 +157,7 @@ export function ConfirmScreen({
                   gap: 11,
                   alignItems: 'flex-start',
                   cursor: 'pointer',
-                  borderRadius: 10,
+                  borderRadius: 6,
                   padding: '6px 8px',
                   margin: '0 -8px',
                   background: missing ? '#FFF6F5' : 'transparent',
@@ -204,7 +204,7 @@ export function ConfirmScreen({
             type="button"
             onClick={onBack}
             className="hov-blue-text"
-            style={{ fontFamily: 'inherit', cursor: 'pointer', background: 'none', border: `1.5px solid ${BORDER}`, borderRadius: 12, color: MUTED, fontSize: 14, fontWeight: 700, padding: '13px 22px' }}
+            style={{ fontFamily: 'inherit', cursor: 'pointer', background: 'none', border: `1.5px solid ${BORDER}`, borderRadius: 6, color: MUTED, fontSize: 14, fontWeight: 700, padding: '13px 22px' }}
           >
             {ts('back')}
           </button>
@@ -217,8 +217,8 @@ export function ConfirmScreen({
               className={ready ? 'hov-lift1' : undefined}
               style={
                 ready
-                  ? { ...gradButton, borderRadius: 12, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, opacity: busy ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
-                  : { fontFamily: 'inherit', cursor: 'not-allowed', background: '#EFEDF6', border: `1.5px solid ${BORDER}`, color: MUTED, borderRadius: 12, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
+                  ? { ...gradButton, borderRadius: 6, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, opacity: busy ? 0.85 : 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
+                  : { fontFamily: 'inherit', cursor: 'not-allowed', background: '#EFEDF6', border: `1.5px solid ${BORDER}`, color: MUTED, borderRadius: 6, padding: '15px 34px', fontSize: 15.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }
               }
             >
               {busy && <Spinner onDark />}

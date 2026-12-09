@@ -131,7 +131,7 @@ export function PageSelect({
                 color: INK,
                 background: '#F4EFFE',
                 border: `1px solid #E2D6FA`,
-                borderRadius: 8,
+                borderRadius: 6,
                 padding: '5px 6px 5px 10px',
                 maxWidth: '100%',
               }}
@@ -192,7 +192,7 @@ export function PageSelect({
             padding: 6,
             background: '#ffffff',
             border: `1.5px solid ${BORDER}`,
-            borderRadius: 10,
+            borderRadius: 6,
             boxShadow: '0 12px 28px -12px rgba(16,24,40,.3)',
           }}
         >
@@ -218,7 +218,7 @@ export function PageSelect({
                     cursor: 'pointer',
                     fontSize: 14,
                     padding: '8px 10px',
-                    borderRadius: 8,
+                    borderRadius: 6,
                     background: i === active ? '#F4EFFE' : 'transparent',
                     color: row.custom ? BLUE : INK,
                     fontWeight: row.custom ? 700 : 500,

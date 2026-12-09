@@ -51,7 +51,7 @@ export function RankingInput({
                   color: over || (invalid && under) ? '#D6493E' : n ? '#6D28D9' : MUTED,
                   background: '#ffffff',
                   border: `1px solid ${BORDER}`,
-                  borderRadius: 999,
+                  borderRadius: 6,
                   padding: '4px 10px',
                 }}
               >
@@ -74,7 +74,7 @@ export function RankingInput({
                 alignItems: 'center',
                 background: '#ffffff',
                 border: `1px solid ${BORDER}`,
-                borderRadius: 12,
+                borderRadius: 6,
                 padding: '10px 12px 10px 14px',
               }}
             >

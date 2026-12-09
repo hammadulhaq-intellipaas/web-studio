@@ -65,56 +65,88 @@ function Arrow({ size = 12 }: { size?: number }) {
 
 /* ------------------------------------------------------------------ navigation */
 
+/**
+ * Scrolls to a section without putting "#preise" into the address bar, so the link a visitor
+ * copies stays clean. The href stays on the link for screen readers and "open in new tab".
+ */
+function jumpTo(event: React.MouseEvent, id: string) {
+  event.preventDefault();
+  if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+  else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/**
+ * A slim floating pill, after serval.com: logo left, small links in the middle, the language
+ * switch and one small button on the right. Translucent with a blur, a faint hairline edge.
+ */
 function Nav({ onStart, hasWork }: { onStart: () => void; hasWork: boolean }) {
   const t = useTranslations('landing.nav');
   const tc = useTranslations('common');
   const links = [
-    ...(hasWork ? [['#projekte', t('work')]] : []),
-    ['#preise', t('prices')],
-    ['#ablauf', t('process')],
-    ['#intellipaas', t('company')],
+    ...(hasWork ? [['projekte', t('work')]] : []),
+    ['preise', t('prices')],
+    ['ablauf', t('process')],
+    ['intellipaas', t('company')],
   ];
 
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: '14px 16px 0' }}>
+    <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: '16px 16px 0' }}>
       <div
         className="ld-nav"
         style={{
-          maxWidth: 1180,
+          maxWidth: 1100,
           margin: '0 auto',
           display: 'flex',
           alignItems: 'center',
-          gap: 20,
-          padding: '8px 8px 8px 18px',
-          border: `1px solid ${D.edge}`,
+          gap: 16,
+          padding: '6px 6px 6px 16px',
           borderRadius: 999,
-          background: 'rgba(11, 9, 19, 0.82)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          background: 'rgba(20, 16, 32, 0.72)',
+          backdropFilter: 'blur(30px) saturate(0.85)',
+          WebkitBackdropFilter: 'blur(30px) saturate(0.85)',
+          boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 20px rgba(0, 0, 0, 0.25)',
         }}
       >
-        <a href="#top" title={tc('logoAlt')} style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: D.head }}>
-          <Image
-            src="/intellipaas-logo.png"
-            alt=""
-            width={34}
-            height={34}
-            style={{ width: 34, height: 34, objectFit: 'cover', objectPosition: 'center 38%', borderRadius: 8 }}
-          />
-          <span style={{ fontWeight: 650, fontSize: 15.5, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
-            IntelliPaaS <span style={{ color: D.muted, fontWeight: 500 }}>Web Studio</span>
-          </span>
-        </a>
-        <nav className="ld-nav-links" style={{ display: 'flex', gap: 26, marginLeft: 18 }}>
-          {links.map(([href, label]) => (
-            <a key={href} href={href} className="ld-link" style={{ color: D.body, fontSize: 14.5, fontWeight: 500, textDecoration: 'none' }}>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <a
+            href="#top"
+            onClick={(e) => jumpTo(e, 'top')}
+            title={tc('logoAlt')}
+            className="ld-logo"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: D.head }}
+          >
+            <Image
+              src="/intellipaas-logo.png"
+              alt=""
+              width={28}
+              height={28}
+              style={{ width: 28, height: 28, objectFit: 'cover', objectPosition: 'center 38%', borderRadius: 999 }}
+            />
+            <span style={{ fontWeight: 650, fontSize: 15, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
+              IntelliPaaS <span style={{ color: D.muted, fontWeight: 500 }}>Web Studio</span>
+            </span>
+          </a>
+        </div>
+        <nav className="ld-nav-links" style={{ display: 'flex', gap: 30 }}>
+          {links.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={(e) => jumpTo(e, id)}
+              className="ld-link"
+              style={{ color: D.body, fontSize: 14, fontWeight: 450, textDecoration: 'none', whiteSpace: 'nowrap' }}
+            >
               {label}
             </a>
           ))}
         </nav>
-        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ flex: '1 1 0', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
           <LanguageToggle dark />
-          <button onClick={onStart} className="ld-primary ld-nav-cta" style={{ ...primaryButton, padding: '9px 18px', fontSize: 14 }}>
+          <button
+            onClick={onStart}
+            className="ld-primary ld-nav-cta"
+            style={{ ...primaryButton, borderRadius: 999, padding: '8px 16px', fontSize: 14 }}
+          >
             {t('cta')}
           </button>
         </div>
@@ -131,7 +163,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
   const notice = useFunnel((s) => s.notice);
 
   return (
-    <section id="top" style={{ ...container, textAlign: 'center', padding: 'clamp(72px, 11vw, 128px) 24px clamp(64px, 8vw, 96px)' }}>
+    <section id="top" style={{ ...container, textAlign: 'center', padding: 'clamp(28px, 3.5vw, 44px) 24px clamp(64px, 8vw, 96px)' }}>
       {notice === 'link_dead' && (
         <div
           data-testid="notice-link-dead"
@@ -141,7 +173,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
             border: '1px solid #5A3F1E',
             background: '#3A2A14',
             color: '#F4C77A',
-            borderRadius: 12,
+            borderRadius: 6,
             padding: '10px 16px',
             fontSize: 14,
             fontWeight: 500,
@@ -173,7 +205,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
           {t('cta')}
         </button>
         {projects.length > 0 && (
-          <a href="#projekte" className="ld-secondary" style={secondaryButton}>
+          <a href="#projekte" onClick={(e) => jumpTo(e, 'projekte')} className="ld-secondary" style={secondaryButton}>
             {t('secondary')}
           </a>
         )}
@@ -258,7 +290,7 @@ function Shot({ item, sizes }: { item: ShowcaseItem; sizes: string }) {
         position: 'relative',
         display: 'block',
         aspectRatio: '16 / 10',
-        borderRadius: 14,
+        borderRadius: 8,
         overflow: 'hidden',
         border: `1px solid ${D.edge}`,
         background: D.raised,
@@ -427,7 +459,7 @@ function Process({ quotes }: { quotes: ShowcaseItem[] }) {
         {quotes.length > 0 && (
           <div className="ld-sticky" style={{ display: 'grid', gap: 20 }}>
             {quotes.map((q) => (
-              <figure key={q.id} style={{ margin: 0, padding: 'clamp(24px, 3vw, 36px)', background: D.raised, border: `1px solid ${D.edge}`, borderRadius: 18 }}>
+              <figure key={q.id} style={{ margin: 0, padding: 'clamp(24px, 3vw, 36px)', background: D.raised, border: `1px solid ${D.edge}`, borderRadius: 8 }}>
                 <Quote item={q} size="md" />
                 <Person item={q} />
               </figure>
@@ -455,7 +487,7 @@ function Company({ catalog }: { catalog: Catalog }) {
           padding: 'clamp(28px, 5vw, 56px)',
           background: D.raised,
           border: `1px solid ${D.edge}`,
-          borderRadius: 22,
+          borderRadius: 8,
         }}
       >
         <div>
@@ -533,15 +565,15 @@ function Footer({ catalog, showAdminLink }: { catalog: Catalog; showAdminLink: b
             alt=""
             width={40}
             height={40}
-            style={{ width: 40, height: 40, objectFit: 'cover', objectPosition: 'center 38%', borderRadius: 9 }}
+            style={{ width: 40, height: 40, objectFit: 'cover', objectPosition: 'center 38%', borderRadius: 6 }}
           />
           <p style={{ fontSize: 14.5, lineHeight: 1.6, color: D.body, margin: '14px 0 0', maxWidth: 300 }}>{t('tagline')}</p>
         </div>
         <div>
           <p style={head}>{t('studio')}</p>
-          <a href="#projekte" className="ld-link" style={link}>{tn('work')}</a>
-          <a href="#preise" className="ld-link" style={link}>{tn('prices')}</a>
-          <a href="#ablauf" className="ld-link" style={link}>{tn('process')}</a>
+          <a href="#projekte" onClick={(e) => jumpTo(e, 'projekte')} className="ld-link" style={link}>{tn('work')}</a>
+          <a href="#preise" onClick={(e) => jumpTo(e, 'preise')} className="ld-link" style={link}>{tn('prices')}</a>
+          <a href="#ablauf" onClick={(e) => jumpTo(e, 'ablauf')} className="ld-link" style={link}>{tn('process')}</a>
         </div>
         <div>
           <p style={head}>{t('legal')}</p>

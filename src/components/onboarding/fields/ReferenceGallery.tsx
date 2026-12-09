@@ -133,7 +133,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
           fontSize: compact ? 13 : 14,
           fontWeight: 700,
           padding: compact ? '7px 12px' : '10px 16px',
-          borderRadius: 10,
+          borderRadius: 6,
           border: `1.5px solid ${isChosen ? BLUE : BORDER}`,
           background: isChosen ? BLUE : '#ffffff',
           color: isChosen ? '#ffffff' : blocked ? '#ADA7C0' : INK,
@@ -175,7 +175,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
             fontSize: 14,
             fontWeight: 700,
             padding: '9px 14px',
-            borderRadius: 10,
+            borderRadius: 6,
             border: `1.5px solid ${BORDER}`,
             background: '#ffffff',
             color: INK,
@@ -246,7 +246,7 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
                   </button>
                 ))}
               </div>
-              <div role="group" style={{ display: 'flex', border: `1.5px solid ${BORDER}`, borderRadius: 10, overflow: 'hidden', background: '#ffffff' }}>
+              <div role="group" style={{ display: 'flex', border: `1.5px solid ${BORDER}`, borderRadius: 6, overflow: 'hidden', background: '#ffffff' }}>
                 {(['laptop', 'phone'] as const).map((d) => {
                   const unavailable = d === 'phone' && !page?.phone;
                   // What is on screen: a page without a phone picture shows the laptop one.
@@ -283,8 +283,8 @@ export function ReferenceGallery({ options, locale, initial, selected, room, cou
                   data-testid="gallery-picture"
                   style={
                     showsPhone
-                      ? { width: 'min(390px, 100%)', border: '10px solid #1C1730', borderRadius: 30, overflow: 'hidden', background: '#ffffff' }
-                      : { width: '100%', maxWidth: 1100, border: `1px solid ${BORDER}`, borderRadius: 10, overflow: 'hidden', background: '#ffffff', boxShadow: '0 8px 24px -16px rgba(16,24,40,.35)' }
+                      ? { width: 'min(390px, 100%)', border: '10px solid #1C1730', borderRadius: 8, overflow: 'hidden', background: '#ffffff' }
+                      : { width: '100%', maxWidth: 1100, border: `1px solid ${BORDER}`, borderRadius: 6, overflow: 'hidden', background: '#ffffff', boxShadow: '0 8px 24px -16px rgba(16,24,40,.35)' }
                   }
                 >
                   {/* Long, already compressed pictures: shown as they are rather than resized again. */}
@@ -326,7 +326,7 @@ function tabStyle(active: boolean): React.CSSProperties {
     fontSize: 13,
     fontWeight: 700,
     padding: '8px 13px',
-    borderRadius: 10,
+    borderRadius: 6,
     border: `1.5px solid ${active ? INK : BORDER}`,
     background: active ? INK : '#ffffff',
     color: active ? '#ffffff' : INK,
@@ -378,7 +378,7 @@ function Overview({
                       display: 'flex',
                       flexDirection: 'column',
                       background: '#ffffff',
-                      borderRadius: 14,
+                      borderRadius: 8,
                       overflow: 'hidden',
                       border: `${isChosen ? 2 : 1.5}px solid ${isChosen ? BLUE : BORDER}`,
                     }}

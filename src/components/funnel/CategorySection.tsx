@@ -64,7 +64,7 @@ export function CategorySection({
                 letterSpacing: 0.3,
                 background: '#F4EFFE',
                 color: BLUE,
-                borderRadius: 999,
+                borderRadius: 6,
                 padding: '2px 9px',
               }}
             >

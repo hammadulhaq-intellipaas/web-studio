@@ -78,7 +78,7 @@ export function WelcomeOnboard({ result, supportEmail }: { result: AcceptResult;
       style={{
         background: '#F1FAF5',
         border: '1px solid #BFE6D2',
-        borderRadius: 18,
+        borderRadius: 8,
         padding: '24px 26px',
         marginBottom: 22,
       }}
@@ -101,7 +101,7 @@ export function WelcomeOnboard({ result, supportEmail }: { result: AcceptResult;
             ...gradButton,
             display: 'inline-block',
             textDecoration: 'none',
-            borderRadius: 12,
+            borderRadius: 6,
             padding: '14px 28px',
             fontSize: 15.5,
             fontWeight: 700,
@@ -118,7 +118,7 @@ export function WelcomeOnboard({ result, supportEmail }: { result: AcceptResult;
             cursor: 'pointer',
             background: '#ffffff',
             border: `1.5px solid ${BORDER}`,
-            borderRadius: 12,
+            borderRadius: 6,
             padding: '13px 18px',
             fontSize: 14,
             fontWeight: 700,
@@ -159,7 +159,7 @@ export function SaveQuotePanel({
   return (
     <div
       data-testid="quote-accept"
-      style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 18, padding: 26 }}
+      style={{ background: '#ffffff', border: `1px solid ${BORDER}`, borderRadius: 8, padding: 26 }}
     >
       <div style={{ fontSize: 19, fontWeight: 800, color: INK, marginBottom: 8 }}>{t('title')}</div>
       <p style={{ fontSize: 14.5, color: MUTED, lineHeight: 1.55, margin: '0 0 18px' }}>{t('body')}</p>
@@ -172,7 +172,7 @@ export function SaveQuotePanel({
         style={{
           ...gradButton,
           width: '100%',
-          borderRadius: 12,
+          borderRadius: 6,
           padding: 16,
           fontSize: 15.5,
           fontWeight: 700,

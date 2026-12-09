@@ -75,7 +75,7 @@ function AddonsResetButton() {
         cursor: 'pointer',
         background: '#ffffff',
         border: `1.5px solid ${BORDER}`,
-        borderRadius: 10,
+        borderRadius: 6,
         padding: '7px 13px',
         fontSize: 12.5,
         fontWeight: 700,
@@ -105,7 +105,7 @@ function RecBadge({ label, small }: { label: string; small?: boolean }) {
         letterSpacing: 0.6,
         background: GOLD_BG,
         color: INK,
-        borderRadius: 999,
+        borderRadius: 6,
         padding: small ? '2px 8px' : '3px 9px',
       }}
     >
@@ -192,7 +192,7 @@ function SubAddonPicker({ addon }: { addon: Addon }) {
                 gap: 7,
                 background: on ? '#F8F5FF' : '#ffffff',
                 border: `1.5px solid ${on ? BLUE : BORDER}`,
-                borderRadius: 9,
+                borderRadius: 6,
                 padding: '6px 10px',
                 fontSize: 11.5,
                 fontWeight: 700,
@@ -342,7 +342,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
         border: `1.5px solid ${
           included ? '#D3E8DA' : selected ? BLUE : highlight ? GOLD_BG : BORDER
         }`,
-        borderRadius: 13,
+        borderRadius: 6,
         padding: '13px 14px',
         transition: 'all .15s',
         userSelect: 'none',
@@ -378,7 +378,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
                 background: '#FDF4DC',
                 color: '#8A6D12',
                 border: '1px solid #EAD9A0',
-                borderRadius: 999,
+                borderRadius: 6,
                 padding: '2px 8px',
               }}
             >
@@ -394,7 +394,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
                   background: '#FBF3D9',
                   color: '#8A6D12',
                   border: `1px solid ${GOLD_BG}`,
-                  borderRadius: 999,
+                  borderRadius: 6,
                   padding: '2px 8px',
                 }}
               >
@@ -487,7 +487,7 @@ function AddonCard({ addon, catalog }: { addon: Addon; catalog: Catalog }) {
                 width: Math.min(260, typeof window !== 'undefined' ? window.innerWidth - 16 : 260),
                 background: '#ffffff',
                 border: `1px solid ${BORDER}`,
-                borderRadius: 10,
+                borderRadius: 6,
                 boxShadow: '0 8px 24px rgba(22, 17, 43,.16)',
                 padding: '10px 12px',
                 fontSize: 12,
@@ -510,7 +510,7 @@ const qtyBtnStyle: React.CSSProperties = {
   cursor: 'pointer',
   width: 27,
   height: 27,
-  borderRadius: 8,
+  borderRadius: 6,
   border: '1.5px solid #D3CEE3',
   background: '#ffffff',
   color: INK,
@@ -640,7 +640,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
           <div
             style={{
               background: '#16112B',
-              borderRadius: 20,
+              borderRadius: 8,
               padding: '26px 28px',
               color: '#ffffff',
             }}
@@ -673,7 +673,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                   fontWeight: 700,
                   background: GOLD_BG,
                   color: INK,
-                  borderRadius: 999,
+                  borderRadius: 6,
                   padding: '4px 11px',
                   letterSpacing: 0.4,
                 }}
@@ -732,7 +732,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                       textAlign: 'left',
                       background: isSelected ? (isPlat ? INK : '#F4EFFE') : '#ffffff',
                       border: `2px solid ${isSelected ? BLUE : BORDER}`,
-                      borderRadius: 16,
+                      borderRadius: 8,
                       padding: 16,
                       position: 'relative',
                       transition: 'all .15s',
@@ -815,7 +815,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
                   color: '#8A6D12',
                   background: '#FDF8EA',
                   border: '1px solid #EAD9A0',
-                  borderRadius: 10,
+                  borderRadius: 6,
                   padding: '10px 14px',
                 }}
               >
@@ -1139,7 +1139,7 @@ function CareSection({ catalog }: { catalog: Catalog }) {
             color: '#8A6D12',
             background: '#FDF8EA',
             border: '1px solid #EAD9A0',
-            borderRadius: 10,
+            borderRadius: 6,
             padding: '9px 13px',
             marginBottom: 22,
           }}
@@ -1163,7 +1163,7 @@ function CareSection({ catalog }: { catalog: Catalog }) {
           gap: 12,
           background: bakSel ? '#F8F5FF' : '#ffffff',
           border: `1.5px solid ${bakSel ? BLUE : BORDER}`,
-          borderRadius: 13,
+          borderRadius: 6,
           padding: '13px 14px',
           userSelect: 'none',
           maxWidth: 440,
@@ -1217,7 +1217,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
           <div
             style={{
               background: '#16112B',
-              borderRadius: 20,
+              borderRadius: 8,
               padding: '26px 28px',
               color: '#ffffff',
               position: 'relative',
@@ -1245,7 +1245,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
                     textTransform: 'uppercase',
                     background: 'rgba(255,255,255,.14)',
                     border: '1px solid rgba(255,255,255,.25)',
-                    borderRadius: 999,
+                    borderRadius: 6,
                     padding: '4px 12px',
                   }}
                 >
@@ -1312,7 +1312,7 @@ function AiBundleCta({ catalog }: { catalog: Catalog }) {
                   background: store.aiBundle ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.12)',
                   border: '1px solid rgba(255,255,255,.4)',
                   color: store.aiBundle ? INK : '#ffffff',
-                  borderRadius: 11,
+                  borderRadius: 6,
                   padding: '12px 24px',
                   fontSize: 14,
                   fontWeight: 800,
@@ -1347,7 +1347,7 @@ const planCardStyle: React.CSSProperties = {
   cursor: 'pointer',
   textAlign: 'left',
   border: `2px solid ${BORDER}`,
-  borderRadius: 15,
+  borderRadius: 8,
   padding: 16,
   position: 'relative',
   transition: 'all .15s',

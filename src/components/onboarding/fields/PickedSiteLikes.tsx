@@ -65,7 +65,7 @@ export function PickedSiteLikes({
           <div
             key={row._id}
             data-testid={`row-${field.id}-${value}`}
-            style={{ display: 'flex', gap: 14, alignItems: 'flex-start', background: '#FAF9FD', border: `1px solid ${BORDER}`, borderRadius: 12, padding: 12, flexWrap: 'wrap' }}
+            style={{ display: 'flex', gap: 14, alignItems: 'flex-start', background: '#FAF9FD', border: `1px solid ${BORDER}`, borderRadius: 6, padding: 12, flexWrap: 'wrap' }}
           >
             {option?.image && (
               <Image
@@ -74,7 +74,7 @@ export function PickedSiteLikes({
                 width={240}
                 height={150}
                 sizes="120px"
-                style={{ flex: 'none', width: 120, height: 75, objectFit: 'cover', objectPosition: 'top', borderRadius: 8, border: `1px solid ${BORDER}` }}
+                style={{ flex: 'none', width: 120, height: 75, objectFit: 'cover', objectPosition: 'top', borderRadius: 6, border: `1px solid ${BORDER}` }}
               />
             )}
             <div style={{ flex: '1 1 260px', minWidth: 0, display: 'grid', gap: 10 }}>

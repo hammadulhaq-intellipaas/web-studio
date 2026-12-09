@@ -37,7 +37,7 @@ export function Notice({ field, texts, locale }: { field: OnbField; texts: OnbTe
       style={{
         background: warn ? '#FFF7E6' : '#F7F6FC',
         border: `1px solid ${warn ? '#F1D18A' : '#E4E0F0'}`,
-        borderRadius: 12,
+        borderRadius: 6,
         padding: '12px 16px',
         fontSize: 13.5,
         lineHeight: 1.55,
