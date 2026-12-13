@@ -13,6 +13,8 @@ export const SHOWCASE_MIGRATIONS = ['20261101000026_showcase.sql', '202611010000
  * the database refuses to publish such an entry and the editor says to run this file.
  */
 export const SHOWCASE_SITE_OPTIONAL_MIGRATION = '20261210000038_showcase_site_optional.sql';
+/** Adds quote_en and owner_title_en. Until it runs, the English page shows the German review. */
+export const SHOWCASE_ENGLISH_MIGRATION = '20261213000039_showcase_english.sql';
 /** Public bucket: the cards load the images straight from storage. */
 export const SHOWCASE_BUCKET = 'showcase';
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -35,9 +37,16 @@ export interface ShowcaseItem {
   business_name: string;
   owner_name: string;
   owner_title: string;
-  /** The owner's review, shown as written on the German and the English page. */
+  /** The owner's review in their own words (German), exactly as they sent it. */
   quote: string;
-  /** Optional: without a photo the card shows the owner's initials. */
+  /**
+   * Optional English translation of `quote`. The English page shows it, with a toggle to the
+   * original; without it the English page shows the original. Empty before migration 039.
+   */
+  quote_en: string;
+  /** Optional: the title in English for the English page ("Osteopath and founder"). */
+  owner_title_en: string;
+  /** Optional: without a photo the homepage shows no picture (never initials). */
   photo_path: string | null;
   screenshot_path: string | null;
   screenshot_at: string | null;
@@ -53,7 +62,18 @@ export interface ShowcaseItem {
 /** The fields the editor sends; the order, who agreed and the timestamps are set by the server. */
 export type ShowcaseInput = Pick<
   ShowcaseItem,
-  'site_url' | 'business_name' | 'owner_name' | 'owner_title' | 'quote' | 'photo_path' | 'screenshot_path' | 'screenshot_at' | 'consent_at' | 'published'
+  | 'site_url'
+  | 'business_name'
+  | 'owner_name'
+  | 'owner_title'
+  | 'owner_title_en'
+  | 'quote'
+  | 'quote_en'
+  | 'photo_path'
+  | 'screenshot_path'
+  | 'screenshot_at'
+  | 'consent_at'
+  | 'published'
 >;
 
 export const EMPTY_SHOWCASE_INPUT: ShowcaseInput = {
@@ -61,7 +81,9 @@ export const EMPTY_SHOWCASE_INPUT: ShowcaseInput = {
   business_name: '',
   owner_name: '',
   owner_title: '',
+  owner_title_en: '',
   quote: '',
+  quote_en: '',
   photo_path: null,
   screenshot_path: null,
   screenshot_at: null,
@@ -158,7 +180,9 @@ export function parseShowcaseInput(raw: Record<string, unknown>): { ok: true; va
     business_name: clip(raw.business_name, LINE_MAX),
     owner_name: clip(raw.owner_name, LINE_MAX),
     owner_title: clip(raw.owner_title, LINE_MAX),
+    owner_title_en: clip(raw.owner_title_en, LINE_MAX),
     quote: clip(raw.quote, QUOTE_MAX),
+    quote_en: clip(raw.quote_en, QUOTE_MAX),
     photo_path: imagePath(raw.photo_path),
     screenshot_path: screenshot,
     screenshot_at: screenshot && takenAt && !Number.isNaN(Date.parse(takenAt)) ? new Date(takenAt).toISOString() : null,

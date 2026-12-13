@@ -814,7 +814,7 @@
   "landing": {
     "nav": {
       "work": "Projekte",
-      "prices": "Preise",
+      "prices": "Pakete",
       "process": "Ablauf",
       "company": "IntelliPaaS",
       "cta": "Angebot konfigurieren",
@@ -833,39 +833,40 @@
       "title": "Unsere Kunden, in ihren eigenen Worten.",
       "visit": "{domain} ansehen",
       "shotAlt": "Startseite von {name}",
-      "originalNote": ""
+      "originalNote": "",
+      "showOriginal": "Original anzeigen",
+      "showTranslation": "Übersetzung anzeigen"
     },
     "prices": {
-      "eyebrow": "Festpreise",
+      "eyebrow": "Pakete",
       "title": "Vier Pakete. Welches passt, zeigt Ihnen der Konfigurator.",
-      "from": "Festpreis",
-      "care": "Betreuung mit Hosting, Updates und Backups ab {price} im Monat.",
-      "vat": "Endpreise, keine USt. (Reverse-Charge, Rechnung der IntelliPaaS Inc., USA). Extras wählen Sie im Konfigurator dazu.",
-      "cta": "Paket und Preis berechnen"
+      "note": "Den Preis für Ihr Projekt sehen Sie im Konfigurator, mit genau den Extras, die Sie brauchen.",
+      "cta": "Passendes Paket finden"
     },
     "process": {
       "eyebrow": "Ablauf",
       "title": "So kommt Ihre Website zustande.",
+      "intro": "Vom ersten Gespräch bis zum Livegang haben Sie einen festen Projektmanager. Eine Person, die Ihr Projekt kennt und für Sie da ist.",
       "steps": [
         {
           "title": "Konfigurieren",
           "body": "Sie beantworten ein paar Fragen und sehen Paket und Preis sofort. Das dauert wenige Minuten."
         },
         {
-          "title": "Persönliches Gespräch",
-          "body": "Wir melden uns bei Ihnen, meist noch am selben Tag, und klären offene Punkte."
+          "title": "Ihr Projektmanager meldet sich",
+          "body": "Sie bekommen einen festen Ansprechpartner für Ihr ganzes Projekt. Meist noch am selben Tag klären Sie gemeinsam die offenen Punkte."
         },
         {
           "title": "Anzahlung und Briefing",
-          "body": "Nach der Anzahlung von 50 % füllen Sie unser Briefing aus: Inhalte, Bilder, Wünsche, Beispiele, die Ihnen gefallen."
+          "body": "Nach der Anzahlung von 50 % füllen Sie unser Briefing aus: Inhalte, Bilder, Wünsche, Beispiele, die Ihnen gefallen. Bei Fragen hilft Ihnen Ihr Projektmanager."
         },
         {
           "title": "Entwürfe",
-          "body": "Sie bekommen Designentwürfe für Ihre Seite, wählen eine Richtung und sagen uns, was noch fehlt."
+          "body": "Sie bekommen Designentwürfe für Ihre Seite, wählen eine Richtung und besprechen mit Ihrem Projektmanager, was noch fehlt."
         },
         {
           "title": "Livegang",
-          "body": "Wir setzen Ihr Feedback um und stellen die Seite live. Auf Wunsch betreuen wir sie danach weiter."
+          "body": "Wir setzen Ihr Feedback um und stellen die Seite live. Auf Wunsch betreuen wir sie danach weiter, mit demselben Ansprechpartner."
         }
       ]
     },

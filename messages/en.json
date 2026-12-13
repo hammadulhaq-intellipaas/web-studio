@@ -814,7 +814,7 @@
   "landing": {
     "nav": {
       "work": "Work",
-      "prices": "Prices",
+      "prices": "Packages",
       "process": "Process",
       "company": "IntelliPaaS",
       "cta": "Configure a quote",
@@ -833,39 +833,40 @@
       "title": "Our clients, in their own words.",
       "visit": "Visit {domain}",
       "shotAlt": "Homepage of {name}",
-      "originalNote": "Our clients are based in Germany, so their reviews are shown in the original German."
+      "originalNote": "Our clients are based in Germany, so their reviews are shown in the original German.",
+      "showOriginal": "Show the original German",
+      "showTranslation": "Show the English translation"
     },
     "prices": {
-      "eyebrow": "Fixed prices",
+      "eyebrow": "Packages",
       "title": "Four packages. The configurator shows which one fits.",
-      "from": "Fixed price",
-      "care": "Care plans with hosting, updates and backups from {price} a month.",
-      "vat": "Final prices, no VAT (reverse charge, invoice from IntelliPaaS Inc., USA). You add extras in the configurator.",
-      "cta": "Work out my package and price"
+      "note": "You see the price for your project in the configurator, with exactly the extras you need.",
+      "cta": "Find the right package"
     },
     "process": {
       "eyebrow": "Process",
       "title": "How your website comes together.",
+      "intro": "From the first call to launch you have one dedicated project manager. One person who knows your project and is there for you.",
       "steps": [
         {
           "title": "Configure",
           "body": "You answer a few questions and see the package and price right away. It takes a few minutes."
         },
         {
-          "title": "A personal call",
-          "body": "We get in touch, usually the same day, and settle any open points."
+          "title": "Your project manager gets in touch",
+          "body": "You get one dedicated contact for your whole project. Usually the same day, you go through any open points together."
         },
         {
           "title": "Deposit and brief",
-          "body": "After the 50% deposit you fill in our brief: content, images, wishes, examples you like."
+          "body": "After the 50% deposit you fill in our brief: content, images, wishes, examples you like. If anything is unclear, your project manager helps."
         },
         {
           "title": "Drafts",
-          "body": "You get design drafts for your site, pick a direction and tell us what is missing."
+          "body": "You get design drafts for your site, pick a direction and go through what is missing with your project manager."
         },
         {
           "title": "Launch",
-          "body": "We work in your feedback and take the site live. If you like, we look after it from then on."
+          "body": "We work in your feedback and take the site live. If you like, we look after it from then on, with the same contact."
         }
       ]
     },

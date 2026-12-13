@@ -325,6 +325,16 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
                   data-testid="showcase-owner_title"
                 />
               </Field>
+              <Field label="Title in English (optional)" hint="For the English page.">
+                <input
+                  value={values.owner_title_en}
+                  maxLength={LINE_MAX}
+                  onChange={(e) => set('owner_title_en', e.target.value)}
+                  placeholder="Physiotherapist"
+                  className={input}
+                  data-testid="showcase-owner_title_en"
+                />
+              </Field>
             </div>
             <PhotoField path={values.photo_path} onChange={setPhoto} />
           </div>
@@ -341,9 +351,27 @@ function ShowcaseForm({ item, onClose, onCreated }: { item: ShowcaseItem | null;
             data-testid="showcase-quote"
           />
           <p className="mt-1 flex gap-3 text-xs text-slate-500">
-            <span>The owner&apos;s own words, exactly as they sent them, without quotation marks. Shown whole (never shortened) and as written on the German and the English page.</span>
+            <span>The owner&apos;s own words, exactly as they sent them, without quotation marks. Shown whole (never shortened) on the German page.</span>
             <span className="ml-auto flex-none text-slate-400">
               {values.quote.length}/{QUOTE_MAX}
+            </span>
+          </p>
+          <span className={`${labelCls} mt-4`}>English translation (optional)</span>
+          <textarea
+            rows={5}
+            value={values.quote_en}
+            maxLength={QUOTE_MAX}
+            onChange={(e) => set('quote_en', e.target.value)}
+            className={input}
+            data-testid="showcase-quote_en"
+          />
+          <p className="mt-1 flex gap-3 text-xs text-slate-500">
+            <span>
+              The English page shows this, with a &quot;Show original&quot; switch to the German words above. Without it, the English page shows
+              the original.
+            </span>
+            <span className="ml-auto flex-none text-slate-400">
+              {values.quote_en.length}/{QUOTE_MAX}
             </span>
           </p>
         </section>

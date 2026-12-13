@@ -1,12 +1,48 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
-import { IMAGE_TYPES, MAX_IMAGE_BYTES, SHOWCASE_BUCKET, SHOWCASE_SITE_OPTIONAL_MIGRATION, UPLOAD_PATH, type ShowcaseInput, type ShowcaseItem } from './shared';
+import {
+  IMAGE_TYPES,
+  MAX_IMAGE_BYTES,
+  SHOWCASE_BUCKET,
+  SHOWCASE_ENGLISH_MIGRATION,
+  SHOWCASE_SITE_OPTIONAL_MIGRATION,
+  UPLOAD_PATH,
+  type ShowcaseInput,
+  type ShowcaseItem,
+} from './shared';
 
 const db = () => createSupabaseAdminClient();
 
-const COLUMNS =
+const BASE_COLUMNS =
   'id, site_url, business_name, owner_name, owner_title, quote, photo_path, screenshot_path, screenshot_at, consent_at, consent_by, published, sort, updated_at, updated_by';
+const COLUMNS = `${BASE_COLUMNS}, quote_en, owner_title_en`;
+
+/** "Column does not exist": the English migration (039) has not run yet. */
+const missingColumn = (code?: string) => code === '42703' || code === 'PGRST204';
+
+/**
+ * Reads entries with the English fields, or without them before migration 039 has run (they
+ * then come back empty, and the English page shows the German review as before).
+ */
+async function readItems(publishedOnly: boolean) {
+  const run = (columns: string) => {
+    let query = db().from('showcase_items').select(columns);
+    if (publishedOnly) query = query.eq('published', true);
+    return query.order('sort').order('created_at');
+  };
+  const first = await run(COLUMNS);
+  if (!missingColumn(first.error?.code)) return first as { data: ShowcaseItem[] | null; error: typeof first.error };
+  const old = await run(BASE_COLUMNS);
+  const data = ((old.data ?? []) as unknown as ShowcaseItem[]).map((i) => ({ ...i, quote_en: '', owner_title_en: '' }));
+  return { data: old.error ? null : data, error: old.error };
+}
+
+/** Whether migration 039 has run (the English review and title can be stored). */
+export async function showcaseEnglishReady(): Promise<boolean> {
+  const { error } = await db().from('showcase_items').select('quote_en, owner_title_en').limit(1);
+  return !missingColumn(error?.code);
+}
 
 /**
  * Which showcase migrations have run: none (no table), only the first (the old fields), or both.
@@ -21,9 +57,9 @@ export async function showcaseSchemaState(): Promise<'missing' | 'outdated' | 'r
 
 /** Every entry, drafts included, in the order the homepage will show them. */
 export async function loadShowcase(): Promise<ShowcaseItem[]> {
-  const { data, error } = await db().from('showcase_items').select(COLUMNS).order('sort').order('created_at');
+  const { data, error } = await readItems(false);
   if (error) throw new Error(`Loading the showcase failed: ${error.message}`);
-  return (data ?? []) as ShowcaseItem[];
+  return data ?? [];
 }
 
 /**
@@ -38,14 +74,14 @@ export async function loadPublishedShowcase(): Promise<ShowcaseItem[]> {
     try {
       const { readFile } = await import('node:fs/promises');
       const raw = await readFile(`${process.cwd()}/.tmp/showcase-fixture.json`, 'utf8');
-      return (JSON.parse(raw) as ShowcaseItem[]).filter((i) => i.published);
+      return (JSON.parse(raw) as ShowcaseItem[]).filter((i) => i.published).map((i) => ({ ...i, quote_en: i.quote_en ?? '', owner_title_en: i.owner_title_en ?? '' }));
     } catch {
       return [];
     }
   }
-  const { data, error } = await db().from('showcase_items').select(COLUMNS).eq('published', true).order('sort').order('created_at');
+  const { data, error } = await readItems(true);
   if (error) return [];
-  return (data ?? []) as ShowcaseItem[];
+  return data ?? [];
 }
 
 async function removeImages(paths: (string | null | undefined)[]): Promise<void> {
@@ -57,8 +93,20 @@ async function removeImages(paths: (string | null | undefined)[]): Promise<void>
  * Creates an entry (id null, added at the end of the list) or updates one. Ticking the
  * owner's agreement records who ticked it; an image that was replaced is deleted from storage.
  */
-export async function saveShowcaseItem(id: string | null, value: ShowcaseInput, by: string | null): Promise<string> {
+export async function saveShowcaseItem(id: string | null, input: ShowcaseInput, by: string | null): Promise<string> {
   const stamp = { updated_at: new Date().toISOString(), updated_by: by };
+  // Before migration 039 the English fields have nowhere to go: saving without them is fine,
+  // but a typed-in translation would be lost silently, so that asks for the migration instead.
+  let value: Partial<ShowcaseInput> = input;
+  if (!(await showcaseEnglishReady())) {
+    if (input.quote_en || input.owner_title_en) {
+      throw new Error(`The English version can be saved once supabase/migrations/${SHOWCASE_ENGLISH_MIGRATION} has been run in the Supabase SQL editor.`);
+    }
+    const { quote_en: _q, owner_title_en: _t, ...rest } = input;
+    void _q;
+    void _t;
+    value = rest;
+  }
   if (!id) {
     const { data: last } = await db().from('showcase_items').select('sort').order('sort', { ascending: false }).limit(1).maybeSingle();
     const sort = ((last as { sort: number } | null)?.sort ?? -1) + 1;

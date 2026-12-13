@@ -96,4 +96,15 @@ describe('showcase: publishing', () => {
     const parsed = parseShowcaseInput({ ...complete, quote: `  ${'a'.repeat(700)}  ` });
     expect(parsed.ok && parsed.value.quote.length).toBe(600);
   });
+
+  it('keeps the optional English review and title, trimmed and capped like the original', () => {
+    const parsed = parseShowcaseInput({ ...complete, quote_en: `  ${'b'.repeat(700)}  `, owner_title_en: '  Osteopath and founder ' });
+    expect(parsed.ok && parsed.value.quote_en.length).toBe(600);
+    expect(parsed.ok && parsed.value.owner_title_en).toBe('Osteopath and founder');
+  });
+
+  it('publishes without an English version: the English page then shows the original', () => {
+    const parsed = parseShowcaseInput({ ...complete, quote_en: '', owner_title_en: '', published: true });
+    expect(parsed.ok).toBe(true);
+  });
 });

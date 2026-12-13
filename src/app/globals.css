@@ -543,6 +543,9 @@ body:has([data-landing]) {
 .ld-domain:hover {
   color: #ECEBF7 !important;
 }
+.ld-toggle:hover {
+  color: #ECEBF7 !important;
+}
 .ld-domain:hover {
   text-decoration: underline !important;
   text-underline-offset: 3px;
@@ -579,12 +582,6 @@ body:has([data-landing]) {
   }
   .ld-work-rest {
     grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .ld-price-row {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .ld-price-row > div:last-child {
-    text-align: left !important;
   }
 }
 
