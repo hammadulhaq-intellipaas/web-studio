@@ -813,7 +813,6 @@
   },
   "landing": {
     "nav": {
-      "work": "Projekte",
       "prices": "Pakete",
       "process": "Ablauf",
       "company": "IntelliPaaS",
@@ -825,15 +824,19 @@
       "titleB": "Den Festpreis sehen Sie sofort.",
       "sub": "Beantworten Sie ein paar Fragen zu Ihrem Vorhaben. Sie sehen sofort, welches Paket passt und was es kostet. Unverbindlich und ohne Anmeldung.",
       "cta": "Angebot konfigurieren",
-      "secondary": "Projekte ansehen",
-      "recent": "Zuletzt live gegangen:"
+      "secondary": "Ablauf ansehen"
+    },
+    "reel": {
+      "label": "Unsere Kunden und ihre Websites",
+      "roledescription": "Karussell",
+      "prev": "Vorheriger Kunde",
+      "next": "Nächster Kunde",
+      "position": "Kunde {n} von {total}",
+      "video": "Aufnahme der Website von {name}",
+      "still": "Startseite von {name}"
     },
     "work": {
-      "eyebrow": "Projekte",
-      "title": "Unsere Kunden, in ihren eigenen Worten.",
       "visit": "{domain} ansehen",
-      "shotAlt": "Startseite von {name}",
-      "originalNote": "",
       "showOriginal": "Original anzeigen",
       "showTranslation": "Übersetzung anzeigen"
     },
@@ -849,26 +852,31 @@
       "intro": "Vom ersten Gespräch bis zum Livegang haben Sie einen festen Projektmanager. Eine Person, die Ihr Projekt kennt und für Sie da ist.",
       "steps": [
         {
-          "title": "Konfigurieren",
-          "body": "Sie beantworten ein paar Fragen und sehen Paket und Preis sofort. Das dauert wenige Minuten."
+          "title": "Branche wählen",
+          "body": "Sie wählen Ihre Branche und beantworten ein paar kurze Fragen zu Ihrem Vorhaben."
         },
         {
-          "title": "Ihr Projektmanager meldet sich",
-          "body": "Sie bekommen einen festen Ansprechpartner für Ihr ganzes Projekt. Meist noch am selben Tag klären Sie gemeinsam die offenen Punkte."
+          "title": "Anfrage senden",
+          "body": "Name, Firma, E-Mail: mehr brauchen wir am Anfang nicht. Danach meldet sich Ihr Projektmanager bei Ihnen."
         },
         {
-          "title": "Anzahlung und Briefing",
-          "body": "Nach der Anzahlung von 50 % füllen Sie unser Briefing aus: Inhalte, Bilder, Wünsche, Beispiele, die Ihnen gefallen. Bei Fragen hilft Ihnen Ihr Projektmanager."
+          "title": "Link per E-Mail",
+          "body": "Sie bekommen Ihren persönlichen Link zum Briefing per E-Mail."
         },
         {
-          "title": "Entwürfe",
-          "body": "Sie bekommen Designentwürfe für Ihre Seite, wählen eine Richtung und besprechen mit Ihrem Projektmanager, was noch fehlt."
+          "title": "Briefing ausfüllen",
+          "body": "Inhalte, Bilder, Wünsche. Jede Angabe wird sofort gespeichert, Sie können jederzeit unterbrechen."
+        },
+        {
+          "title": "Entwurf abstimmen",
+          "body": "Sie sehen den Entwurf Ihrer Website, markieren direkt darin, was sich ändern soll, und geben ihn frei."
         },
         {
           "title": "Livegang",
-          "body": "Wir setzen Ihr Feedback um und stellen die Seite live. Auf Wunsch betreuen wir sie danach weiter, mit demselben Ansprechpartner."
+          "body": "Wir setzen alles um und stellen die Seite live. Ihr Projektmanager bleibt Ihr Ansprechpartner."
         }
-      ]
+      ],
+      "filmLabel": "Aufnahme: eine Anfrage vom ersten Klick bis zur fertigen Website"
     },
     "company": {
       "eyebrow": "Hinter Web Studio",

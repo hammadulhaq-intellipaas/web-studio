@@ -1,16 +1,18 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { normalizeSiteUrl, publicImageUrl, siteDomain, type ShowcaseItem } from '@/lib/showcase/shared';
+import { normalizeSiteUrl, type ShowcaseItem } from '@/lib/showcase/shared';
 import type { Catalog, Locale } from '@/lib/types';
 import { lt, pickLocale } from '@/lib/types';
 import { useFunnel } from '@/stores/funnel';
-import { MONO_STACK, SANS_STACK } from '@/components/funnel/tokens';
+import { SANS_STACK } from '@/components/funnel/tokens';
 import { LanguageToggle } from '@/components/funnel/Header';
+import { HeroReel } from './HeroReel';
+import { ProcessFilm } from './ProcessFilm';
+import { Arrow, Words } from './Testimonial';
 import { container, D, eyebrow, h2, primaryButton, secondaryButton } from './theme';
 
 /**
@@ -41,31 +43,22 @@ export function Landing({ catalog, showcase, showAdminLink }: { catalog: Catalog
     window.scrollTo({ top: 0 });
   };
 
-  const projects = showcase.filter((i) => normalizeSiteUrl(i.site_url) && i.screenshot_path);
+  const projects = showcase.filter((i) => normalizeSiteUrl(i.site_url));
   const quotesOnly = showcase.filter((i) => !normalizeSiteUrl(i.site_url));
 
   return (
     <div data-landing style={{ background: D.bg, color: D.text, minHeight: '100vh', fontFamily: SANS_STACK, WebkitFontSmoothing: 'antialiased' }}>
-      <Nav onStart={() => start()} hasWork={projects.length > 0} />
+      <Nav onStart={() => start()} />
       <main>
         <Hero onStart={() => start()} projects={projects} />
-        {projects.length > 0 && <Work projects={projects} />}
         <Start catalog={catalog} onPick={start} />
         <Packages catalog={catalog} onStart={() => start()} />
-        <Process quotes={quotesOnly} />
+        <ProcessFilm />
+        {quotesOnly.length > 0 && <Quotes quotes={quotesOnly} />}
         <Company catalog={catalog} />
       </main>
       <LegalLine showAdminLink={showAdminLink} />
     </div>
-  );
-}
-
-/** A small up-right arrow, drawn: the ↗ character turns into a coloured emoji on Windows. */
-function Arrow({ size = 12 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" aria-hidden="true" style={{ display: 'inline-block', verticalAlign: '-1px', marginLeft: 3 }}>
-      <path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
 
@@ -85,11 +78,10 @@ function jumpTo(event: React.MouseEvent, id: string) {
  * A slim floating pill, after serval.com: logo left, small links in the middle, the language
  * switch and one small button on the right. Translucent with a blur, a faint hairline edge.
  */
-function Nav({ onStart, hasWork }: { onStart: () => void; hasWork: boolean }) {
+function Nav({ onStart }: { onStart: () => void }) {
   const t = useTranslations('landing.nav');
   const tc = useTranslations('common');
   const links = [
-    ...(hasWork ? [['projekte', t('work')]] : []),
     ['pakete', t('prices')],
     ['ablauf', t('process')],
     ['intellipaas', t('company')],
@@ -163,13 +155,18 @@ function Nav({ onStart, hasWork }: { onStart: () => void; hasWork: boolean }) {
 
 /* ------------------------------------------------------------------ hero */
 
+/**
+ * Text on the left, our clients on the right (15 Dec 2026): a visitor should read what
+ * clients say before anything else. Without published projects the text stands alone.
+ */
 function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseItem[] }) {
   const t = useTranslations('landing.hero');
   const tq = useTranslations('quote');
   const notice = useFunnel((s) => s.notice);
+  const reel = projects.length > 0;
 
   return (
-    <section id="top" style={{ ...container, textAlign: 'center', padding: 'clamp(28px, 3.5vw, 44px) 24px clamp(64px, 8vw, 96px)' }}>
+    <section id="top" style={{ ...container, padding: 'clamp(36px, 5vw, 64px) 24px clamp(64px, 8vw, 104px)' }}>
       {notice === 'link_dead' && (
         <div
           data-testid="notice-link-dead"
@@ -189,225 +186,46 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
           {tq('linkDead')}
         </div>
       )}
-      <h1
+      <div
+        className={reel ? 'ld-split' : undefined}
         style={{
-          fontSize: 'clamp(34px, 5vw, 60px)',
-          fontWeight: 650,
-          letterSpacing: '-0.035em',
-          lineHeight: 1.05,
-          margin: '0 auto',
-          maxWidth: 1000,
-          textWrap: 'balance',
+          display: 'grid',
+          gridTemplateColumns: reel ? 'minmax(0, 0.95fr) minmax(0, 1.05fr)' : 'minmax(0, 1fr)',
+          gap: 'clamp(36px, 5vw, 72px)',
+          alignItems: 'center',
+          textAlign: reel ? 'left' : 'center',
         }}
       >
-        <span style={{ display: 'block', color: D.head }}>{t('titleA')}</span>
-        <span style={{ display: 'block', color: D.accent }}>{t('titleB')}</span>
-      </h1>
-      <p style={{ fontSize: 'clamp(16.5px, 1.6vw, 19px)', lineHeight: 1.6, color: D.body, margin: '26px auto 0', maxWidth: 640, textWrap: 'pretty' }}>
-        {t('sub')}
-      </p>
-      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 36 }}>
-        <button onClick={onStart} className="ld-primary" style={primaryButton} data-testid="landing-start">
-          {t('cta')}
-        </button>
-        {projects.length > 0 && (
-          <a href="#projekte" onClick={(e) => jumpTo(e, 'projekte')} className="ld-secondary" style={secondaryButton}>
-            {t('secondary')}
-          </a>
-        )}
-      </div>
-      {/* The proof in one plain line: the live sites we built, each a real link. */}
-      {projects.length > 0 && (
-        <p style={{ fontFamily: MONO_STACK, fontSize: 13, color: D.muted, margin: '40px 0 0', lineHeight: 1.9 }}>
-          {t('recent')}{' '}
-          {projects.map((p, i) => {
-            const url = normalizeSiteUrl(p.site_url)!;
-            return (
-              <span key={p.id}>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                <a href={url} target="_blank" rel="noopener noreferrer" className="ld-domain" style={{ color: D.body, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                  {siteDomain(url)}
-                </a>
-              </span>
-            );
-          })}
-        </p>
-      )}
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ work + testimonials */
-
-const MARKS: Record<Locale, [string, string]> = { de: ['„', '“'], en: ['“', '”'] };
-const stripMarks = (text: string) => text.replace(/^["'„“”‚‘’»«]+|["'„“”‚‘’»«]+$/g, '').trim();
-
-function Work({ projects }: { projects: ShowcaseItem[] }) {
-  const t = useTranslations('landing.work');
-  const locale = useLocale() as Locale;
-  const [featured, ...rest] = projects;
-
-  return (
-    <section id="projekte" style={{ ...container, padding: 'clamp(56px, 8vw, 96px) 24px' }}>
-      <p style={eyebrow}>{t('eyebrow')}</p>
-      <h2 style={{ ...h2, maxWidth: 640 }}>{t('title')}</h2>
-
-      <article className="ld-featured" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr)', gap: 'clamp(28px, 4vw, 56px)', alignItems: 'center', marginTop: 48 }}>
-        <Shot item={featured} sizes="(max-width: 900px) 100vw, 700px" />
         <div>
-          <Words item={featured} size="lg" />
-          <Visit item={featured} />
+          <h1
+            style={{
+              fontSize: reel ? 'clamp(32px, 4vw, 52px)' : 'clamp(34px, 5vw, 60px)',
+              fontWeight: 650,
+              letterSpacing: '-0.035em',
+              lineHeight: 1.06,
+              margin: reel ? 0 : '0 auto',
+              maxWidth: 1000,
+              textWrap: 'balance',
+            }}
+          >
+            <span style={{ display: 'block', color: D.head }}>{t('titleA')}</span>
+            <span style={{ display: 'block', color: D.accent }}>{t('titleB')}</span>
+          </h1>
+          <p style={{ fontSize: 'clamp(16px, 1.5vw, 18.5px)', lineHeight: 1.6, color: D.body, margin: reel ? '24px 0 0' : '26px auto 0', maxWidth: 560, textWrap: 'pretty' }}>
+            {t('sub')}
+          </p>
+          <div style={{ display: 'flex', gap: 12, justifyContent: reel ? 'flex-start' : 'center', flexWrap: 'wrap', marginTop: 34 }}>
+            <button onClick={onStart} className="ld-primary" style={primaryButton} data-testid="landing-start">
+              {t('cta')}
+            </button>
+            <a href="#ablauf" onClick={(e) => jumpTo(e, 'ablauf')} className="ld-secondary" style={secondaryButton}>
+              {t('secondary')}
+            </a>
+          </div>
         </div>
-      </article>
-
-      {rest.length > 0 && (
-        <div className="ld-work-rest" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'clamp(32px, 4vw, 56px)', marginTop: 'clamp(56px, 7vw, 88px)' }}>
-          {rest.map((item) => (
-            <article key={item.id}>
-              <Shot item={item} sizes="(max-width: 900px) 100vw, 560px" />
-              <div style={{ marginTop: 26 }}>
-                <Words item={item} size="md" />
-                <Visit item={item} />
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-
-      {locale === 'en' && projects.some((p) => !p.quote_en.trim()) && <p style={{ fontSize: 13.5, color: D.muted, margin: '40px 0 0' }}>{t('originalNote')}</p>}
+        {reel && <HeroReel items={projects} />}
+      </div>
     </section>
-  );
-}
-
-/** The site's homepage as captured: a plain picture with a hairline edge, no fake browser frame. */
-function Shot({ item, sizes }: { item: ShowcaseItem; sizes: string }) {
-  const t = useTranslations('landing.work');
-  const url = normalizeSiteUrl(item.site_url)!;
-  const name = item.business_name || siteDomain(url);
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="ld-shot"
-      style={{
-        position: 'relative',
-        display: 'block',
-        aspectRatio: '16 / 10',
-        borderRadius: 8,
-        overflow: 'hidden',
-        border: `1px solid ${D.edge}`,
-        background: D.raised,
-      }}
-    >
-      <Image
-        src={publicImageUrl(item.screenshot_path!)}
-        alt={t('shotAlt', { name })}
-        fill
-        sizes={sizes}
-        style={{ objectFit: 'cover', objectPosition: 'top' }}
-      />
-    </a>
-  );
-}
-
-/**
- * A client's review with their name. On the English page, a review that has an English
- * version shows it, with a small switch to read the original German (and back). The German
- * page always shows the original, and so does the English page when there is no translation.
- */
-function Words({ item, size }: { item: ShowcaseItem; size: 'lg' | 'md' }) {
-  const t = useTranslations('landing.work');
-  const locale = useLocale() as Locale;
-  const translated = locale === 'en' && item.quote_en.trim() !== '';
-  const [original, setOriginal] = useState(false);
-  const english = translated && !original;
-  const [open, close] = MARKS[english ? 'en' : 'de'];
-  const title = english && item.owner_title_en.trim() ? item.owner_title_en : item.owner_title;
-
-  return (
-    <>
-      <blockquote
-        lang={english ? 'en' : 'de'}
-        style={{
-          margin: 0,
-          fontSize: size === 'lg' ? 'clamp(19px, 1.9vw, 23px)' : 17.5,
-          lineHeight: 1.5,
-          fontWeight: 450,
-          letterSpacing: '-0.005em',
-          color: D.text,
-          textWrap: 'pretty',
-        }}
-      >
-        {open}
-        {stripMarks(english ? item.quote_en : item.quote)}
-        {close}
-      </blockquote>
-      {translated && (
-        <button
-          type="button"
-          onClick={() => setOriginal((v) => !v)}
-          aria-pressed={original}
-          className="ld-toggle"
-          data-testid="landing-review-toggle"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            marginTop: 14,
-            padding: 0,
-            background: 'none',
-            border: 0,
-            fontFamily: 'inherit',
-            fontSize: 13.5,
-            fontWeight: 500,
-            color: D.muted,
-            cursor: 'pointer',
-          }}
-        >
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 5h9M8 2l3 3-3 3M14 11H5M8 8l-3 3 3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {original ? t('showTranslation') : t('showOriginal')}
-        </button>
-      )}
-      <Person item={item} title={title} />
-    </>
-  );
-}
-
-/** Name, title and business. The photo shows only when there is one: never initials in its place. */
-function Person({ item, title }: { item: ShowcaseItem; title: string }) {
-  const role = [title.trim(), item.business_name.trim()].filter(Boolean).join(', ');
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 22 }}>
-      {item.photo_path && (
-        <span style={{ position: 'relative', flex: 'none', width: 44, height: 44, borderRadius: '50%', overflow: 'hidden', background: D.overlay }}>
-          <Image src={publicImageUrl(item.photo_path)} alt={item.owner_name} fill sizes="44px" style={{ objectFit: 'cover' }} />
-        </span>
-      )}
-      <span style={{ minWidth: 0 }}>
-        <span style={{ display: 'block', fontSize: 15, fontWeight: 600, color: D.head }}>{item.owner_name}</span>
-        {role && <span style={{ display: 'block', fontSize: 14, lineHeight: 1.45, color: D.body }}>{role}</span>}
-      </span>
-    </div>
-  );
-}
-
-function Visit({ item }: { item: ShowcaseItem }) {
-  const t = useTranslations('landing.work');
-  const url = normalizeSiteUrl(item.site_url);
-  if (!url) return null;
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="ld-arrow-link"
-      style={{ display: 'inline-block', marginTop: 20, fontSize: 14.5, fontWeight: 600, color: D.link, textDecoration: 'none' }}
-    >
-      {t('visit', { domain: siteDomain(url) })} <Arrow />
-    </a>
   );
 }
 
@@ -452,50 +270,18 @@ function Packages({ catalog, onStart }: { catalog: Catalog; onStart: () => void 
   );
 }
 
-/* ------------------------------------------------------------------ process */
+/* ------------------------------------------------------------------ reviews without a website */
 
-function Process({ quotes }: { quotes: ShowcaseItem[] }) {
-  const t = useTranslations('landing.process');
-  const steps = t.raw('steps') as { title: string; body: string }[];
-
+/** Clients we have no website to show for (yet): their words, under the process film. */
+function Quotes({ quotes }: { quotes: ShowcaseItem[] }) {
   return (
-    <section id="ablauf" style={{ borderTop: `1px solid ${D.edge}` }}>
-      <div
-        className={quotes.length ? 'ld-split' : undefined}
-        style={{
-          ...container,
-          display: 'grid',
-          gridTemplateColumns: quotes.length ? 'minmax(0, 1.3fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
-          gap: 'clamp(32px, 5vw, 72px)',
-          padding: 'clamp(56px, 8vw, 96px) 24px',
-          alignItems: 'start',
-        }}
-      >
-        <div>
-          <p style={eyebrow}>{t('eyebrow')}</p>
-          <h2 style={h2}>{t('title')}</h2>
-          <p style={{ fontSize: 16.5, lineHeight: 1.6, color: D.body, margin: '18px 0 0', maxWidth: 620 }}>{t('intro')}</p>
-          <ol style={{ listStyle: 'none', margin: '32px 0 0', padding: 0, borderTop: `1px solid ${D.edge}`, maxWidth: 720 }}>
-            {steps.map((s, i) => (
-              <li key={s.title} style={{ display: 'grid', gridTemplateColumns: '44px minmax(0, 1fr)', gap: 12, padding: '20px 0', borderBottom: `1px solid ${D.edge}` }}>
-                <span style={{ fontFamily: MONO_STACK, fontSize: 13, color: D.muted, paddingTop: 3 }}>{String(i + 1).padStart(2, '0')}</span>
-                <span>
-                  <span style={{ display: 'block', fontSize: 17.5, fontWeight: 600, color: D.head }}>{s.title}</span>
-                  <span style={{ display: 'block', fontSize: 15, lineHeight: 1.6, color: D.body, marginTop: 4 }}>{s.body}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        {quotes.length > 0 && (
-          <div className="ld-sticky" style={{ display: 'grid', gap: 20 }}>
-            {quotes.map((q) => (
-              <figure key={q.id} style={{ margin: 0, padding: 'clamp(24px, 3vw, 36px)', background: D.raised, border: `1px solid ${D.edge}`, borderRadius: 8 }}>
-                <Words item={q} size="md" />
-              </figure>
-            ))}
-          </div>
-        )}
+    <section style={{ ...container, padding: '0 24px clamp(56px, 8vw, 96px)' }}>
+      <div className="ld-split" style={{ display: 'grid', gridTemplateColumns: quotes.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 20 }}>
+        {quotes.map((q) => (
+          <figure key={q.id} style={{ margin: 0, padding: 'clamp(24px, 3vw, 36px)', background: D.raised, border: `1px solid ${D.edge}`, borderRadius: 8, maxWidth: quotes.length > 1 ? undefined : 760 }}>
+            <Words item={q} size="md" />
+          </figure>
+        ))}
       </div>
     </section>
   );

@@ -813,7 +813,6 @@
   },
   "landing": {
     "nav": {
-      "work": "Work",
       "prices": "Packages",
       "process": "Process",
       "company": "IntelliPaaS",
@@ -825,15 +824,19 @@
       "titleB": "You see the fixed price right away.",
       "sub": "Answer a few questions about your project. You see right away which package fits and what it costs. No obligation, no sign-up.",
       "cta": "Configure a quote",
-      "secondary": "See our work",
-      "recent": "Recently launched:"
+      "secondary": "See how it works"
+    },
+    "reel": {
+      "label": "Our clients and their websites",
+      "roledescription": "carousel",
+      "prev": "Previous client",
+      "next": "Next client",
+      "position": "Client {n} of {total}",
+      "video": "Recording of the website for {name}",
+      "still": "Homepage of {name}"
     },
     "work": {
-      "eyebrow": "Work",
-      "title": "Our clients, in their own words.",
       "visit": "Visit {domain}",
-      "shotAlt": "Homepage of {name}",
-      "originalNote": "Our clients are based in Germany, so their reviews are shown in the original German.",
       "showOriginal": "Show the original German",
       "showTranslation": "Show the English translation"
     },
@@ -849,26 +852,31 @@
       "intro": "From the first call to launch you have one dedicated project manager. One person who knows your project and is there for you.",
       "steps": [
         {
-          "title": "Configure",
-          "body": "You answer a few questions and see the package and price right away. It takes a few minutes."
+          "title": "Pick your industry",
+          "body": "You pick your industry and answer a few short questions about your project."
         },
         {
-          "title": "Your project manager gets in touch",
-          "body": "You get one dedicated contact for your whole project. Usually the same day, you go through any open points together."
+          "title": "Send the inquiry",
+          "body": "Name, company, email: that is all we need to start. Then your project manager gets in touch."
         },
         {
-          "title": "Deposit and brief",
-          "body": "After the 50% deposit you fill in our brief: content, images, wishes, examples you like. If anything is unclear, your project manager helps."
+          "title": "Link by email",
+          "body": "You get your personal link to the brief by email."
         },
         {
-          "title": "Drafts",
-          "body": "You get design drafts for your site, pick a direction and go through what is missing with your project manager."
+          "title": "Fill in the brief",
+          "body": "Content, images, wishes. Every answer is saved right away, so you can stop at any point."
+        },
+        {
+          "title": "Review the design",
+          "body": "You see the design of your website, mark right on it what should change, and approve it."
         },
         {
           "title": "Launch",
-          "body": "We work in your feedback and take the site live. If you like, we look after it from then on, with the same contact."
+          "body": "We build it and take the site live. Your project manager stays your contact."
         }
-      ]
+      ],
+      "filmLabel": "Recording: an inquiry from the first click to the finished website"
     },
     "company": {
       "eyebrow": "Behind Web Studio",
