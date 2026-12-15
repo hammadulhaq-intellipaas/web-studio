@@ -166,7 +166,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
   const reel = projects.length > 0;
 
   return (
-    <section id="top" style={{ ...container, padding: 'clamp(36px, 5vw, 64px) 24px clamp(64px, 8vw, 104px)' }}>
+    <section id="top" style={{ ...container, padding: 'clamp(28px, 4vw, 48px) 24px clamp(64px, 8vw, 104px)' }}>
       {notice === 'link_dead' && (
         <div
           data-testid="notice-link-dead"
@@ -192,7 +192,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
           display: 'grid',
           gridTemplateColumns: reel ? 'minmax(0, 0.95fr) minmax(0, 1.05fr)' : 'minmax(0, 1fr)',
           gap: 'clamp(36px, 5vw, 72px)',
-          alignItems: 'center',
+          alignItems: reel ? 'start' : 'center',
           textAlign: reel ? 'left' : 'center',
         }}
       >
