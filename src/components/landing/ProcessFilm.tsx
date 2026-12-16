@@ -77,7 +77,7 @@ export function ProcessFilm() {
           display: 'grid',
           gridTemplateColumns: 'minmax(0, 0.85fr) minmax(0, 1.4fr)',
           gap: 'clamp(32px, 5vw, 64px)',
-          padding: 'clamp(56px, 8vw, 96px) 24px',
+          padding: 'clamp(48px, 6vw, 80px) 24px',
           alignItems: 'center',
         }}
       >

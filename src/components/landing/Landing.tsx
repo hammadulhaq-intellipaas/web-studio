@@ -166,7 +166,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
   const reel = projects.length > 0;
 
   return (
-    <section id="top" style={{ ...container, padding: 'clamp(28px, 4vw, 48px) 24px clamp(64px, 8vw, 104px)' }}>
+    <section id="top" style={{ ...container, padding: 'clamp(28px, 4vw, 48px) 24px clamp(48px, 5vw, 64px)' }}>
       {notice === 'link_dead' && (
         <div
           data-testid="notice-link-dead"
@@ -243,7 +243,7 @@ function Packages({ catalog, onStart }: { catalog: Catalog; onStart: () => void 
 
   return (
     <section id="pakete" style={{ borderTop: `1px solid ${D.edge}` }}>
-      <div className="ld-split" style={{ ...container, display: 'grid', gridTemplateColumns: 'minmax(0, 0.9fr) minmax(0, 1.4fr)', gap: 'clamp(32px, 5vw, 72px)', padding: 'clamp(56px, 8vw, 96px) 24px' }}>
+      <div className="ld-split" style={{ ...container, display: 'grid', gridTemplateColumns: 'minmax(0, 0.9fr) minmax(0, 1.4fr)', gap: 'clamp(32px, 5vw, 72px)', padding: 'clamp(48px, 6vw, 80px) 24px' }}>
         <div>
           <p style={eyebrow}>{t('eyebrow')}</p>
           <h2 style={h2}>{t('title')}</h2>
@@ -275,7 +275,7 @@ function Packages({ catalog, onStart }: { catalog: Catalog; onStart: () => void 
 /** Clients we have no website to show for (yet): their words, under the process film. */
 function Quotes({ quotes }: { quotes: ShowcaseItem[] }) {
   return (
-    <section style={{ ...container, padding: '0 24px clamp(56px, 8vw, 96px)' }}>
+    <section style={{ ...container, padding: '0 24px clamp(32px, 4vw, 48px)' }}>
       <div className="ld-split" style={{ display: 'grid', gridTemplateColumns: quotes.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 20 }}>
         {quotes.map((q) => (
           <figure key={q.id} style={{ margin: 0, padding: 'clamp(24px, 3vw, 36px)', background: D.raised, border: `1px solid ${D.edge}`, borderRadius: 8, maxWidth: quotes.length > 1 ? undefined : 760 }}>
@@ -293,7 +293,7 @@ function Company({ catalog }: { catalog: Catalog }) {
   const t = useTranslations('landing.company');
   const locale = useLocale() as Locale;
   return (
-    <section id="intellipaas" style={{ ...container, padding: '0 24px clamp(56px, 8vw, 96px)' }}>
+    <section id="intellipaas" style={{ ...container, padding: '0 24px clamp(40px, 5vw, 64px)' }}>
       <div
         className="ld-split"
         style={{
@@ -342,7 +342,7 @@ function Start({ catalog, onPick }: { catalog: Catalog; onPick: (personaId?: str
   if (!catalog.personas.length) return null;
   return (
     <section id="start" style={{ borderTop: `1px solid ${D.edge}` }}>
-      <div style={{ ...container, textAlign: 'center', padding: 'clamp(64px, 9vw, 112px) 24px' }}>
+      <div style={{ ...container, textAlign: 'center', padding: 'clamp(48px, 6vw, 80px) 24px' }}>
         <h2 style={{ ...h2, margin: '0 auto', maxWidth: 680 }}>{t('title')}</h2>
         <p style={{ fontSize: 16.5, color: D.body, margin: '16px auto 0', maxWidth: 520 }}>{t('sub')}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 34, maxWidth: 860, marginInline: 'auto' }}>

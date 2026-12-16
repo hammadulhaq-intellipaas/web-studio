@@ -15,8 +15,9 @@ const STILL_MS = 9000;
 /**
  * The hero's right half: our clients' words, one at a time, each above a short recording of
  * the website we built for them. It moves on by itself when a recording ends; the arrows
- * (or a swipe) move it by hand. All quotes sit in one grid cell, so the block keeps the
- * height of the longest one and the page does not jump between slides.
+ * (or a swipe) move it by hand. Only the current quote is shown, so a short one leaves no
+ * empty band under it; the reel pauses while it is off screen, so the height change between
+ * slides happens while the visitor is looking at it, not while they read further down.
  *
  * With "reduce motion" set, nothing plays or moves by itself: the recording shows its first
  * frame and has its own play button.
@@ -155,22 +156,12 @@ export function HeroReel({ items }: { items: ShowcaseItem[] }) {
         )}
       </div>
 
-      <div style={{ display: 'grid', marginTop: 18 }}>
-        {items.map((it, i) => (
-          <figure
-            key={it.id}
-            aria-hidden={i !== index}
-            inert={i !== index}
-            className={i === index ? 'ld-fade' : undefined}
-            style={{ gridArea: '1 / 1', margin: 0, visibility: i === index ? 'visible' : 'hidden' }}
-          >
-            <Words item={it} size="md" />
-            <div style={{ marginTop: 16 }}>
-              <Visit item={it} />
-            </div>
-          </figure>
-        ))}
-      </div>
+      <figure key={item.id} className="ld-fade" style={{ margin: '18px 0 0' }}>
+        <Words item={item} size="md" />
+        <div style={{ marginTop: 16 }}>
+          <Visit item={item} />
+        </div>
+      </figure>
     </div>
   );
 }
