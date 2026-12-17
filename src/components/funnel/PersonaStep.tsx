@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import type { Catalog, Locale } from '@/lib/types';
 import { pickLocale } from '@/lib/types';
+import { LEISURE } from '@/lib/questions';
 import { useFunnel } from '@/stores/funnel';
 import { backButton, BLUE, BODY, BORDER } from './ui';
 
@@ -73,8 +74,14 @@ export function PersonaStep({ catalog }: { catalog: Catalog }) {
                 />
               </svg>
             </span>
-            <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>
-              {pickLocale(p as unknown as Record<string, unknown>, 'label', locale)}
+            <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>
+                {pickLocale(p as unknown as Record<string, unknown>, 'label', locale)}
+              </span>
+              {/* Which venues count as leisure is not obvious from the label alone. */}
+              {p.id === LEISURE && (
+                <span style={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1.45, color: BODY }}>{t('hints.leisure')}</span>
+              )}
             </span>
           </button>
         ))}

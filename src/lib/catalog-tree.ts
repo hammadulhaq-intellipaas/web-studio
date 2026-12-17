@@ -31,10 +31,12 @@ export function buildCategoryTree(
   categories: AddonCategory[],
   addons: Addon[],
   bundleId: string,
+  /** Add-ons this client never sees (e.g. payments for a Roller venue). */
+  hiddenIds: readonly string[] = [],
 ): CategoryNode[] {
   const visibleAddonsFor = (categoryId: string) =>
     addons
-      .filter((a) => a.category_id === categoryId && isAddonVisible(a, bundleId))
+      .filter((a) => a.category_id === categoryId && isAddonVisible(a, bundleId) && !hiddenIds.includes(a.id))
       .sort((a, b) => a.sort - b.sort);
 
   const childrenOf = (parentId: string, depth: number): AddonCategory[] =>

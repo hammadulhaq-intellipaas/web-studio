@@ -16,6 +16,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
   void locale;
   const go = useFunnel((s) => s.go);
   const answers = useFunnel((s) => s.answers);
+  const persona = useFunnel((s) => s.persona);
   const url = useFunnel((s) => s.url);
   const setUrl = useFunnel((s) => s.setUrl);
   const siteNotes = useFunnel((s) => s.siteNotes);
@@ -23,7 +24,7 @@ export function QuestionsStep({ catalog }: { catalog: Catalog }) {
   const answer = useFunnel((s) => s.answer);
   const toConfig = useFunnel((s) => s.toConfig);
 
-  const questions = buildQuestions(answers);
+  const questions = buildQuestions(answers, persona);
   const byow = isByow(answers);
 
   const linkPhKey = (['website', 'social', 'concept'] as const).find((k) => k === answers.hasSite);

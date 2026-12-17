@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { mono, sans } from '../fonts';
 import '../globals.css';
 
-export const metadata: Metadata = {
-  title: 'IntelliPaaS Web Studio',
-  description: 'Ihre neue Website, in wenigen Minuten konfiguriert.',
-};
+/** Per language: the English page used to carry the German description (fixed 16 Dec 2026). */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale, namespace: 'meta' });
+  return { title: t('title'), description: t('description') };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

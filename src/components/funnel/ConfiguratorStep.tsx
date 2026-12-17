@@ -20,6 +20,7 @@ import {
 import { recommend } from '@/lib/pricing/recommend';
 import { qtyText } from '@/lib/pricing/summary';
 import { buildCategoryTree, countSelected, type CategoryNode } from '@/lib/catalog-tree';
+import { hiddenAddonIds } from '@/lib/questions';
 import { useFunnel, currentBundle } from '@/stores/funnel';
 import { useAppLocale, useSelection, useSummaryLabels } from './hooks';
 import { CategorySection } from './CategorySection';
@@ -554,7 +555,7 @@ export function ConfiguratorStep({ catalog }: { catalog: Catalog }) {
     .filter((b) => (b.id === 'byow' ? byowPath : true))
     .map((b) => b.id);
 
-  const categoryTree = buildCategoryTree(catalog.addonCategories, catalog.addons, bundleId);
+  const categoryTree = buildCategoryTree(catalog.addonCategories, catalog.addons, bundleId, hiddenAddonIds(store.answers));
 
   // The extras stack: CMS categories interleaved with the (non-CMS) Care section by sort.
   const stackItems = [

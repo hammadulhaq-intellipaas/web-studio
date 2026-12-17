@@ -15,6 +15,12 @@ const ORDER: (keyof Answers)[] = [
   'aiHas',
   'aiMissing',
   'byowScope',
+  'bookingSystem',
+  'bookingMode',
+  'venues',
+  'sells',
+  'features',
+  'connect',
   'pages',
   'langs',
   'contact',
@@ -22,6 +28,7 @@ const ORDER: (keyof Answers)[] = [
   'shop',
   'blog',
   'assets',
+  'referral',
 ];
 
 type QuestionMessages = Record<string, { title?: string; titleByow?: string; opts?: Record<string, string> } | string | undefined>;

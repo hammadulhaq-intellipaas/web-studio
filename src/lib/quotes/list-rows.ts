@@ -15,6 +15,8 @@ export interface LeadsTableRow {
   monthly: number;
   status: string;
   source: string;
+  /** Who referred the lead (`roller` from the leisure link), or null. */
+  referral: string | null;
   ownerEmail: string | null;
   createdAt: string;
   customerLink: string | null;
@@ -39,6 +41,7 @@ export function toTableRow(l: LeadListRow, link: string | null): LeadsTableRow {
     monthly: Number(l.total_monthly),
     status: l.status,
     source: l.source,
+    referral: l.config?.answers?.referral ?? null,
     ownerEmail: l.owner_email,
     createdAt: l.created_at,
     customerLink: link,

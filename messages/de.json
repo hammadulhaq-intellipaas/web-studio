@@ -17,7 +17,10 @@
   },
   "persona": {
     "title": "Wer sind Sie?",
-    "sub": "Wählen Sie Ihre Branche — wir schlagen passende Optionen vor."
+    "sub": "Wählen Sie Ihre Branche — wir schlagen passende Optionen vor.",
+    "hints": {
+      "leisure": "Trampolinparks, Indoorspielplätze, Escape Rooms, Bowling, Wasserparks, Kartbahnen, Minigolf, Erlebnishöfe, Rollschuhbahnen, Museen"
+    }
   },
   "questions": {
     "title": "Ein paar kurze Fragen",
@@ -143,6 +146,68 @@
         "ja": "Ja",
         "teil": "Teilweise",
         "nein": "Nein"
+      }
+    },
+    "bookingSystem": {
+      "title": "Welches Buchungssystem nutzen Sie?",
+      "opts": {
+        "roller": "Roller",
+        "switching": "Wir wechseln zu Roller",
+        "other": "Ein anderes System"
+      }
+    },
+    "bookingMode": {
+      "title": "Wie sollen Gäste auf Ihrer Website buchen?",
+      "hint": "Buchung und Zahlung bleiben in jedem Fall in Roller. Eine eigene Buchungsstrecke gestalten wir in Ihrem Design und stimmen den Umfang mit Ihnen ab.",
+      "opts": {
+        "link": "Link zu unserem Roller-Checkout",
+        "embed": "Roller-Checkout in die Website eingebettet",
+        "custom": "Eigene Buchungsstrecke in unserem Design"
+      }
+    },
+    "venues": {
+      "title": "Wie viele Standorte haben Sie?",
+      "opts": {
+        "one": "Einen Standort",
+        "several": "Mehrere Standorte",
+        "group": "Eine Gruppe oder ein Franchise"
+      }
+    },
+    "sells": {
+      "title": "Was verkaufen Sie?",
+      "opts": {
+        "tickets": "Tickets",
+        "memberships": "Mitgliedschaften und Pässe",
+        "parties": "Partys",
+        "events": "Events",
+        "giftcards": "Gutscheine",
+        "merch": "Merchandise"
+      }
+    },
+    "features": {
+      "title": "Welche Funktionen für Besucher wünschen Sie?",
+      "hint": "Den Parkplan gestalten wir für Ihren Betrieb und stimmen den Umfang mit Ihnen ab.",
+      "opts": {
+        "map": "Interaktiver Parkplan",
+        "visit": "Seite „Besuch planen“",
+        "groups": "Gruppen- und Schulanfragen",
+        "faq": "FAQ und Sicherheit"
+      }
+    },
+    "connect": {
+      "title": "Soll die Website mit anderen Systemen verbunden werden?",
+      "opts": {
+        "accounting": "Buchhaltung",
+        "email": "E-Mail-Marketing",
+        "crm": "CRM",
+        "whatsapp": "WhatsApp",
+        "none": "Vorerst keine"
+      }
+    },
+    "referral": {
+      "title": "Empfohlen von",
+      "opts": {
+        "roller": "Roller"
       }
     }
   },
@@ -820,11 +885,12 @@
       "menu": "Menü"
     },
     "hero": {
-      "titleA": "Websites für Praxen, Agenturen und Selbstständige.",
-      "titleB": "Den Festpreis sehen Sie sofort.",
-      "sub": "Beantworten Sie ein paar Fragen zu Ihrem Vorhaben. Sie sehen sofort, welches Paket passt und was es kostet. Unverbindlich und ohne Anmeldung.",
+      "titleA": "Ihre neue Website zum Festpreis.",
+      "titleB": "In etwa sechs Wochen live.",
+      "sub": "Beantworten Sie ein paar Fragen zu Ihrem Unternehmen. Sie sehen sofort, welches Paket passt und was es kostet. Unverbindlich und ohne Anmeldung.",
       "cta": "Angebot konfigurieren",
-      "secondary": "Ablauf ansehen"
+      "secondary": "Ablauf ansehen",
+      "subLeisure": "Für Trampolinparks, Indoorspielplätze, Escape Rooms und alle anderen Freizeitbetriebe, die über Roller verkaufen. Ihre Website wird rund um Ihren Roller-Checkout gebaut und mit den Systemen verbunden, die Sie schon nutzen."
     },
     "reel": {
       "label": "Unsere Kunden und ihre Websites",
@@ -869,11 +935,11 @@
         },
         {
           "title": "Entwurf abstimmen",
-          "body": "Sie sehen den Entwurf Ihrer Website, markieren direkt darin, was sich ändern soll, und geben ihn frei."
+          "body": "Nach etwa 10 Tagen sehen Sie den ersten Entwurf Ihrer Website. Sie markieren direkt darin, was sich ändern soll, und geben ihn frei."
         },
         {
           "title": "Livegang",
-          "body": "Wir setzen alles um und stellen die Seite live. Ihr Projektmanager bleibt Ihr Ansprechpartner."
+          "body": "Wir setzen alles um und stellen die Seite live, je nach Umfang nach etwa sechs Wochen. Ihr Projektmanager bleibt Ihr Ansprechpartner."
         }
       ],
       "filmLabel": "Aufnahme: eine Anfrage vom ersten Klick bis zur fertigen Website"
@@ -881,13 +947,44 @@
     "company": {
       "eyebrow": "Hinter Web Studio",
       "title": "Ein Angebot von IntelliPaaS.",
-      "body": "IntelliPaaS baut eine Plattform, die KI-Spezialisten mit den Systemen eines Unternehmens verbindet, vom CRM bis zur Buchhaltung. Web Studio ist der Bereich, der Websites für kleine Unternehmen baut. Soll Ihre Website später mit anderen Systemen zusammenarbeiten, kommt das aus demselben Haus.",
+      "body": "Dasselbe Team verbindet Ihre Website mit den Systemen, die Ihr Unternehmen schon nutzt: Buchungssysteme wie Roller, Buchhaltung, CRM, E-Mail-Marketing und WhatsApp. Eine Buchung, ein Verkauf oder ein neuer Kontakt landet dort, wo er hingehört, ohne dass ihn jemand zweimal eintippt.",
       "link": "intellipaas.io ansehen",
       "factsTitle": "Bei jeder Website dabei"
     },
     "start": {
       "title": "In welcher Branche sind Sie tätig?",
       "sub": "Wir wählen passende Antworten für Sie vor. Sie können alles ändern."
+    },
+    "leisure": {
+      "eyebrow": "Freizeit & Attraktionen",
+      "title": "Websites für Freizeitbetriebe, gebaut rund um Ihren Roller-Checkout.",
+      "intro": "Buchungen und Zahlungen bleiben in Roller. Wir bauen die Website darum herum, damit Gäste in wenigen Klicks von Ihrer Startseite zur gebuchten Session kommen.",
+      "items": [
+        {
+          "title": "Buchung in Ihrem Design",
+          "body": "Tickets, Mitgliedschaften, Partys und Gutscheine über Ihren eigenen Roller-Checkout, in Ihrem Design."
+        },
+        {
+          "title": "Partys und Gruppen",
+          "body": "Geburtstagspakete, Schulklassen und Firmengruppen: alle Anfragen an einem Ort."
+        },
+        {
+          "title": "Besuch planen",
+          "body": "Interaktiver Parkplan, Öffnungszeiten, Wetter, Sicherheitsregeln und FAQ."
+        },
+        {
+          "title": "Vernetzter Betrieb",
+          "body": "Umsätze gehen in Ihre Buchhaltung, Merchandise und Bestand in Shopify, Gäste in Ihr E-Mail-Marketing. Updates gehen per WhatsApp raus."
+        }
+      ],
+      "growth": "Und damit Ihre Sessions voll werden: Mit GEO ist Ihr Betrieb die Antwort, wenn Gäste ChatGPT nach dem besten Trampolinpark in der Nähe fragen. Google- und Meta-Ads helfen in ruhigen Wochen und zu Saisonspitzen.",
+      "cta": "Angebot für Ihren Betrieb konfigurieren"
     }
+  },
+  "meta": {
+    "title": "IntelliPaaS Web Studio",
+    "description": "Ihre neue Website zum Festpreis, in wenigen Minuten konfiguriert.",
+    "leisureTitle": "Websites für Freizeitbetriebe | IntelliPaaS Web Studio",
+    "leisureDescription": "Websites für Freizeitbetriebe, gebaut rund um Ihren Roller-Checkout. Festpreis, live in etwa sechs Wochen."
   }
 }

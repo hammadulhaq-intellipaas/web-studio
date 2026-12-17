@@ -80,6 +80,12 @@ interface FunnelState {
   logoFiles: UploadedFile[];
   fotoFiles: UploadedFile[];
   openSec: string | null;
+  /**
+   * Who referred this visitor (`?ref=roller` on the leisure page). Kept across restarts in
+   * this browser, so a referred venue that comes back later still counts, and copied into
+   * the answers when an industry is picked.
+   */
+  referral: string | null;
 
   go: (step: FunnelStep) => void;
   startSession: () => void;
@@ -127,6 +133,7 @@ interface FunnelState {
   addFiles: (kind: FileKind, files: UploadedFile[]) => void;
   setOpenSec: (id: string | null) => void;
   restart: () => void;
+  setReferral: (ref: string | null) => void;
 }
 
 const initialLead: LeadForm = { ...INITIAL_LEAD_FORM };
@@ -216,6 +223,7 @@ export const useFunnel = create<FunnelState>()(
       logoFiles: [],
       fotoFiles: [],
       openSec: null,
+      referral: null,
 
       go: (step) => {
         set({ step });
@@ -272,6 +280,7 @@ export const useFunnel = create<FunnelState>()(
             ...(persona?.default_answers ?? {}),
             aiHas: [],
             aiMissing: [],
+            ...(get().referral ? { referral: get().referral } : {}),
           },
           ...(get().sessionId ? {} : { sessionId: generateSessionId() }),
         });
@@ -364,6 +373,7 @@ export const useFunnel = create<FunnelState>()(
       },
 
       restart: () => set({ ...freshState(), teamMode: get().teamMode }),
+      setReferral: (referral) => set({ referral }),
     }),
     {
       // v4: added sessionId/siteNotes/siteFiles and removed the stage2 step.

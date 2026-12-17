@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { normalizeSiteUrl, type ShowcaseItem } from '@/lib/showcase/shared';
 import type { Catalog, Locale } from '@/lib/types';
 import { lt, pickLocale } from '@/lib/types';
+import { LEISURE } from '@/lib/questions';
 import { useFunnel } from '@/stores/funnel';
 import { SANS_STACK } from '@/components/funnel/tokens';
 import { LanguageToggle } from '@/components/funnel/Header';
@@ -22,8 +23,12 @@ import { container, D, eyebrow, h2, primaryButton, secondaryButton } from './the
  * through, with one dedicated project manager. Every "start" button opens the configurator,
  * which then runs on the light pages.
  *
- * Order (13 Dec 2026, Matt's call): hero, work, "which industry are you in", packages,
- * process, IntelliPaaS.
+ * Order (13 Dec 2026, Matt's call; leisure added 16 Dec): hero, "which industry are you in",
+ * leisure venues, packages, process, IntelliPaaS.
+ *
+ * The leisure view (/leisure, the link Roller sends to its venues) is the same page with the
+ * hero line for venues, the leisure band straight after the hero, and every "start" opening
+ * with Leisure & attractions chosen. Both only appear once that industry exists in the catalog.
  *
  * How the showcase entries are placed, in the order the team set on /admin/showcase:
  * - entries WITH a website are projects. The first is featured large; the rest sit below it,
@@ -33,7 +38,19 @@ import { container, D, eyebrow, h2, primaryButton, secondaryButton } from './the
  * On the English page a review with an English version shows that, with a switch back to the
  * client's original German words; the German page always shows the original.
  */
-export function Landing({ catalog, showcase, showAdminLink }: { catalog: Catalog; showcase: ShowcaseItem[]; showAdminLink: boolean }) {
+export type LandingView = 'home' | 'leisure';
+
+export function Landing({
+  catalog,
+  showcase,
+  showAdminLink,
+  view = 'home',
+}: {
+  catalog: Catalog;
+  showcase: ShowcaseItem[];
+  showAdminLink: boolean;
+  view?: LandingView;
+}) {
   const startSession = useFunnel((s) => s.startSession);
   const pickPersona = useFunnel((s) => s.pickPersona);
 
@@ -43,16 +60,25 @@ export function Landing({ catalog, showcase, showAdminLink }: { catalog: Catalog
     window.scrollTo({ top: 0 });
   };
 
+  const hasLeisure = catalog.personas.some((p) => p.id === LEISURE);
+  const leisureView = view === 'leisure' && hasLeisure;
+  // On the leisure view every start skips the industry choice.
+  const startHere = () => start(leisureView ? LEISURE : undefined);
+
   const projects = showcase.filter((i) => normalizeSiteUrl(i.site_url));
-  const quotesOnly = showcase.filter((i) => !normalizeSiteUrl(i.site_url));
+  // Venues see only reviews with a business behind them (brief, 15 Dec 2026).
+  const quotesOnly = showcase.filter((i) => !normalizeSiteUrl(i.site_url) && (!leisureView || i.business_name.trim()));
+  const band = hasLeisure && <LeisureBand onStart={() => start(LEISURE)} />;
 
   return (
-    <div data-landing style={{ background: D.bg, color: D.text, minHeight: '100vh', fontFamily: SANS_STACK, WebkitFontSmoothing: 'antialiased' }}>
-      <Nav onStart={() => start()} />
+    <div data-landing data-view={leisureView ? 'leisure' : 'home'} style={{ background: D.bg, color: D.text, minHeight: '100vh', fontFamily: SANS_STACK, WebkitFontSmoothing: 'antialiased' }}>
+      <Nav onStart={startHere} />
       <main>
-        <Hero onStart={() => start()} projects={projects} />
+        <Hero onStart={startHere} projects={projects} leisure={leisureView} />
+        {leisureView && band}
         <Start catalog={catalog} onPick={start} />
-        <Packages catalog={catalog} onStart={() => start()} />
+        {!leisureView && band}
+        <Packages catalog={catalog} onStart={startHere} />
         <ProcessFilm />
         {quotesOnly.length > 0 && <Quotes quotes={quotesOnly} />}
         <Company catalog={catalog} />
@@ -159,7 +185,7 @@ function Nav({ onStart }: { onStart: () => void }) {
  * Text on the left, our clients on the right (15 Dec 2026): a visitor should read what
  * clients say before anything else. Without published projects the text stands alone.
  */
-function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseItem[] }) {
+function Hero({ onStart, projects, leisure }: { onStart: () => void; projects: ShowcaseItem[]; leisure: boolean }) {
   const t = useTranslations('landing.hero');
   const tq = useTranslations('quote');
   const notice = useFunnel((s) => s.notice);
@@ -212,7 +238,7 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
             <span style={{ display: 'block', color: D.accent }}>{t('titleB')}</span>
           </h1>
           <p style={{ fontSize: 'clamp(16px, 1.5vw, 18.5px)', lineHeight: 1.6, color: D.body, margin: reel ? '24px 0 0' : '26px auto 0', maxWidth: 560, textWrap: 'pretty' }}>
-            {t('sub')}
+            {t(leisure ? 'subLeisure' : 'sub')}
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: reel ? 'flex-start' : 'center', flexWrap: 'wrap', marginTop: 34 }}>
             <button onClick={onStart} className="ld-primary" style={primaryButton} data-testid="landing-start">
@@ -224,6 +250,45 @@ function Hero({ onStart, projects }: { onStart: () => void; projects: ShowcaseIt
           </div>
         </div>
         {reel && <HeroReel items={projects} />}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ leisure venues */
+
+/**
+ * For leisure venues on Roller (brief of 15 Dec 2026): what the site does for them, in plain
+ * words, as a list next to the heading like the packages, not a row of cards. Payments always
+ * run through Roller, so nothing here may suggest we take them. No Roller logo until Roller
+ * has approved how we show their name.
+ */
+function LeisureBand({ onStart }: { onStart: () => void }) {
+  const t = useTranslations('landing.leisure');
+  const items = t.raw('items') as { title: string; body: string }[];
+
+  return (
+    <section id="leisure" data-testid="landing-leisure" style={{ borderTop: `1px solid ${D.edge}` }}>
+      <div className="ld-split" style={{ ...container, display: 'grid', gridTemplateColumns: 'minmax(0, 0.9fr) minmax(0, 1.4fr)', gap: 'clamp(32px, 5vw, 72px)', padding: 'clamp(48px, 6vw, 80px) 24px' }}>
+        <div>
+          <p style={eyebrow}>{t('eyebrow')}</p>
+          <h2 style={h2}>{t('title')}</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('intro')}</p>
+          <button onClick={onStart} className="ld-primary" style={{ ...primaryButton, marginTop: 30 }} data-testid="landing-leisure-start">
+            {t('cta')}
+          </button>
+        </div>
+        <div>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: `1px solid ${D.edge}` }}>
+            {items.map((item) => (
+              <li key={item.title} style={{ padding: '22px 0', borderBottom: `1px solid ${D.edge}` }}>
+                <div style={{ fontSize: 19, fontWeight: 650, color: D.head }}>{item.title}</div>
+                <div style={{ fontSize: 14.5, lineHeight: 1.55, color: D.body, marginTop: 6 }}>{item.body}</div>
+              </li>
+            ))}
+          </ul>
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('growth')}</p>
+        </div>
       </div>
     </section>
   );
@@ -338,6 +403,7 @@ function Company({ catalog }: { catalog: Catalog }) {
 
 function Start({ catalog, onPick }: { catalog: Catalog; onPick: (personaId?: string) => void }) {
   const t = useTranslations('landing.start');
+  const tp = useTranslations('persona');
   const locale = useLocale() as Locale;
   if (!catalog.personas.length) return null;
   return (
@@ -352,6 +418,7 @@ function Start({ catalog, onPick }: { catalog: Catalog; onPick: (personaId?: str
               onClick={() => onPick(p.id)}
               className="ld-secondary"
               data-testid={`landing-persona-${p.id}`}
+              title={p.id === LEISURE ? tp('hints.leisure') : undefined}
               style={{ ...secondaryButton, padding: '11px 20px', fontSize: 15 }}
             >
               {pickLocale(p as unknown as Record<string, unknown>, 'label', locale)}

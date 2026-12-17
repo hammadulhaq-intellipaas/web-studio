@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import type { Answers } from '@/lib/types';
-import { buildQuestions, EMPTY_ANSWERS } from '@/lib/questions';
+import { buildQuestions, EMPTY_ANSWERS, LEISURE } from '@/lib/questions';
 import { readableAnswers, readableStage2 } from '@/lib/quotes/answers';
 
 /** Every reachable question with every option, in both locales, must resolve to a label. */
 function allQuestions() {
-  const variants: Answers[] = [
-    { ...EMPTY_ANSWERS, hasSite: 'website', selfbuilt: 'nein', contact: 'booking' },
-    { ...EMPTY_ANSWERS, hasSite: 'website', selfbuilt: 'ja', contact: 'booking' }, // BYOW branch
-    { ...EMPTY_ANSWERS, hasSite: 'none', contact: 'form' },
+  const variants: [Answers, string | null][] = [
+    [{ ...EMPTY_ANSWERS, hasSite: 'website', selfbuilt: 'nein', contact: 'booking' }, null],
+    [{ ...EMPTY_ANSWERS, hasSite: 'website', selfbuilt: 'ja', contact: 'booking' }, null], // BYOW branch
+    [{ ...EMPTY_ANSWERS, hasSite: 'none', contact: 'form' }, null],
+    [{ ...EMPTY_ANSWERS, bookingSystem: 'roller' }, LEISURE],
+    [{ ...EMPTY_ANSWERS, bookingSystem: 'other', contact: 'booking' }, LEISURE],
   ];
   const seen = new Map<string, Set<string>>();
-  for (const a of variants) {
-    for (const q of buildQuestions(a)) {
+  for (const [a, persona] of variants) {
+    for (const q of buildQuestions(a, persona)) {
       const set = seen.get(q.id) ?? new Set<string>();
       q.opts.forEach((o) => set.add(o));
       seen.set(q.id, set);

@@ -133,6 +133,15 @@ export function LeadsTable({ rows, ready }: { rows: LeadsTableRow[]; ready: bool
                     {r.source === 'team' && (
                       <span className="ml-2 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-700">team</span>
                     )}
+                    {r.referral && (
+                      <span
+                        data-testid={`lead-referral-${r.id}`}
+                        title="Came in through a referral link, report it back to the partner"
+                        className="ml-2 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800"
+                      >
+                        {r.referral}
+                      </span>
+                    )}
                     <div className="max-w-[230px] truncate text-xs text-slate-500" title={`${r.firma ? r.firma + ' · ' : ''}${r.email}`}>
                       {r.firma && r.name ? <span className="font-semibold text-slate-600">{r.firma} · </span> : null}
                       {r.email}

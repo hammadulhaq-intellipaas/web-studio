@@ -247,6 +247,27 @@ export interface Answers {
   shop: string | null;
   blog: string | null;
   assets: string | null;
+  /*
+   * Leisure & attractions only (16 Dec 2026, for Roller venues). Optional so quotes saved
+   * before they existed still read as complete.
+   */
+  /** 'roller' | 'switching' | 'other' */
+  bookingSystem?: string | null;
+  /** How guests book on the site: 'link' | 'embed' | 'custom'. */
+  bookingMode?: string | null;
+  /** 'one' | 'several' | 'group' */
+  venues?: string | null;
+  /** What the venue sells: tickets, memberships, parties, events, giftcards, merch. */
+  sells?: string[];
+  /** Visitor features: map, visit, groups, faq. */
+  features?: string[];
+  /** Systems to connect: accounting, email, crm, whatsapp, none. */
+  connect?: string[];
+  /**
+   * Who sent the visitor, from a referral link such as /en/leisure?ref=roller. Never asked;
+   * kept with the answers so it reaches the lead and the team can report referrals back.
+   */
+  referral?: string | null;
 }
 
 /** The user's full configurator selection. */

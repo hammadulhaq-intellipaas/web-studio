@@ -28,6 +28,13 @@ const answersSchema = z
     shop: nullableStr,
     blog: nullableStr,
     assets: nullableStr,
+    bookingSystem: nullableStr.optional(),
+    bookingMode: nullableStr.optional(),
+    venues: nullableStr.optional(),
+    sells: z.array(z.string().max(100)).optional().catch(undefined),
+    features: z.array(z.string().max(100)).optional().catch(undefined),
+    connect: z.array(z.string().max(100)).optional().catch(undefined),
+    referral: nullableStr.optional(),
   })
   .catch({ ...EMPTY_ANSWERS, byowScope: null });
 

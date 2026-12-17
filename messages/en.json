@@ -17,7 +17,10 @@
   },
   "persona": {
     "title": "Who are you?",
-    "sub": "Choose your industry — we'll suggest suitable options."
+    "sub": "Choose your industry — we'll suggest suitable options.",
+    "hints": {
+      "leisure": "Trampoline parks, play centres, escape rooms, bowling, waterparks, karting, mini golf, farm parks, roller rinks, museums"
+    }
   },
   "questions": {
     "title": "A few quick questions",
@@ -143,6 +146,68 @@
         "ja": "Yes",
         "teil": "Partially",
         "nein": "No"
+      }
+    },
+    "bookingSystem": {
+      "title": "Which booking system do you use?",
+      "opts": {
+        "roller": "Roller",
+        "switching": "We're switching to Roller",
+        "other": "Another system"
+      }
+    },
+    "bookingMode": {
+      "title": "How should guests book on your site?",
+      "hint": "Bookings and payments stay in Roller either way. A custom journey is designed in your brand and scoped with you.",
+      "opts": {
+        "link": "Link to our Roller checkout",
+        "embed": "Roller checkout embedded in the site",
+        "custom": "Custom booking journey in our brand"
+      }
+    },
+    "venues": {
+      "title": "How many venues do you have?",
+      "opts": {
+        "one": "One venue",
+        "several": "Several venues",
+        "group": "A group or franchise"
+      }
+    },
+    "sells": {
+      "title": "What do you sell?",
+      "opts": {
+        "tickets": "Tickets",
+        "memberships": "Memberships and passes",
+        "parties": "Parties",
+        "events": "Events",
+        "giftcards": "Gift cards",
+        "merch": "Merchandise"
+      }
+    },
+    "features": {
+      "title": "Which visitor features do you want?",
+      "hint": "A park map is designed for your venue and scoped with you.",
+      "opts": {
+        "map": "Interactive park map",
+        "visit": "Plan your visit page",
+        "groups": "Group and school enquiries",
+        "faq": "FAQs and safety"
+      }
+    },
+    "connect": {
+      "title": "Should the site connect to other systems?",
+      "opts": {
+        "accounting": "Accounting",
+        "email": "Email marketing",
+        "crm": "CRM",
+        "whatsapp": "WhatsApp",
+        "none": "None for now"
+      }
+    },
+    "referral": {
+      "title": "Referred by",
+      "opts": {
+        "roller": "Roller"
       }
     }
   },
@@ -820,11 +885,12 @@
       "menu": "Menu"
     },
     "hero": {
-      "titleA": "Websites for practices, agencies and independents.",
-      "titleB": "You see the fixed price right away.",
-      "sub": "Answer a few questions about your project. You see right away which package fits and what it costs. No obligation, no sign-up.",
+      "titleA": "Your new website at a fixed price.",
+      "titleB": "Live in about six weeks.",
+      "sub": "Answer a few questions about your business. You see right away which package fits and what it costs. No obligation, no sign-up.",
       "cta": "Configure a quote",
-      "secondary": "See how it works"
+      "secondary": "See how it works",
+      "subLeisure": "For trampoline parks, play centres, escape rooms and every other venue that sells through Roller. Your site is built around your Roller checkout and connected to the systems you already run."
     },
     "reel": {
       "label": "Our clients and their websites",
@@ -869,11 +935,11 @@
         },
         {
           "title": "Review the design",
-          "body": "You see the design of your website, mark right on it what should change, and approve it."
+          "body": "In about 10 days you see the first design of your website. You mark right on it what should change and approve it."
         },
         {
           "title": "Launch",
-          "body": "We build it and take the site live. Your project manager stays your contact."
+          "body": "We build it and take the site live, in about six weeks depending on scope. Your project manager stays your contact."
         }
       ],
       "filmLabel": "Recording: an inquiry from the first click to the finished website"
@@ -881,13 +947,44 @@
     "company": {
       "eyebrow": "Behind Web Studio",
       "title": "Part of IntelliPaaS.",
-      "body": "IntelliPaaS builds a platform that connects AI specialists to a company’s systems, from the CRM to accounting. Web Studio is the part that builds websites for small businesses. If your website should later work with your other systems, that comes from the same team.",
+      "body": "The same team connects your website to the systems your business already runs: booking systems like Roller, accounting, CRM, email marketing and WhatsApp. A booking, a sale or a new contact lands where it belongs, without anyone typing it in twice.",
       "link": "Visit intellipaas.io",
       "factsTitle": "Included with every website"
     },
     "start": {
       "title": "Which industry are you in?",
       "sub": "We preselect answers that fit. You can change all of them."
+    },
+    "leisure": {
+      "eyebrow": "Leisure & attractions",
+      "title": "Websites for leisure venues, built around your Roller checkout.",
+      "intro": "Bookings and payments stay in Roller. We build the site around it, so guests get from your homepage to a booked session in a few clicks.",
+      "items": [
+        {
+          "title": "Branded booking journey",
+          "body": "Tickets, memberships, parties and gift cards through your own Roller checkout, in your brand."
+        },
+        {
+          "title": "Party and group builder",
+          "body": "Birthday packages, school trips and corporate group enquiries in one place."
+        },
+        {
+          "title": "Plan your visit",
+          "body": "Interactive park map, opening hours, weather, safety rules and FAQs."
+        },
+        {
+          "title": "Connected venue",
+          "body": "Sales go into your accounting, merchandise and stock into Shopify, guests into your email marketing. Updates go out on WhatsApp."
+        }
+      ],
+      "growth": "And to fill your sessions: with GEO your venue is the answer when guests ask ChatGPT for the best trampoline park nearby. Google and Meta ads help in quiet weeks and at seasonal peaks.",
+      "cta": "Configure a quote for your venue"
     }
+  },
+  "meta": {
+    "title": "IntelliPaaS Web Studio",
+    "description": "Your new website at a fixed price, configured in a few minutes.",
+    "leisureTitle": "Websites for leisure venues | IntelliPaaS Web Studio",
+    "leisureDescription": "Websites for leisure venues, built around your Roller checkout. Fixed price, live in about six weeks."
   }
 }

@@ -29,6 +29,14 @@ const answersSchema = z.object({
   shop: z.string().nullable(),
   blog: z.string().nullable(),
   assets: z.string().nullable(),
+  // Leisure & attractions (optional: other industries never send them).
+  bookingSystem: z.string().max(40).nullable().optional(),
+  bookingMode: z.string().max(40).nullable().optional(),
+  venues: z.string().max(40).nullable().optional(),
+  sells: z.array(z.string().max(40)).max(20).optional(),
+  features: z.array(z.string().max(40)).max(20).optional(),
+  connect: z.array(z.string().max(40)).max(20).optional(),
+  referral: z.string().max(40).nullable().optional(),
 });
 
 const selectionSchema = z.object({
