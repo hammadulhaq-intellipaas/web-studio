@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/types';
-import { normalizeSiteUrl, siteDomain } from '@/lib/showcase/shared';
+import { normalizeSiteUrl, siteDomain, type ShowcaseItem } from '@/lib/showcase/shared';
 
 /**
  * The recordings on the landing page, served from /public/landing. They are made with the
@@ -11,7 +11,36 @@ const SITE_VIDEOS: Record<string, string> = {
   'functional-med.de': 'fm',
   'bloommothers.de': 'bloom',
   'agenturartz.de': 'artz',
+  'intellipaas.io': 'ip',
 };
+
+/**
+ * Our own websites in the hero reel, after the clients (17 Dec 2026). They have no review, so
+ * they are not showcase entries (publishing one needs a review and the owner's agreement); the
+ * reel shows the name and the link instead of a quote. A showcase entry for the same domain
+ * takes its place.
+ */
+export const OWN_SITES: ShowcaseItem[] = [
+  {
+    id: 'own-intellipaas',
+    site_url: 'https://intellipaas.io',
+    business_name: 'IntelliPaaS',
+    owner_name: '',
+    owner_title: '',
+    quote: '',
+    quote_en: '',
+    owner_title_en: '',
+    photo_path: null,
+    screenshot_path: null,
+    screenshot_at: null,
+    consent_at: null,
+    consent_by: null,
+    published: true,
+    sort: 1000,
+    updated_at: null,
+    updated_by: null,
+  },
+];
 
 export interface SiteVideo {
   src: string;

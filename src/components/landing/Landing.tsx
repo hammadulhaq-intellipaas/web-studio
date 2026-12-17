@@ -4,7 +4,7 @@ import Image from 'next/image';
 import NextLink from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { normalizeSiteUrl, type ShowcaseItem } from '@/lib/showcase/shared';
+import { normalizeSiteUrl, siteDomain, type ShowcaseItem } from '@/lib/showcase/shared';
 import type { Catalog, Locale } from '@/lib/types';
 import { lt, pickLocale } from '@/lib/types';
 import { LEISURE } from '@/lib/questions';
@@ -12,6 +12,7 @@ import { useFunnel } from '@/stores/funnel';
 import { SANS_STACK } from '@/components/funnel/tokens';
 import { LanguageToggle } from '@/components/funnel/Header';
 import { HeroReel } from './HeroReel';
+import { OWN_SITES } from './media';
 import { ProcessFilm } from './ProcessFilm';
 import { Arrow, Words } from './Testimonial';
 import { container, D, eyebrow, h2, primaryButton, secondaryButton } from './theme';
@@ -65,7 +66,9 @@ export function Landing({
   // On the leisure view every start skips the industry choice.
   const startHere = () => start(leisureView ? LEISURE : undefined);
 
-  const projects = showcase.filter((i) => normalizeSiteUrl(i.site_url));
+  const clientSites = showcase.filter((i) => normalizeSiteUrl(i.site_url));
+  const shown = new Set(clientSites.map((i) => siteDomain(normalizeSiteUrl(i.site_url)!)));
+  const projects = [...clientSites, ...OWN_SITES.filter((i) => !shown.has(siteDomain(normalizeSiteUrl(i.site_url)!)))];
   // Venues see only reviews with a business behind them (brief, 15 Dec 2026).
   const quotesOnly = showcase.filter((i) => !normalizeSiteUrl(i.site_url) && (!leisureView || i.business_name.trim()));
   const band = hasLeisure && <LeisureBand onStart={() => start(LEISURE)} />;

@@ -157,7 +157,12 @@ export function HeroReel({ items }: { items: ShowcaseItem[] }) {
       </div>
 
       <figure key={item.id} className="ld-fade" style={{ margin: '18px 0 0' }}>
-        <Words item={item} size="md" />
+        {item.quote.trim() ? (
+          <Words item={item} size="md" />
+        ) : (
+          // Our own sites have no review: just the name, never empty quote marks.
+          <figcaption style={{ fontSize: 17, fontWeight: 600, color: D.head }}>{name}</figcaption>
+        )}
         <div style={{ marginTop: 16 }}>
           <Visit item={item} />
         </div>

@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import { chromium, INIT, openRecorder } from './recorder.mjs';
 const [, , which, mode] = process.argv;
-// Each stop: scroll to an element (or y), taking `ms`, then hold `hold` ms.
+// Each stop: scroll to an element (`sel`), the section holding a heading (`head`) or a y,
+// taking `ms`, then hold `hold` ms.
 const SITES = {
   fm: { url: 'https://functional-med.de/', store: ['fm-analytics-consent', 'denied'], skip: 3600, intro: 0, stops: [
     { y: 0, ms: 0, hold: 4700 }, { sel: '#bereiche', off: -40, ms: 2200, hold: 1500 }, { sel: '#haus', ms: 2200, hold: 1600 },
@@ -16,13 +17,32 @@ const SITES = {
   da: { url: 'https://www.agenturartz.de/', store: ['artz-consent', 'necessary'], intro: 0, stops: [
     { y: 0, ms: 0, hold: 2400 }, { y: 800, ms: 2200, hold: 1500 }, { y: 1900, ms: 2400, hold: 1700 },
     { y: 2700, ms: 2000, hold: 1600 }, { y: 3150, ms: 1800, hold: 1800 } ] },
+  // Our own site (17 Dec 2026): cookie consent is a cookie, and the announcement bar is
+  // dismissed by its key (data-dismiss-key on .site-banner; update it if the bar changes).
+  ip: { url: 'https://www.intellipaas.io/', locale: 'en-US', store: ['banner-dismissed', '2026-11-27T12:22:02Z'],
+    cookies: [{ name: 'ip_consent', value: 'v1.a0', domain: '.intellipaas.io', path: '/' }], intro: 0,
+    // The handbook video has preload=none and only loads on play(), which the recorder
+    // replaces; without this it never becomes ready and the recording waits for it forever.
+    init: () => {
+      const P = HTMLMediaElement.prototype;
+      const play = P.play;
+      P.play = function () {
+        if (this.readyState === 0 && this.preload === 'none') { this.preload = 'auto'; this.load(); }
+        return play.call(this);
+      };
+    },
+    stops: [
+    { y: 0, ms: 0, hold: 5000 }, { head: 'Specialists work as a team', ms: 2000, hold: 1500 }, { sel: '#mapper', ms: 2000, hold: 1600 },
+    { sel: '#permissions', ms: 2200, hold: 1600 }, { head: 'Ask the handbook', ms: 2200, hold: 1900 } ] },
 };
 const s = SITES[which];
 const b = await chromium.launch({ args: ['--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'] });
-const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.25, locale: 'de-DE' });
+const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.25, locale: s.locale ?? 'de-DE' });
+if (s.cookies) await ctx.addCookies(s.cookies);
 const page = await ctx.newPage();
 await page.clock.install({ time: new Date('2026-12-15T10:00:00Z') });
 await page.addInitScript(INIT);
+if (s.init) await page.addInitScript(s.init);
 await page.addInitScript(([k, v]) => { try { localStorage.setItem(k, v); } catch {} }, s.store);
 await page.goto(s.url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(3000);
 fs.mkdirSync('.tmp/landing-video', { recursive: true });
@@ -37,8 +57,11 @@ await rec.idle(300 + (s.skip ?? 0));
 if (s.intro) await rec.hold(s.intro);
 for (const st of (mode === 'intro' ? s.stops.slice(0, 1) : s.stops)) {
   if (st.ms) {
-    const y = st.sel ? await page.evaluate(([q, off]) => { const e = document.querySelector(q); return e ? e.getBoundingClientRect().top + scrollY + off : null; }, [st.sel, st.off ?? 0]) : st.y;
-    if (y == null) { console.log('missing', st.sel); continue; }
+    const y = st.sel || st.head ? await page.evaluate(([q, head, off]) => {
+      const e = q ? document.querySelector(q) : [...document.querySelectorAll('h1, h2')].find((h) => h.textContent.includes(head))?.closest('section');
+      return e ? e.getBoundingClientRect().top + scrollY + off : null;
+    }, [st.sel, st.head, st.off ?? 0]) : st.y;
+    if (y == null) { console.log('missing', st.sel ?? st.head); continue; }
     await rec.scrollTo(Math.min(y, H - 800), st.ms);
   }
   await rec.hold(st.hold);
