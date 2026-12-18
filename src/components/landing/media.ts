@@ -68,3 +68,11 @@ export const PROCESS_FILM: Record<Locale, SiteVideo & { chapters: number[] }> = 
   de: { src: '/landing/process-de.mp4', poster: '/landing/process-de.webp', chapters: [0, 9.8, 20.8, 26.5, 36.9, 47.9] },
   en: { src: '/landing/process-en.mp4', poster: '/landing/process-en.webp', chapters: [0, 9.8, 20.7, 26.4, 36.9, 47.9] },
 };
+
+/**
+ * The park map example in the leisure section (18 Dec 2026): an interactive map with a
+ * plan-your-visit route and a custom checkout, from a venue Matt shared. The venue's name must
+ * not show anywhere in it, so the recording is cropped or blurred before it goes here. Null
+ * until the recording exists; the section then shows without it.
+ */
+export const LEISURE_DEMO: SiteVideo | null = null;

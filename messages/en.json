@@ -19,7 +19,7 @@
     "title": "Who are you?",
     "sub": "Choose your industry — we'll suggest suitable options.",
     "hints": {
-      "leisure": "Trampoline parks, play centres, escape rooms, bowling, waterparks, karting, mini golf, farm parks, roller rinks, museums"
+      "leisure": "Parks, play centres, escape rooms and more"
     }
   },
   "questions": {
@@ -151,17 +151,17 @@
     "bookingSystem": {
       "title": "Which booking system do you use?",
       "opts": {
-        "roller": "Roller",
-        "switching": "We're switching to Roller",
+        "roller": "ROLLER",
+        "switching": "We're switching to ROLLER",
         "other": "Another system"
       }
     },
     "bookingMode": {
       "title": "How should guests book on your site?",
-      "hint": "Bookings and payments stay in Roller either way. A custom journey is designed in your brand and scoped with you.",
+      "hint": "Bookings and payments always stay in ROLLER.",
       "opts": {
-        "link": "Link to our Roller checkout",
-        "embed": "Roller checkout embedded in the site",
+        "link": "Link to our ROLLER checkout",
+        "embed": "ROLLER checkout embedded in the site",
         "custom": "Custom booking journey in our brand"
       }
     },
@@ -186,7 +186,7 @@
     },
     "features": {
       "title": "Which visitor features do you want?",
-      "hint": "A park map is designed for your venue and scoped with you.",
+      "hint": "Park maps are designed for your venue.",
       "opts": {
         "map": "Interactive park map",
         "visit": "Plan your visit page",
@@ -207,7 +207,7 @@
     "referral": {
       "title": "Referred by",
       "opts": {
-        "roller": "Roller"
+        "roller": "ROLLER"
       }
     }
   },
@@ -890,7 +890,7 @@
       "sub": "Answer a few questions about your business. You see right away which package fits and what it costs. No obligation, no sign-up.",
       "cta": "Configure a quote",
       "secondary": "See how it works",
-      "subLeisure": "For trampoline parks, play centres, escape rooms and every other venue that sells through Roller. Your site is built around your Roller checkout and connected to the systems you already run."
+      "subLeisure": "For trampoline parks, play centres, escape rooms and every other venue that sells through ROLLER. Your site is built around your ROLLER checkout and connected to the systems you already run."
     },
     "reel": {
       "label": "Our clients and their websites",
@@ -947,7 +947,7 @@
     "company": {
       "eyebrow": "Behind Web Studio",
       "title": "Part of IntelliPaaS.",
-      "body": "The same team connects your website to the systems your business already runs: booking systems like Roller, accounting, CRM, email marketing and WhatsApp. A booking, a sale or a new contact lands where it belongs, without anyone typing it in twice.",
+      "body": "The same team connects your website to the systems your business already runs: booking systems like ROLLER, accounting, CRM, email marketing and WhatsApp. A booking, a sale or a new contact lands where it belongs, without anyone typing it in twice.",
       "link": "Visit intellipaas.io",
       "factsTitle": "Included with every website"
     },
@@ -956,13 +956,17 @@
       "sub": "We preselect answers that fit. You can change all of them."
     },
     "leisure": {
-      "eyebrow": "Leisure & attractions",
-      "title": "Websites for leisure venues, built around your Roller checkout.",
-      "intro": "Bookings and payments stay in Roller. We build the site around it, so guests get from your homepage to a booked session in a few clicks.",
+      "eyebrow": "Leisure & attractions · for ROLLER venues",
+      "title": "Websites for leisure venues, built around your <hl>ROLLER checkout</hl>.",
+      "intro": "Bookings and payments stay in ROLLER. We build the site around it, so guests get from your homepage to a booked session in a few clicks.",
       "items": [
         {
           "title": "Branded booking journey",
-          "body": "Tickets, memberships, parties and gift cards through your own Roller checkout, in your brand."
+          "body": "Tickets, memberships, parties and gift cards through your own ROLLER checkout, in your brand."
+        },
+        {
+          "title": "Interactive park maps",
+          "body": "Guests explore your park on a map, plan their visit and book each attraction straight from it through a custom ROLLER checkout."
         },
         {
           "title": "Party and group builder",
@@ -970,7 +974,7 @@
         },
         {
           "title": "Plan your visit",
-          "body": "Interactive park map, opening hours, weather, safety rules and FAQs."
+          "body": "Opening hours, weather, safety rules and FAQs."
         },
         {
           "title": "Connected venue",
@@ -978,13 +982,14 @@
         }
       ],
       "growth": "And to fill your sessions: with GEO your venue is the answer when guests ask ChatGPT for the best trampoline park nearby. Google and Meta ads help in quiet weeks and at seasonal peaks.",
-      "cta": "Configure a quote for your venue"
+      "cta": "Configure a quote for your venue",
+      "demo": "Example: an interactive park map with a plan-your-visit route and checkout"
     }
   },
   "meta": {
     "title": "IntelliPaaS Web Studio",
     "description": "Your new website at a fixed price, configured in a few minutes.",
     "leisureTitle": "Websites for leisure venues | IntelliPaaS Web Studio",
-    "leisureDescription": "Websites for leisure venues, built around your Roller checkout. Fixed price, live in about six weeks."
+    "leisureDescription": "Websites for leisure venues, built around your ROLLER checkout. Fixed price, live in about six weeks."
   }
 }

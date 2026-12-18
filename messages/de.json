@@ -19,7 +19,7 @@
     "title": "Wer sind Sie?",
     "sub": "Wählen Sie Ihre Branche — wir schlagen passende Optionen vor.",
     "hints": {
-      "leisure": "Trampolinparks, Indoorspielplätze, Escape Rooms, Bowling, Wasserparks, Kartbahnen, Minigolf, Erlebnishöfe, Rollschuhbahnen, Museen"
+      "leisure": "Parks, Indoorspielplätze, Escape Rooms und mehr"
     }
   },
   "questions": {
@@ -151,17 +151,17 @@
     "bookingSystem": {
       "title": "Welches Buchungssystem nutzen Sie?",
       "opts": {
-        "roller": "Roller",
-        "switching": "Wir wechseln zu Roller",
+        "roller": "ROLLER",
+        "switching": "Wir wechseln zu ROLLER",
         "other": "Ein anderes System"
       }
     },
     "bookingMode": {
       "title": "Wie sollen Gäste auf Ihrer Website buchen?",
-      "hint": "Buchung und Zahlung bleiben in jedem Fall in Roller. Eine eigene Buchungsstrecke gestalten wir in Ihrem Design und stimmen den Umfang mit Ihnen ab.",
+      "hint": "Buchung und Zahlung bleiben immer in ROLLER.",
       "opts": {
-        "link": "Link zu unserem Roller-Checkout",
-        "embed": "Roller-Checkout in die Website eingebettet",
+        "link": "Link zu unserem ROLLER-Checkout",
+        "embed": "ROLLER-Checkout in die Website eingebettet",
         "custom": "Eigene Buchungsstrecke in unserem Design"
       }
     },
@@ -186,7 +186,7 @@
     },
     "features": {
       "title": "Welche Funktionen für Besucher wünschen Sie?",
-      "hint": "Den Parkplan gestalten wir für Ihren Betrieb und stimmen den Umfang mit Ihnen ab.",
+      "hint": "Parkpläne gestalten wir für Ihren Betrieb.",
       "opts": {
         "map": "Interaktiver Parkplan",
         "visit": "Seite „Besuch planen“",
@@ -207,7 +207,7 @@
     "referral": {
       "title": "Empfohlen von",
       "opts": {
-        "roller": "Roller"
+        "roller": "ROLLER"
       }
     }
   },
@@ -890,7 +890,7 @@
       "sub": "Beantworten Sie ein paar Fragen zu Ihrem Unternehmen. Sie sehen sofort, welches Paket passt und was es kostet. Unverbindlich und ohne Anmeldung.",
       "cta": "Angebot konfigurieren",
       "secondary": "Ablauf ansehen",
-      "subLeisure": "Für Trampolinparks, Indoorspielplätze, Escape Rooms und alle anderen Freizeitbetriebe, die über Roller verkaufen. Ihre Website wird rund um Ihren Roller-Checkout gebaut und mit den Systemen verbunden, die Sie schon nutzen."
+      "subLeisure": "Für Trampolinparks, Indoorspielplätze, Escape Rooms und alle anderen Freizeitbetriebe, die über ROLLER verkaufen. Ihre Website wird rund um Ihren ROLLER-Checkout gebaut und mit den Systemen verbunden, die Sie schon nutzen."
     },
     "reel": {
       "label": "Unsere Kunden und ihre Websites",
@@ -947,7 +947,7 @@
     "company": {
       "eyebrow": "Hinter Web Studio",
       "title": "Ein Angebot von IntelliPaaS.",
-      "body": "Dasselbe Team verbindet Ihre Website mit den Systemen, die Ihr Unternehmen schon nutzt: Buchungssysteme wie Roller, Buchhaltung, CRM, E-Mail-Marketing und WhatsApp. Eine Buchung, ein Verkauf oder ein neuer Kontakt landet dort, wo er hingehört, ohne dass ihn jemand zweimal eintippt.",
+      "body": "Dasselbe Team verbindet Ihre Website mit den Systemen, die Ihr Unternehmen schon nutzt: Buchungssysteme wie ROLLER, Buchhaltung, CRM, E-Mail-Marketing und WhatsApp. Eine Buchung, ein Verkauf oder ein neuer Kontakt landet dort, wo er hingehört, ohne dass ihn jemand zweimal eintippt.",
       "link": "intellipaas.io ansehen",
       "factsTitle": "Bei jeder Website dabei"
     },
@@ -956,13 +956,17 @@
       "sub": "Wir wählen passende Antworten für Sie vor. Sie können alles ändern."
     },
     "leisure": {
-      "eyebrow": "Freizeit & Attraktionen",
-      "title": "Websites für Freizeitbetriebe, gebaut rund um Ihren Roller-Checkout.",
-      "intro": "Buchungen und Zahlungen bleiben in Roller. Wir bauen die Website darum herum, damit Gäste in wenigen Klicks von Ihrer Startseite zur gebuchten Session kommen.",
+      "eyebrow": "Freizeit & Attraktionen · für ROLLER-Betriebe",
+      "title": "Websites für Freizeitbetriebe, gebaut rund um Ihren <hl>ROLLER-Checkout</hl>.",
+      "intro": "Buchungen und Zahlungen bleiben in ROLLER. Wir bauen die Website darum herum, damit Gäste in wenigen Klicks von Ihrer Startseite zur gebuchten Session kommen.",
       "items": [
         {
           "title": "Buchung in Ihrem Design",
-          "body": "Tickets, Mitgliedschaften, Partys und Gutscheine über Ihren eigenen Roller-Checkout, in Ihrem Design."
+          "body": "Tickets, Mitgliedschaften, Partys und Gutscheine über Ihren eigenen ROLLER-Checkout, in Ihrem Design."
+        },
+        {
+          "title": "Interaktive Parkpläne",
+          "body": "Gäste erkunden Ihren Park auf einer Karte, planen ihren Besuch und buchen jede Attraktion direkt dort über einen eigenen ROLLER-Checkout."
         },
         {
           "title": "Partys und Gruppen",
@@ -970,7 +974,7 @@
         },
         {
           "title": "Besuch planen",
-          "body": "Interaktiver Parkplan, Öffnungszeiten, Wetter, Sicherheitsregeln und FAQ."
+          "body": "Öffnungszeiten, Wetter, Sicherheitsregeln und FAQ."
         },
         {
           "title": "Vernetzter Betrieb",
@@ -978,13 +982,14 @@
         }
       ],
       "growth": "Und damit Ihre Sessions voll werden: Mit GEO ist Ihr Betrieb die Antwort, wenn Gäste ChatGPT nach dem besten Trampolinpark in der Nähe fragen. Google- und Meta-Ads helfen in ruhigen Wochen und zu Saisonspitzen.",
-      "cta": "Angebot für Ihren Betrieb konfigurieren"
+      "cta": "Angebot für Ihren Betrieb konfigurieren",
+      "demo": "Beispiel: interaktiver Parkplan mit Besuchsplanung und Checkout"
     }
   },
   "meta": {
     "title": "IntelliPaaS Web Studio",
     "description": "Ihre neue Website zum Festpreis, in wenigen Minuten konfiguriert.",
     "leisureTitle": "Websites für Freizeitbetriebe | IntelliPaaS Web Studio",
-    "leisureDescription": "Websites für Freizeitbetriebe, gebaut rund um Ihren Roller-Checkout. Festpreis, live in etwa sechs Wochen."
+    "leisureDescription": "Websites für Freizeitbetriebe, gebaut rund um Ihren ROLLER-Checkout. Festpreis, live in etwa sechs Wochen."
   }
 }

@@ -12,7 +12,7 @@ import { useFunnel } from '@/stores/funnel';
 import { SANS_STACK } from '@/components/funnel/tokens';
 import { LanguageToggle } from '@/components/funnel/Header';
 import { HeroReel } from './HeroReel';
-import { OWN_SITES } from './media';
+import { LEISURE_DEMO, OWN_SITES } from './media';
 import { ProcessFilm } from './ProcessFilm';
 import { Arrow, PullQuote } from './Testimonial';
 import { container, D, eyebrow, h2, primaryButton, secondaryButton } from './theme';
@@ -260,38 +260,80 @@ function Hero({ onStart, projects, leisure }: { onStart: () => void; projects: S
 
 /* ------------------------------------------------------------------ leisure venues */
 
+/** The intellipaas.io hero colours, cyan to lilac: they mark the one partner section. */
+const PARTNER_GRADIENT = 'linear-gradient(90deg, #8FE3F2 0%, #B8C3FF 50%, #D9BBFF 100%)';
+
 /**
- * For leisure venues on Roller (brief of 15 Dec 2026): what the site does for them, in plain
+ * For leisure venues on ROLLER (brief of 15 Dec 2026): what the site does for them, in plain
  * words, as a list next to the heading like the packages, not a row of cards. Payments always
- * run through Roller, so nothing here may suggest we take them. No Roller logo until Roller
- * has approved how we show their name.
+ * run through ROLLER, so nothing here may suggest we take them. No ROLLER logo until ROLLER
+ * has approved how we show their name. The brand is written in capitals everywhere (18 Dec).
+ *
+ * It sits on its own lifted panel with the intellipaas.io colours, so it stands out from the
+ * plain sections around it (18 Dec 2026). The park map example shows once its recording is
+ * in media.ts; it comes from a real venue whose name must never show.
  */
 function LeisureBand({ onStart }: { onStart: () => void }) {
   const t = useTranslations('landing.leisure');
   const items = t.raw('items') as { title: string; body: string }[];
 
   return (
-    <section id="leisure" data-testid="landing-leisure" style={{ borderTop: `1px solid ${D.edge}` }}>
-      <div className="ld-split" style={{ ...container, display: 'grid', gridTemplateColumns: 'minmax(0, 0.9fr) minmax(0, 1.4fr)', gap: 'clamp(32px, 5vw, 72px)', padding: 'clamp(48px, 6vw, 80px) 24px' }}>
-        <div>
-          <p style={eyebrow}>{t('eyebrow')}</p>
-          <h2 style={h2}>{t('title')}</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('intro')}</p>
-          <button onClick={onStart} className="ld-primary" style={{ ...primaryButton, marginTop: 30 }} data-testid="landing-leisure-start">
-            {t('cta')}
-          </button>
+    <section id="leisure" data-testid="landing-leisure" style={{ ...container, padding: 'clamp(40px, 5vw, 64px) 24px' }}>
+      <div
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          borderRadius: 10,
+          border: '1px solid rgba(184, 195, 255, 0.22)',
+          background: 'radial-gradient(90% 70% at 100% 0%, rgba(143, 227, 242, 0.07), transparent 60%), #15112A',
+        }}
+      >
+        <span aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: PARTNER_GRADIENT }} />
+        <div className="ld-split" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.9fr) minmax(0, 1.4fr)', gap: 'clamp(32px, 5vw, 72px)', padding: 'clamp(28px, 4.5vw, 56px)' }}>
+          <div>
+            <p style={{ ...eyebrow, color: D.accent }}>{t('eyebrow')}</p>
+            <h2 style={h2}>
+              {t.rich('title', {
+                hl: (chunks) => (
+                  <span style={{ background: PARTNER_GRADIENT, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>{chunks}</span>
+                ),
+              })}
+            </h2>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('intro')}</p>
+            <button onClick={onStart} className="ld-primary" style={{ ...primaryButton, marginTop: 30 }} data-testid="landing-leisure-start">
+              {t('cta')}
+            </button>
+          </div>
+          <div>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: `1px solid ${D.edge}` }}>
+              {items.map((item) => (
+                <li key={item.title} style={{ padding: '20px 0', borderBottom: `1px solid ${D.edge}` }}>
+                  <div style={{ fontSize: 18.5, fontWeight: 650, color: D.head }}>{item.title}</div>
+                  <div style={{ fontSize: 14.5, lineHeight: 1.55, color: D.body, marginTop: 6 }}>{item.body}</div>
+                </li>
+              ))}
+            </ul>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('growth')}</p>
+          </div>
         </div>
-        <div>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: `1px solid ${D.edge}` }}>
-            {items.map((item) => (
-              <li key={item.title} style={{ padding: '22px 0', borderBottom: `1px solid ${D.edge}` }}>
-                <div style={{ fontSize: 19, fontWeight: 650, color: D.head }}>{item.title}</div>
-                <div style={{ fontSize: 14.5, lineHeight: 1.55, color: D.body, marginTop: 6 }}>{item.body}</div>
-              </li>
-            ))}
-          </ul>
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('growth')}</p>
-        </div>
+        {LEISURE_DEMO && (
+          <figure data-testid="landing-leisure-demo" style={{ margin: 0, padding: '0 clamp(28px, 4.5vw, 56px) clamp(28px, 4.5vw, 56px)' }}>
+            <div style={{ position: 'relative', aspectRatio: '16 / 10', borderRadius: 8, overflow: 'hidden', border: `1px solid ${D.edge}`, background: D.raised }}>
+              <video
+                src={LEISURE_DEMO.src}
+                poster={LEISURE_DEMO.poster}
+                muted
+                playsInline
+                autoPlay
+                loop
+                preload="none"
+                aria-label={t('demo')}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+            <figcaption style={{ fontSize: 13.5, color: D.muted, marginTop: 12 }}>{t('demo')}</figcaption>
+          </figure>
+        )}
       </div>
     </section>
   );
