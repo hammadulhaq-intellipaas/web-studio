@@ -70,9 +70,13 @@ export const PROCESS_FILM: Record<Locale, SiteVideo & { chapters: number[] }> = 
 };
 
 /**
- * The park map example in the leisure section (18 Dec 2026): an interactive map with a
- * plan-your-visit route and a custom checkout, from a venue Matt shared. The venue's name must
- * not show anywhere in it, so the recording is cropped or blurred before it goes here. Null
- * until the recording exists; the section then shows without it.
+ * The park map example in the leisure section (19 Dec 2026): an interactive park map, a
+ * plan-your-visit page and the ticket checkout, from a redesign Matt shared of a real water
+ * park. The venue must not be recognisable: scripts/landing-video/rec-park.mjs swaps its logo,
+ * name, address, phone and email for placeholders before recording, and stops if any is left.
  */
-export const LEISURE_DEMO: SiteVideo | null = null;
+export const LEISURE_DEMO: SiteRecording | null = {
+  src: '/landing/leisure-park.mp4',
+  small: '/landing/leisure-park-sm.mp4',
+  poster: '/landing/leisure-park.webp',
+};

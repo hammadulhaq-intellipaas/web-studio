@@ -12,6 +12,7 @@ import { useFunnel } from '@/stores/funnel';
 import { SANS_STACK } from '@/components/funnel/tokens';
 import { LanguageToggle } from '@/components/funnel/Header';
 import { HeroReel } from './HeroReel';
+import { LeisureDemo } from './LeisureDemo';
 import { LEISURE_DEMO, OWN_SITES } from './media';
 import { ProcessFilm } from './ProcessFilm';
 import { Arrow, PullQuote } from './Testimonial';
@@ -270,8 +271,8 @@ const PARTNER_GRADIENT = 'linear-gradient(90deg, #8FE3F2 0%, #B8C3FF 50%, #D9BBF
  * has approved how we show their name. The brand is written in capitals everywhere (18 Dec).
  *
  * It sits on its own lifted panel with the intellipaas.io colours, so it stands out from the
- * plain sections around it (18 Dec 2026). The park map example shows once its recording is
- * in media.ts; it comes from a real venue whose name must never show.
+ * plain sections around it (18 Dec 2026). Under it, the park map example (19 Dec): a
+ * recording of a real venue's redesign, with every trace of the venue's name removed.
  */
 function LeisureBand({ onStart }: { onStart: () => void }) {
   const t = useTranslations('landing.leisure');
@@ -316,24 +317,7 @@ function LeisureBand({ onStart }: { onStart: () => void }) {
             <p style={{ fontSize: 15, lineHeight: 1.6, color: D.body, margin: '22px 0 0' }}>{t('growth')}</p>
           </div>
         </div>
-        {LEISURE_DEMO && (
-          <figure data-testid="landing-leisure-demo" style={{ margin: 0, padding: '0 clamp(28px, 4.5vw, 56px) clamp(28px, 4.5vw, 56px)' }}>
-            <div style={{ position: 'relative', aspectRatio: '16 / 10', borderRadius: 8, overflow: 'hidden', border: `1px solid ${D.edge}`, background: D.raised }}>
-              <video
-                src={LEISURE_DEMO.src}
-                poster={LEISURE_DEMO.poster}
-                muted
-                playsInline
-                autoPlay
-                loop
-                preload="none"
-                aria-label={t('demo')}
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-              />
-            </div>
-            <figcaption style={{ fontSize: 13.5, color: D.muted, marginTop: 12 }}>{t('demo')}</figcaption>
-          </figure>
-        )}
+        {LEISURE_DEMO && <LeisureDemo demo={LEISURE_DEMO} label={t('demo')} />}
       </div>
     </section>
   );
