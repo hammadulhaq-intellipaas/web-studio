@@ -21,7 +21,8 @@ export function LanguagePills({
         key={target}
         type="button"
         onClick={() => onChange(target)}
-        aria-label={target === 'de' ? 'Deutsch' : 'English'}
+        // The name starts with the visible "DE" / "EN", so voice control users can say what they see.
+        aria-label={target === 'de' ? 'DE, Deutsch' : 'EN, English'}
         aria-pressed={active}
         style={{
           fontFamily: 'inherit',

@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
 import { getExchangeRate } from './exchange-rate';
 import type {
@@ -25,9 +26,26 @@ function anonClient() {
 }
 
 /** Loads the full public catalog. Cached per request; pages revalidate on admin edits. */
-export const getCatalog = cache(async (): Promise<Catalog> => {
+export const getCatalog = cache(async (): Promise<Catalog> => ({ ...(await readCatalog()), eurToUsdRate: await getExchangeRate() }));
+
+/** The tag on the cached catalog: admin catalog edits clear it (src/app/admin/catalog/actions.ts). */
+export const CATALOG_TAG = 'catalog';
+
+/**
+ * The catalog for the public pages, kept for a minute between visits instead of being read on
+ * every one: the database is far from the server, and the reads were most of the time before
+ * the first byte (PageSpeed, 18 Dec 2026). Admin edits clear it at once; changes made
+ * elsewhere, like a migration, show within a minute.
+ */
+export const getPublicCatalog = cache(async (): Promise<Catalog> => ({
+  ...(await readCachedCatalog()),
+  eurToUsdRate: await getExchangeRate(),
+}));
+
+const readCachedCatalog = unstable_cache(() => readCatalog(), ['public-catalog'], { revalidate: 60, tags: [CATALOG_TAG] });
+
+async function readCatalog(): Promise<Omit<Catalog, 'eurToUsdRate'>> {
   const supabase = anonClient();
-  const eurToUsdRate = await getExchangeRate();
 
   const [bundles, categories, addons, care, cf, support, personas, settings, bundleRules, addonRules, legalPages] =
     await Promise.all([
@@ -80,6 +98,5 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
     defaultCarePlan: String(settingsMap.default_care_plan ?? 'plus'),
     defaultCloudflarePlan: String(settingsMap.default_cloudflare_plan ?? 'shield'),
     aiBundleCategory: String(settingsMap.ai_bundle_category ?? 'ki'),
-    eurToUsdRate,
   };
-});
+}

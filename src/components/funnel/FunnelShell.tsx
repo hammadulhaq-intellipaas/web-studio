@@ -1,22 +1,26 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import { SANS_STACK } from '@/components/funnel/tokens';
 import type { ShowcaseItem } from '@/lib/showcase/shared';
 import type { Catalog } from '@/lib/types';
 import { useFunnel } from '@/stores/funnel';
 import { CatalogProvider } from './CatalogContext';
 import { useSessionSync } from './useSessionSync';
-import { Header } from './Header';
-import { Footer } from './Footer';
 import { Landing, type LandingView } from '@/components/landing/Landing';
-import { PersonaStep } from './PersonaStep';
-import { QuestionsStep } from './QuestionsStep';
-import { ConfiguratorStep } from './ConfiguratorStep';
-import { LeadStep } from './LeadStep';
-import { DoneScreen } from './DoneScreen';
-import { QuoteBanner } from './QuoteBanner';
-import { UnsavedChangesBar } from './UnsavedChangesBar';
+
+// The configurator only shows after the visitor starts it, so its code loads then and not with
+// the landing page (PageSpeed, 18 Dec 2026: it was most of the unused script on first load).
+const Header = dynamic(() => import('./Header').then((m) => m.Header));
+const Footer = dynamic(() => import('./Footer').then((m) => m.Footer));
+const PersonaStep = dynamic(() => import('./PersonaStep').then((m) => m.PersonaStep));
+const QuestionsStep = dynamic(() => import('./QuestionsStep').then((m) => m.QuestionsStep));
+const ConfiguratorStep = dynamic(() => import('./ConfiguratorStep').then((m) => m.ConfiguratorStep));
+const LeadStep = dynamic(() => import('./LeadStep').then((m) => m.LeadStep));
+const DoneScreen = dynamic(() => import('./DoneScreen').then((m) => m.DoneScreen));
+const QuoteBanner = dynamic(() => import('./QuoteBanner').then((m) => m.QuoteBanner));
+const UnsavedChangesBar = dynamic(() => import('./UnsavedChangesBar').then((m) => m.UnsavedChangesBar));
 
 export function FunnelShell({
   catalog,
@@ -47,6 +51,18 @@ export function FunnelShell({
   useEffect(() => {
     if (referral) setReferral(referral);
   }, [referral, setReferral]);
+  // Fetch the configurator's code once the page is idle, so "start" still opens it at once.
+  useEffect(() => {
+    const warm = () => {
+      void import('./PersonaStep');
+      void import('./QuestionsStep');
+      void import('./Header');
+    };
+    const later = () => window.setTimeout(warm, 1500);
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
+    return () => window.removeEventListener('load', later);
+  }, []);
   // Avoid hydration mismatches: the persisted store only exists client-side,
   // so the server (and first client render) always shows the intro.
   const hydrated = useSyncExternalStore(

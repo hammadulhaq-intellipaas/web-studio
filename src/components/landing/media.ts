@@ -47,11 +47,16 @@ export interface SiteVideo {
   poster: string;
 }
 
-export function siteVideo(siteUrl: string | null | undefined): SiteVideo | null {
+/** A site recording also comes as a 640 px copy for phones (`-sm`, made with ffmpeg). */
+export interface SiteRecording extends SiteVideo {
+  small: string;
+}
+
+export function siteVideo(siteUrl: string | null | undefined): SiteRecording | null {
   const url = normalizeSiteUrl(siteUrl ?? '');
   if (!url) return null;
   const key = SITE_VIDEOS[siteDomain(url)];
-  return key ? { src: `/landing/site-${key}.mp4`, poster: `/landing/site-${key}.jpg` } : null;
+  return key ? { src: `/landing/site-${key}.mp4`, small: `/landing/site-${key}-sm.mp4`, poster: `/landing/site-${key}.jpg` } : null;
 }
 
 /**
@@ -60,6 +65,6 @@ export function siteVideo(siteUrl: string | null | undefined): SiteVideo | null 
  * starts, in the order of `landing.process.steps`; they come from the recorder's scene list.
  */
 export const PROCESS_FILM: Record<Locale, SiteVideo & { chapters: number[] }> = {
-  de: { src: '/landing/process-de.mp4', poster: '/landing/process-de.jpg', chapters: [0, 9.8, 20.8, 26.5, 36.9, 47.9] },
-  en: { src: '/landing/process-en.mp4', poster: '/landing/process-en.jpg', chapters: [0, 9.8, 20.7, 26.4, 36.9, 47.9] },
+  de: { src: '/landing/process-de.mp4', poster: '/landing/process-de.webp', chapters: [0, 9.8, 20.8, 26.5, 36.9, 47.9] },
+  en: { src: '/landing/process-en.mp4', poster: '/landing/process-en.webp', chapters: [0, 9.8, 20.7, 26.4, 36.9, 47.9] },
 };

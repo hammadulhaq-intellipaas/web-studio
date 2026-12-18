@@ -14,7 +14,7 @@ import { LanguageToggle } from '@/components/funnel/Header';
 import { HeroReel } from './HeroReel';
 import { OWN_SITES } from './media';
 import { ProcessFilm } from './ProcessFilm';
-import { Arrow, Words } from './Testimonial';
+import { Arrow, PullQuote } from './Testimonial';
 import { container, D, eyebrow, h2, primaryButton, secondaryButton } from './theme';
 
 /**
@@ -343,12 +343,10 @@ function Packages({ catalog, onStart }: { catalog: Catalog; onStart: () => void 
 /** Clients we have no website to show for (yet): their words, under the process film. */
 function Quotes({ quotes }: { quotes: ShowcaseItem[] }) {
   return (
-    <section style={{ ...container, padding: '0 24px clamp(32px, 4vw, 48px)' }}>
-      <div className="ld-split" style={{ display: 'grid', gridTemplateColumns: quotes.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 20 }}>
+    <section data-testid="landing-quotes" style={{ ...container, padding: 'clamp(16px, 3vw, 32px) 24px clamp(48px, 6vw, 80px)' }}>
+      <div style={{ display: 'grid', gap: 'clamp(40px, 5vw, 64px)' }}>
         {quotes.map((q) => (
-          <figure key={q.id} style={{ margin: 0, padding: 'clamp(24px, 3vw, 36px)', background: D.raised, border: `1px solid ${D.edge}`, borderRadius: 8, maxWidth: quotes.length > 1 ? undefined : 760 }}>
-            <Words item={q} size="md" />
-          </figure>
+          <PullQuote key={q.id} item={q} />
         ))}
       </div>
     </section>

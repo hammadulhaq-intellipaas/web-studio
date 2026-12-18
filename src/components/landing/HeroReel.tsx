@@ -21,12 +21,20 @@ const STILL_MS = 9000;
  *
  * With "reduce motion" set, nothing plays or moves by itself: the recording shows its first
  * frame and has its own play button.
+ *
+ * Loading (PageSpeed, 18 Dec 2026): the first thing painted is the recording's still, as a
+ * sized image fetched first. The recording itself starts loading only after the page has, so
+ * it does not hold up the page's own code; phones get a smaller copy of it.
  */
 export function HeroReel({ items }: { items: ShowcaseItem[] }) {
   const t = useTranslations('landing.reel');
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [visible, setVisible] = useState(true);
+  // Which copy of the recordings to load, set once the page has loaded: null until then.
+  const [copy, setCopy] = useState<'full' | 'small' | null>(null);
+  // The slide whose recording has a frame to show; until then its still shows through.
+  const [shownId, setShownId] = useState<string | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -45,6 +53,22 @@ export function HeroReel({ items }: { items: ShowcaseItem[] }) {
     return () => mq.removeEventListener('change', update);
   }, []);
 
+  useEffect(() => {
+    let timer = 0;
+    const pick = () => {
+      timer = window.setTimeout(() => {
+        const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+        setCopy(window.matchMedia('(max-width: 700px)').matches || conn?.saveData ? 'small' : 'full');
+      }, 200);
+    };
+    if (document.readyState === 'complete') pick();
+    else window.addEventListener('load', pick, { once: true });
+    return () => {
+      window.removeEventListener('load', pick);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   // Only play while the reel is on screen.
   useEffect(() => {
     const el = frameRef.current;
@@ -59,7 +83,7 @@ export function HeroReel({ items }: { items: ShowcaseItem[] }) {
     if (!v) return;
     if (visible && !reduced) void v.play().catch(() => undefined);
     else v.pause();
-  }, [visible, reduced, index]);
+  }, [visible, reduced, index, copy]);
 
   // A slide without a recording moves on after a while, like one with a recording would.
   useEffect(() => {
@@ -108,21 +132,44 @@ export function HeroReel({ items }: { items: ShowcaseItem[] }) {
         }}
       >
         {video ? (
-          <video
-            key={item.id}
-            ref={videoRef}
-            src={video.src}
-            poster={video.poster}
-            muted
-            playsInline
-            autoPlay={!reduced}
-            controls={reduced}
-            preload="auto"
-            onEnded={() => !reduced && count > 1 && go(index + 1)}
-            aria-label={t('video', { name })}
-            className="ld-fade"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
+          <>
+            <Image
+              key={`still-${item.id}`}
+              src={video.poster}
+              alt=""
+              fill
+              sizes="(max-width: 960px) 100vw, 620px"
+              preload={index === 0}
+              className="ld-fade"
+              style={{ objectFit: 'cover' }}
+            />
+            {copy && (
+              <video
+                key={item.id}
+                ref={videoRef}
+                src={copy === 'small' ? video.small : video.src}
+                poster={reduced ? video.poster : undefined}
+                muted
+                playsInline
+                autoPlay={!reduced}
+                controls={reduced}
+                preload="auto"
+                onLoadedData={() => setShownId(item.id)}
+                onEnded={() => !reduced && count > 1 && go(index + 1)}
+                aria-label={t('video', { name })}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                  opacity: shownId === item.id || reduced ? 1 : 0,
+                  transition: 'opacity 0.3s ease',
+                }}
+              />
+            )}
+          </>
         ) : item.screenshot_path ? (
           <Image
             key={item.id}

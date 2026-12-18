@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getCatalog } from '@/lib/catalog';
+import { getPublicCatalog } from '@/lib/catalog';
 import { asReferral } from '@/lib/questions';
 import { actorEmail, currentActor } from '@/lib/quotes/actor';
 import { FunnelShell } from '@/components/funnel/FunnelShell';
-import { loadPublishedShowcase } from '@/lib/showcase/store';
+import { loadPublishedShowcaseCached } from '@/lib/showcase/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +30,7 @@ export default async function LeisurePage({
   const { locale } = await params;
   const { ref } = await searchParams;
   setRequestLocale(locale);
-  const [catalog, actor, showcase] = await Promise.all([getCatalog(), currentActor(), loadPublishedShowcase()]);
+  const [catalog, actor, showcase] = await Promise.all([getPublicCatalog(), currentActor(), loadPublishedShowcaseCached()]);
 
   return (
     <FunnelShell

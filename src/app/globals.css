@@ -581,6 +581,10 @@ body:has([data-landing]) {
   .ld-nav-cta {
     display: none !important;
   }
+  /* The pull quote's mark sits above the words on a phone, not beside them. */
+  .ld-pull {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
 
 /* ------------------------------------------------------------------ admin, dark */

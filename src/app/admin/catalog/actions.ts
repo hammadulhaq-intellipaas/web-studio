@@ -1,8 +1,9 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { ENTITIES, SETTINGS } from '@/lib/admin/entities';
+import { CATALOG_TAG } from '@/lib/catalog';
 
 async function requireAdmin() {
   const supabase = await createSupabaseServerClient();
@@ -49,6 +50,7 @@ export async function saveEntityRow(
   const { error } = await supabase.from(entity.table).update(update).eq('id', id);
   if (error) return { ok: false, error: error.message };
   revalidatePath(`/admin/catalog/${entityKey}`);
+  updateTag(CATALOG_TAG);
   return { ok: true };
 }
 
@@ -78,6 +80,7 @@ export async function createEntityRow(
   const { error } = await supabase.from(entity.table).insert(insert);
   if (error) return { ok: false, error: error.message };
   revalidatePath(`/admin/catalog/${entityKey}`);
+  updateTag(CATALOG_TAG);
   return { ok: true };
 }
 
@@ -98,6 +101,7 @@ export async function deleteEntityRow(
     return { ok: false, error: error.message };
   }
   revalidatePath(`/admin/catalog/${entityKey}`);
+  updateTag(CATALOG_TAG);
   return { ok: true };
 }
 
@@ -120,5 +124,6 @@ export async function saveSetting(key: string, raw: string): Promise<{ ok: boole
     .upsert({ key, value, updated_at: new Date().toISOString() });
   if (error) return { ok: false, error: error.message };
   revalidatePath('/admin/catalog/settings');
+  updateTag(CATALOG_TAG);
   return { ok: true };
 }

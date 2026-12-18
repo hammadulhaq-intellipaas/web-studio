@@ -1,5 +1,6 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
+import { unstable_cache } from 'next/cache';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import {
   IMAGE_TYPES,
@@ -83,6 +84,18 @@ export async function loadPublishedShowcase(): Promise<ShowcaseItem[]> {
   if (error) return [];
   return data ?? [];
 }
+
+/** The tag on the cached published entries: the admin's showcase actions clear it. */
+export const SHOWCASE_TAG = 'showcase';
+
+/**
+ * The published entries for the public pages, kept for a minute between visits (PageSpeed,
+ * 18 Dec 2026, like the catalog). Saving in the admin clears it at once.
+ */
+export const loadPublishedShowcaseCached =
+  process.env.SHOWCASE_FIXTURE === '1'
+    ? loadPublishedShowcase
+    : unstable_cache(() => loadPublishedShowcase(), ['published-showcase'], { revalidate: 60, tags: [SHOWCASE_TAG] });
 
 async function removeImages(paths: (string | null | undefined)[]): Promise<void> {
   const own = paths.filter((p): p is string => !!p && UPLOAD_PATH.test(p));

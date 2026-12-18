@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { parseShowcaseInput } from '@/lib/showcase/shared';
 import {
@@ -9,6 +9,7 @@ import {
   discardUploads,
   moveShowcaseItem,
   saveShowcaseItem,
+  SHOWCASE_TAG,
   type ImageUploadTicket,
 } from '@/lib/showcase/store';
 
@@ -37,6 +38,7 @@ export async function saveShowcase(id: string | null, input: Record<string, unkn
   try {
     const savedId = await saveShowcaseItem(id, parsed.value, by);
     revalidatePath('/admin/showcase');
+    updateTag(SHOWCASE_TAG);
     return { ok: true, id: savedId };
   } catch (err) {
     return { ok: false, error: message(err) };
@@ -49,6 +51,7 @@ export async function deleteShowcase(id: string): Promise<Result> {
   try {
     await deleteShowcaseItem(id);
     revalidatePath('/admin/showcase');
+    updateTag(SHOWCASE_TAG);
     return { ok: true };
   } catch (err) {
     return { ok: false, error: message(err) };
@@ -62,6 +65,7 @@ export async function moveShowcase(id: string, step: -1 | 1): Promise<Result> {
   try {
     await moveShowcaseItem(id, step);
     revalidatePath('/admin/showcase');
+    updateTag(SHOWCASE_TAG);
     return { ok: true };
   } catch (err) {
     return { ok: false, error: message(err) };
